@@ -9,15 +9,15 @@ const ImageOrPDFIcon = ({ source, index, last = false, onClick, selectedIndex, d
 
   if (isPDF) {
     return (
-      <div className="rc-display-photos-flex-row">
+      <div className="flex justify-start" style={{ flexWrap: "wrap", alignContent: "center" }}>
         <a
           target="_blank"
           rel="noopener noreferrer"
           href={source}
-          className="rc-display-photos-spacing"
+          style={{ minWidth: "100px", marginRight: "10px", maxWidth: "100px", height: "auto" }}
         >
-          <div className="rc-display-photos-flex-row-2">
-            <PDFSvg className="rc-display-photos-icon" width="100px" height="100px" />
+          <div className="flex justify-center">
+            <PDFSvg className="p-sm" style={{ background: "#f6f6f6", width: "100px" }} width="100px" height="100px" />
           </div>
         </a>
       </div>
@@ -27,13 +27,20 @@ const ImageOrPDFIcon = ({ source, index, last = false, onClick, selectedIndex, d
   return (
     <div>
       <img
-        className={`display-photo-item ${isSelected ? "border-selected-black" : "border-none"} ${last ? "last" : ""}`}
+        style={{
+          width: "200px",
+          padding: "3px",
+          height: "200px",
+          margin: "8px",
+          border: isSelected ? "4px solid black" : "none",
+        }}
         src={source}
         alt="issue thumbnail"
         onClick={() => onClick(source, index)}
+        className={last ? "last" : ""}
       />
       {drawingNo && (
-        <div className="rc-display-photos-top-spacing">
+        <div className="text-sm" style={{ marginTop: "12px", marginLeft: "12px", marginBottom: "5px" }}>
           {drawingNo}
         </div>
       )}
@@ -51,7 +58,8 @@ const DisplayPhotos = ({ srcs, drawingNos = [], onClick }) => {
 
   return (
     <div
-      className="photos-wrap rc-display-photos-grid-container"
+      className="photos-wrap"
+      style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}
     >
       {srcs.map((source, index) => (
         <ImageOrPDFIcon

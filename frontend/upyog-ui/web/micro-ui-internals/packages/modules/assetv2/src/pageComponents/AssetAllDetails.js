@@ -319,11 +319,11 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
 
   const regexPattern = (columnType) => {
     if (!columnType) {
-      return "^[\\-+]?([1-8]?[0-9](\\.[0-9]+)?|90(\\.0+)?),\\s*[\\-+]?(180(\\.0+)?|((1[0-7][0-9])|([1-9]?[0-9]))(\\.[0-9]+)?)$";
+      return "^[-+]?([1-8]?[0-9](\\.[0-9]+)?|90(\\.0+)?),\\s*[-+]?(180(\\.0+)?|((1[0-7][0-9])|([1-9]?[0-9]))(\\.[0-9]+)?)$";
     } else if (columnType === "number") {
       return "^[0-9]+(\\.[0-9]+)?$";
     } else if (columnType === "text") {
-      return "^[a-zA-Z0-9 ,.\\/\\-]+$";
+      return "^[a-zA-Z0-9 ,./\\-]+$";
     }
   };
 
@@ -510,7 +510,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
             <div>
               <div>
                 {t("AST_FINANCIAL_YEAR")}
-                <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                <span style={{ color: "red" }}>*</span>
                 <div className="tooltip" style={assetStyles.toolTip}>
                   <InfoBannerIcon />
                   <span
@@ -527,13 +527,13 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                 defaultValue={financialYear}
                 rules={{ required: t("CORE_COMMON_REQUIRED_ERRMSG") }}
                 render={({ field }) => (
-                  <Dropdown selected={financialYear} select={setfinancialYear} option={financal} optionKey="i18nKey" placeholder={"Select"} t={t} className="assetv2-asset-all-details-wrapper" />
+                  <Dropdown selected={financialYear} select={setfinancialYear} option={financal} optionKey="i18nKey" placeholder={"Select"} t={t} style={{ width: "80%" }} />
                 )}
               />
             </div>
             <div>
               <div>
-                {t("AST_DEPARTMENT")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                {t("AST_DEPARTMENT")} <span style={{ color: "red" }}>*</span>
                 <div className="tooltip" style={assetStyles.toolTip}>
                   <InfoBannerIcon />
                   <span
@@ -557,7 +557,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                     optionKey="i18nKey"
                     placeholder={"Select"}
                     t={t}
-                    className="assetv2-asset-all-details-wrapper"
+                    style={{ width: "80%" }}
                   />
                 )}
               />
@@ -569,7 +569,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
           <div style={assetStyles.formGridStyles}>
             <div>
               <div>
-                {`${t("AST_PARENT_CATEGORY")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                {`${t("AST_PARENT_CATEGORY")}`} <span style={{ color: "red" }}>*</span>
               </div>
               <Controller
                 control={control}
@@ -577,7 +577,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                 defaultValue={assettype}
                 rules={{ required: t("CORE_COMMON_REQUIRED_ERRMSG") }}
                 render={(props) => (
-                  <Dropdown selected={assettype} select={setassettype} option={asset_type} optionKey="i18nKey" placeholder={"Select"} t={t} className="assetv2-asset-all-details-wrapper" />
+                  <Dropdown selected={assettype} select={setassettype} option={asset_type} optionKey="i18nKey" placeholder={"Select"} t={t} style={{ width: "80%" }} />
                 )}
               />
             </div>
@@ -585,12 +585,19 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
             {/* Field 4 - Asset Classification */}
             {/* <div>
               <div>
-                {t("AST_CATEGORY")} <span className="custom-style">*</span>
+                {t("AST_CATEGORY")} <span style={{ color: "red" }}>*</span>
                 <div className="tooltip" style={ assetStyles.toolTip }>
                   <InfoBannerIcon />
                   <span
                     className="tooltiptext"
-                    className="custom-style"
+                    style={{
+                      whiteSpace: "pre-wrap",
+                      fontSize: "small",
+                      wordWrap: "break-word",
+                      width: "300px",
+                      marginLeft: "15px",
+                      marginBottom: "-10px",
+                    }}
                   >
                     {`${t(`AST_CLASSIFICATION_ASSET`)}`}
                   </span>
@@ -618,7 +625,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
             {/* Field 5 - Sub Category */}
             <div>
               <div>
-                {`${t("AST_CATEGORY_SUB_CATEGORY")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                {`${t("AST_CATEGORY_SUB_CATEGORY")}`} <span style={{ color: "red" }}>*</span>
               </div>
               <Controller
                 control={control}
@@ -633,7 +640,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                     optionKey="i18nKey"
                     placeholder={"Select"}
                     t={t}
-                    className="assetv2-asset-all-details-wrapper"
+                    style={{ width: "80%" }}
                   />
                 )}
               />
@@ -665,7 +672,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
             {/* Field 8 - Asset Name */}
             <div>
               <div>
-                {`${t("AST_NAME")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                {`${t("AST_NAME")}`} <span style={{ color: "red" }}>*</span>
               </div>
               <TextInput
                 t={t}
@@ -676,7 +683,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                 name="AssetName"
                 value={AssetName}
                 onChange={setassetname}
-                className="assetv2-asset-all-details-wrapper"
+                style={{ width: "80%" }}
                 ValidationRequired={true}
                 validation={{
                   isRequired: true,
@@ -701,7 +708,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                   return (
                     <div key={index}>
                       <div>
-                        {`${t(row.code)}`} {row.isMandatory ? <span className="assetv2-asset-all-details-required-asterisk">*</span> : null}
+                        {`${t(row.code)}`} {row.isMandatory ? <span style={{ color: "red" }}>*</span> : null}
                         <div className="tooltip" style={assetStyles.toolTip}>
                           <InfoBannerIcon />
                           <span className="tooltiptext" style={assetStyles.toolTipText}>
@@ -719,7 +726,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                           name={row.name}
                           value={assetDetails[row.name]}
                           onChange={handleInputChange}
-                          className="assetv2-asset-all-details-wrapper"
+                          style={{ width: "80%" }}
                           // max={new Date().toISOString().split("T")[0]}
                           rules={{
                             required: t("CORE_COMMON_REQUIRED_ERRMSG"),
@@ -742,7 +749,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                             title: t("PT_NAME_ERROR_MESSAGE"),
 
                           }}
-                          className="assetv2-asset-all-details-wrapper"
+                          style={{ width: "80%" }}
                         />
 
                       ) : row.type === "dropdown" ? (
@@ -764,7 +771,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                               placeholder={"Select"}
                               isMandatory={row.isMandatory}
                               t={t}
-                              className="assetv2-asset-all-details-wrapper"
+                              style={{ width: "80%" }}
                             />
                           )}
                         />
@@ -784,7 +791,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                             type: row.columnType,
                             title: t("PT_NAME_ERROR_MESSAGE"),
                           })}
-                          className="assetv2-asset-all-details-wrapper"
+                          style={{ width: "80%" }}
                           readOnly={row.isReadOnly}
                           disable={row.disable}
                           placeholder={row.name === "assetId" ? t("AST_AUTO_GENERATE") : ""}
@@ -796,7 +803,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
 
             <div>
               <div>
-                {`${t("AST_LOCATION_DETAILS")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                {`${t("AST_LOCATION_DETAILS")}`} <span style={{ color: "red" }}>*</span>
                 <div className="tooltip" style={assetStyles.toolTip}>
                   <InfoBannerIcon />
                   <span className="tooltiptext" style={assetStyles.toolTipText}>
@@ -804,24 +811,34 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                   </span>
                 </div>
               </div>
-              <div className="assetv2-asset-all-details-wrapper-2">
+              <div style={{ position: "relative" }}>
                 <TextInput
                   t={t}
                   type="text"
                   name="location"
                   value={assetDetails["location"] || ""}
                   onChange={handleInputChange}
-                  className="assetv2-asset-all-details-wrapper"
+                  style={{ width: "80%" }}
                   {...{
                     isRequired: true,
-                    pattern: "^[\\-+]?([1-8]?[0-9](\\.[0-9]+)?|90(\\.0+)?),\\s*[\\-+]?(180(\\.0+)?|((1[0-7][0-9])|([1-9]?[0-9]))(\\.[0-9]+)?)$",
+                    pattern: "^[-+]?([1-8]?[0-9](\\.[0-9]+)?|90(\\.0+)?),\\s*[-+]?(180(\\.0+)?|((1[0-7][0-9])|([1-9]?[0-9]))(\\.[0-9]+)?)$",
                     title: t("VALID_LAT_LONG"),
                   }}
                   placeholder={t("AST_LAT_LONG_PLACEHOLDERS")}
                 />
                 <div
-                  className="butt-icon assetv2-asset-all-details-clickable"
+                  className="butt-icon"
                   onClick={() => fetchCurrentLocation("location")}
+                  style={{
+                    position: "absolute",
+                    right: "21%",
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    padding: "2px 5px",
+                  }}
                 >
                   <LocationIcon styles={{ width: "16px", border: "none" }} className="fill-path-primary-main" />
                 </div>
@@ -829,7 +846,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
 
               {assetDetails?.location && (
                 <div>
-                  <button className="assetv2-asset-all-details-action-btn" onClick={() => setShowMap(true)}>
+                  <button className="text-primary-main" onClick={() => setShowMap(true)}>
                     {geometry ? "Edit Marked Asset" : "Mark Asset on Map"}
                   </button>
                 </div>
@@ -862,7 +879,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
 
             <div>
               <div>
-                {`${t("AST_PLOT_NO")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                {`${t("AST_PLOT_NO")}`} <span style={{ color: "red" }}>*</span>
               </div>
               <TextInput
                 t={t}
@@ -881,14 +898,14 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                   type: "text",
                   title: t("VALID_LAT_LONG"),
                 })}
-                className="assetv2-asset-all-details-wrapper"
+                style={{ width: "80%" }}
                 maxLength={6}
               />
             </div>
 
             <div>
               <div>
-                {`${t("AST_ADDRESS_LINE_ONE")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                {`${t("AST_ADDRESS_LINE_ONE")}`} <span style={{ color: "red" }}>*</span>
               </div>
               <TextInput
                 t={t}
@@ -907,14 +924,14 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                   type: "text",
                   title: t("ADDRESS_ONE_INVALID"),
                 }}
-                className="assetv2-asset-all-details-wrapper"
+                style={{ width: "80%" }}
                 maxLength={6}
               />
             </div>
 
             <div>
               <div>
-                {`${t("AST_ADDRESS_LINE_TWO")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                {`${t("AST_ADDRESS_LINE_TWO")}`} <span style={{ color: "red" }}>*</span>
               </div>
               <TextInput
                 t={t}
@@ -933,14 +950,14 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                   type: "text",
                   title: t("ADDRESS_INVALID"),
                 }}
-                className="assetv2-asset-all-details-wrapper"
+                style={{ width: "80%" }}
                 maxLength={6}
               />
             </div>
 
             <div>
               <div>
-                {`${t("AST_PINCODE")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                {`${t("AST_PINCODE")}`} <span style={{ color: "red" }}>*</span>
               </div>
               <TextInput
                 t={t}
@@ -959,14 +976,14 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                   type: "number",
                   title: t("VALID_LAT_LONG"),
                 })}
-                className="assetv2-asset-all-details-wrapper"
+                style={{ width: "80%" }}
                 maxLength={6}
                 placeholder={t("ENT_NUMERIC_VALUE_ONLY")}
               />
             </div>
             <div>
               <div>
-                {`${t("ASSET_CITY")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                {`${t("ASSET_CITY")}`} <span style={{ color: "red" }}>*</span>
               </div>
               <Controller
   control={control}
@@ -987,7 +1004,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
       optionKey="code"
       t={t}
       placeholder={"Select"}
-      className="assetv2-asset-all-details-wrapper"
+      style={{ width: "80%" }}
       disable={true}
     />
   )}
@@ -995,7 +1012,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
             </div>
             <div>
               <div>
-                {`${t("ASSET_LOCALITY")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                {`${t("ASSET_LOCALITY")}`} <span style={{ color: "red" }}>*</span>
               </div>
 
               <Controller
@@ -1021,7 +1038,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
       optionKey="i18nKey"
       t={t}
       placeholder={"Select"}
-      className="assetv2-asset-all-details-wrapper"
+      style={{ width: "80%" }}
     />
   )}
 />
@@ -1053,7 +1070,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                     name={"purchaseDate"}
                     value={assetDetails["purchaseDate"]}
                     onChange={handleInputChange}
-                    className="assetv2-asset-all-details-wrapper"
+                    style={{ width: "80%" }}
                     max={new Date().toISOString().split("T")[0]}
                     rules={{
                       required: t("CORE_COMMON_REQUIRED_ERRMSG"),
@@ -1079,7 +1096,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                       type: "text",
                       title: t("PT_NAME_ERROR_MESSAGE"),
                     }}
-                    className="assetv2-asset-all-details-wrapper"
+                    style={{ width: "80%" }}
                     placeholder={t("ENT_ALPHANUMERIC_PLACEHOLDER")}
                   />
                 </div>
@@ -1105,7 +1122,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                     name={"estimateConstructionDate"}
                     value={assetDetails["estimateConstructionDate"]}
                     onChange={handleInputChange}
-                    className="assetv2-asset-all-details-wrapper"
+                    style={{ width: "80%" }}
                     max={new Date().toISOString().split("T")[0]}
                     rules={{
                       required: t("CORE_COMMON_REQUIRED_ERRMSG"),
@@ -1131,7 +1148,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                     name={"dateOfConstruction"}
                     value={assetDetails["dateOfConstruction"]}
                     onChange={handleInputChange}
-                    className="assetv2-asset-all-details-wrapper"
+                    style={{ width: "80%" }}
                     max={new Date().toISOString().split("T")[0]}
                     rules={{
                       required: t("CORE_COMMON_REQUIRED_ERRMSG"),
@@ -1161,7 +1178,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                         type: "text",
                         title: t("PT_NAME_ERROR_MESSAGE"),
                       })}
-                      className="assetv2-asset-all-details-spacing"
+                      style={{ width: "80%", paddingLeft: "35px" }}
                       placeholder={t("ENT_NUMERIC_VALUE_ONLY")}
                     />
                   </div>
@@ -1174,7 +1191,15 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                 <div className="tooltip" style={assetStyles.toolTip}>
                   <InfoBannerIcon />
                   <span
-                    className="tooltiptext assetv2-asset-all-details-bottom-spacing"
+                    className="tooltiptext"
+                    style={{
+                      whiteSpace: "pre-wrap",
+                      fontSize: "small",
+                      wordWrap: "break-word",
+                      width: "300px",
+                      marginLeft: "15px",
+                      marginBottom: "-10px",
+                    }}
                   >
                     {`${t(`AST_SOURCE_OF_FUNDING`)}`}
                   </span>
@@ -1192,7 +1217,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                     option={sourcefinance}
                     optionKey="i18nKey"
                     placeholder={"Select"}
-                    className="assetv2-asset-all-details-wrapper"
+                    style={{ width: "80%" }}
                     t={t}
                   />
                 )}
@@ -1229,7 +1254,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                     title: t("PT_NAME_ERROR_MESSAGE"),
 
                   }}
-                  className="assetv2-asset-all-details-spacing"
+                  style={{ width: "80%", paddingLeft: "35px" }}
                   disabled={isCostFieldsDisable}
                   placeholder={t("ENT_NUMERIC_VALUE_ONLY")}
                 />
@@ -1267,7 +1292,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                     type: "number",
                     title: t("PT_NAME_ERROR_MESSAGE"),
                   })}
-                  className="assetv2-asset-all-details-spacing"
+                  style={{ width: "80%", paddingLeft: "35px" }}
                   placeholder={t("ENT_NUMERIC_VALUE_ONLY")}
                   disabled={isCostFieldsDisable}
                 />
@@ -1303,7 +1328,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                     type: "number",
                     title: t("PT_NAME_ERROR_MESSAGE"),
                   })}
-                  className="assetv2-asset-all-details-spacing"
+                  style={{ width: "80%", paddingLeft: "35px" }}
                   disabled={isCostFieldsDisable}
                   placeholder={t("ENT_NUMERIC_VALUE_ONLY")}
                 />
@@ -1340,7 +1365,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                     type: "number",
                     title: t("PT_NAME_ERROR_MESSAGE"),
                   })}
-                  className="assetv2-asset-all-details-spacing"
+                  style={{ width: "80%", paddingLeft: "35px" }}
                   placeholder={t("ENT_NUMERIC_VALUE_ONLY")}
                 />
               </div>
@@ -1376,7 +1401,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                     type: "number",
                     title: t("PT_NAME_ERROR_MESSAGE"),
                   })}
-                  className="assetv2-asset-all-details-spacing"
+                  style={{ width: "80%", paddingLeft: "35px" }}
                   placeholder={t("ENT_NUMERIC_VALUE_ONLY")}
                 />
               </div>
@@ -1402,7 +1427,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                     name={"invoiceDate"}
                     value={assetDetails["invoiceDate"]}
                     onChange={handleInputChange}
-                    className="assetv2-asset-all-details-wrapper"
+                    style={{ width: "80%" }}
                     rules={{
                       required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                       validDate: (val) => (/^\d{4}-\d{2}-\d{2}$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG"))
@@ -1435,7 +1460,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                       type: "text",
                       title: t("PT_NAME_ERROR_MESSAGE"),
                     })}
-                    className="assetv2-asset-all-details-wrapper"
+                    style={{ width: "80%" }}
                   />
                 </div>
               </React.Fragment>
@@ -1455,7 +1480,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                   return (
                     <div key={index}>
                       <div>
-                        {`${t(row.code)}`} {row.isMandatory ? <span className="assetv2-asset-all-details-required-asterisk">*</span> : null}
+                        {`${t(row.code)}`} {row.isMandatory ? <span style={{ color: "red" }}>*</span> : null}
                         <div className="tooltip" style={assetStyles.toolTip}>
                           <InfoBannerIcon />
                           <span className="tooltiptext" style={assetStyles.toolTipText}>
@@ -1473,7 +1498,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                           name={row.name}
                           value={assetDetails[row.name]}
                           onChange={handleInputChange}
-                          className="assetv2-asset-all-details-wrapper"
+                          style={{ width: "80%" }}
                           // max={new Date().toISOString().split("T")[0]}
                           rules={{
                             required: t("CORE_COMMON_REQUIRED_ERRMSG"),
@@ -1497,7 +1522,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                               placeholder={"Select"}
                               isMandatory={row.isMandatory}
                               disable={row.disable}
-                              className="assetv2-asset-all-details-wrapper"
+                              style={{ width: "80%" }}
                               t={t}
                             />
                           )}
@@ -1518,12 +1543,12 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                             type: row.columnType,
                             title: t("PT_NAME_ERROR_MESSAGE"),
                           })}
-                          className="assetv2-asset-all-details-wrapper"
+                          style={{ width: "80%" }}
                           readOnly={row.isReadOnly}
                           disabled={row.disable}
                         />
                       ) : row.addCurrentLocationButton === true ? (
-                        <div className="assetv2-asset-all-details-wrapper-2">
+                        <div style={{ position: "relative" }}>
                           <TextInput
                             t={t}
                             type={row.type}
@@ -1533,7 +1558,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                             name={row.name}
                             value={assetDetails[row.name] || ""}
                             onChange={handleInputChange}
-                            className="assetv2-astdesktop-inbox-wrapper"
+                            style={{ flex: 1 }}
                             ValidationRequired={false}
                             {...(validation = {
                               isRequired: true,
@@ -1543,8 +1568,18 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                             })}
                           />
                           <div
-                            className="butt-icon assetv2-asset-all-details-clickable-2"
+                            className="butt-icon"
                             onClick={() => fetchCurrentLocation(row.name)}
+                            style={{
+                              position: "absolute",
+                              right: "0",
+                              top: "50%",
+                              transform: "translateY(-50%)",
+                              cursor: "pointer",
+                              display: "flex",
+                              alignItems: "center",
+                              padding: "2px 5px",
+                            }}
                           >
                             <LocationIcon styles={{ width: "16px", border: "none" }} className="fill-path-primary-main" />
                           </div>
@@ -1565,7 +1600,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                             type: row.columnType,
                             title: t("PT_NAME_ERROR_MESSAGE"),
                           })}
-                          className="assetv2-asset-all-details-wrapper"
+                          style={{ width: "80%" }}
                           readOnly={row.isReadOnly}
                         />
                       )}
@@ -1592,7 +1627,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                   return (
                     <div key={index}>
                       <div>
-                        {`${t(row.code)}`} {row.isMandatory ? <span className="assetv2-asset-all-details-required-asterisk">*</span> : null}
+                        {`${t(row.code)}`} {row.isMandatory ? <span style={{ color: "red" }}>*</span> : null}
                         <div className="tooltip" style={assetStyles.toolTip}>
                           <InfoBannerIcon />
                           <span className="tooltiptext" style={assetStyles.toolTipText}>
@@ -1610,7 +1645,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                           name={row.name}
                           value={assetDetails[row.name]}
                           onChange={handleInputChange}
-                          className="assetv2-asset-all-details-wrapper"
+                          style={{ width: "80%" }}
                           // max={new Date().toISOString().split("T")[0]}
                           rules={{
                             required: t("CORE_COMMON_REQUIRED_ERRMSG"),
@@ -1633,7 +1668,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                               optionKey="i18nKey"
                               placeholder={"Select"}
                               isMandatory={row.isMandatory}
-                              className="assetv2-asset-all-details-wrapper"
+                              style={{ width: "80%" }}
                               t={t}
                             />
                           )}
@@ -1660,7 +1695,10 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                               type: row.columnType,
                               title: t("PT_NAME_ERROR_MESSAGE"),
                             })}
-                            className={`asset-custom-width-80 ${row.name === "improvementCost" ? "padding-left-35" : ""}`}
+                            style={{
+                              width: "80%",
+                              ...(row.name === "improvementCost" && { paddingLeft: "35px" })
+                            }}
                             readOnly={row.isReadOnly}
                             disabled={row.disable}
                           />
@@ -1676,7 +1714,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                           value={assetDetails[row.name] || ""}
                           onChange={handleInputChange}
                           placeholder={row.placeHolder}
-                          className="assetv2-asset-all-details-wrapper"
+                          style={{ width: "80%" }}
                           ValidationRequired={true}
                           {...(validation = {
                             type: "textarea",
@@ -1702,7 +1740,7 @@ const AssetAllDetails = ({ t, config, onSelect, userType, formData }) => {
                               type: row.columnType,
                               title: t("PT_NAME_ERROR_MESSAGE"),
                             })}
-                            className="assetv2-asset-all-details-wrapper"
+                            style={{ width: "80%" }}
                             readOnly={row.isReadOnly}
                           />
                         )}
@@ -1758,7 +1796,7 @@ function DocumentUploadField({ t, document: doc, setDocuments, setError, documen
 
   const LoadingSpinner = () => (
     <div
-      className="loading-spinner assetv2-asset-all-details-wrapper-3"
+      className="loading-spinner inline-block" style={{ border: "2px solid #f3f3f3", borderTop: "2px solid #a82227", borderRadius: "50%", width: "16px", height: "16px", animation: "spin 1s linear infinite" }}
     />
   );
 
@@ -1843,7 +1881,7 @@ function DocumentUploadField({ t, document: doc, setDocuments, setError, documen
   }, [uploadedFile, selectedDocument, latitude, longitude, setDocuments]);
 
   return (
-    <div className="assetv2-asset-all-details-bottom-spacing-2">
+    <div className="mb-lg" style={{ width: "80%" }}>
       {doc?.hasDropdown && (
         <LabelFieldPair>
           <CardLabel className="card-label-smaller">{t(doc.code.replaceAll(".", "_"))}</CardLabel>
@@ -1860,7 +1898,7 @@ function DocumentUploadField({ t, document: doc, setDocuments, setError, documen
           }}
           message={
             isUploading ? (
-              <div className="assetv2-asset-all-details-flex-row">
+              <div className="flex items-center" style={{ gap: "8px" }}>
                 <LoadingSpinner />
                 <span>Uploading...</span>
               </div>
@@ -1879,7 +1917,7 @@ function DocumentUploadField({ t, document: doc, setDocuments, setError, documen
         {/* </div> */}
       </LabelFieldPair>
       {doc?.code === "OWNER.ASSETPHOTO" && latitude && longitude && (
-        <div className="assetv2-asset-all-details-centered">
+        <div className="text-center" style={{ marginTop: "10px" }}>
           <p>
             <strong>{t("Location Details")}:</strong>
           </p>

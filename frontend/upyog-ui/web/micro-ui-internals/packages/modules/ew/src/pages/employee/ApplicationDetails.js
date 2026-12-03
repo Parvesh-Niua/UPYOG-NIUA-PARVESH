@@ -101,12 +101,12 @@ const EWApplicationDetails = () => {
 
   return (
     <div>
-      <div className={`${"employee-application-details"} ew-application-details-bottom-spacing`}>
+      <div className={"employee-application-details"} style={{ marginBottom: "15px" }}>
         <Header styles={{ marginLeft: "0px", paddingTop: "10px", fontSize: "32px" }}>
           {t("EW_APPLICATION_DETAILS")}
         </Header>
-        <div className="ew-application-details-flex-row">
-          <div className="ew-application-details-wrapper">
+        <div className="flex items-center" style={{ zIndex: "10", flexDirection: "row-reverse", marginTop: "-25px" }}>
+          <div style={{ zIndex: "10", position: "relative" }}>
             {downloadOptions && downloadOptions.length > 0 && (
               <MultiLink
                 className="multilinkWrapper"

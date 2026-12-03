@@ -80,7 +80,7 @@ const SearchFormFieldsComponent = (props) => {
       <SearchField className="submit">
         <SubmitBar label={t("ES_COMMON_SEARCH")} submit />
         <p
-          className="noc-noc-application-details-top-spacing"
+          className="mt-lg"
           onClick={() => {
             setValue("applicationNo", null);
             setValue("sourceRefId", null);

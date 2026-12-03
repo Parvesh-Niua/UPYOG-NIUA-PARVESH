@@ -12,49 +12,32 @@ const MobileNumber = (props) => {
     props?.onChange?.(val);
   };
 
-  const safeStyle = typeof props?.style === "object" && props?.style !== null ? props?.style : undefined;
-  const safeLabelStyle = typeof props?.labelStyle === "object" && props?.labelStyle !== null ? props?.labelStyle : undefined;
-
   return (
     <React.Fragment>
-      <div className={`field-container ${props.className || ""}`} style={safeStyle}>
-        {props.componentInFront ? (
-          typeof props.componentInFront === "string" ? (
-            <span
-              style={safeLabelStyle}
-              className={`${user_type ? "employee-card-input employee-card-input--front" : "citizen-card-input citizen-card-input--front"}`}
-            >
-              {props.componentInFront}
-            </span>
-          ) : (
-            props.componentInFront
-          )
-        ) : !props.hideSpan ? (
-          <span
-            style={safeLabelStyle}
-            className={`${user_type ? "employee-card-input employee-card-input--front" : "citizen-card-input citizen-card-input--front"}`}
-          >
+      <div className="field-container">
+        {!props.hideSpan ? (
+          <span style={{ maxWidth: "50px", marginTop: "unset", ...props.labelStyle }} className="citizen-card-input citizen-card-input--front">
             +91
           </span>
         ) : null}
-        <div className={`text-input ${user_type === "employee" ? "" : "text-mobile-input-width"}`}>
+        <div className={`text-input ${user_type === "employee"? "" : "text-mobile-input-width"} ${props.className}`}>
           <input
-            type={props.type || "text"}
+            type={"text"}
             name={props.name}
             id={props.id}
-            className={`${user_type ? "employee-card-input" : "citizen-card-input"} ${(props.disable || props.disabled) && "disabled"} focus-visible ${props.errorStyle && "employee-card-input-error"}`}
+            className={`${user_type ? "employee-card-input" : "citizen-card-input"} ${props.disable && "disabled"} focus-visible ${props.errorStyle && "employee-card-input-error"}`}
             placeholder={props.placeholder}
             onChange={onChange}
             ref={props.inputRef}
             value={props.value}
+            style={{ ...props.style }}
             // defaultValue={props.defaultValue || ""}
             minLength={props.minlength}
             maxLength={props.maxlength}
             max={props.max}
             pattern={props.pattern}
             min={props.min}
-            readOnly={props.disable || props.disabled}
-            disabled={props.disable || props.disabled}
+            readOnly={props.disable}
             title={props.title}
             step={props.step}
             autoFocus={props.autoFocus}

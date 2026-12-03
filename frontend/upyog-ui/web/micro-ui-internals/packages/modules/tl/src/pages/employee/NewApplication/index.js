@@ -2,10 +2,10 @@ import { FormComposer, Header, Toast } from "@nudmcdgnpm/digit-ui-react-componen
 import _ from "lodash";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation, } from "react-router-dom";
+import { useLocation,  } from "react-router-dom";
 import { newConfig as newConfigTL } from "../../../config/config";
 import { convertDateToEpoch } from "../../../utils";
-
+import "../../../css/tl-inline-auto.css";
 const NewApplication = () => {
   let tenantId = Digit.ULBService.getCurrentTenantId() || Digit.ULBService.getCitizenCurrentTenant();
   const tenants = Digit.Hooks.tl.useTenants();
@@ -55,25 +55,23 @@ const NewApplication = () => {
       navigate("/employee", { replace: true });
     }
     else
-      sessionStorage.removeItem("isCreateEnabledEmployee");
+    sessionStorage.removeItem("isCreateEnabledEmployee");
 
   })
 
   useEffect(() => {
     setMutationHappened(false);
     clearSuccessData();
-    sessionStorage.removeItem("isBillingSlabError");
   }, []);
   function checkforownerPresent(formData) {
-    if (formData?.owners && formData?.owners?.length > 0) {
-      return formData?.owners?.some(ob => {
-        if (formData?.ownershipCategory?.code?.includes("INSTITUTIONAL")) {
-          return !ob?.name || !ob?.mobileNumber || !ob?.instituionName;
+    if (formData?.owners) {
+      formData?.owners?.map(ob => {
+        if (!ob?.name || !ob.mobileNumber || !ob?.fatherOrHusbandName || !ob?.relationship?.code || ob?.gender?.code || ob?.additionalDetails) {
+          return true;
         }
-        return !ob?.name || !ob?.mobileNumber || !ob?.fatherOrHusbandName || !(ob?.relationship?.code || ob?.relationship) || !(ob?.gender?.code || ob?.gender);
       });
+      return false;
     }
-    return true;
   }
   const onFormValueChange = (setValue, formData, formState) => {
     if (!_.isEqual(sessionFormData, formData)) {
@@ -82,83 +80,22 @@ const NewApplication = () => {
         ...formData
       });
     }
-
-    if (sessionStorage.getItem("isBillingSlabError") === "true") {
+    if (checkforownerPresent(formData)) {
       setSubmitValve(false);
-      return;
+    } else if (Object.keys(formState.errors).length > 0 && Object.keys(formState.errors).length == 1 && formState.errors["owners"] && Object.entries(formState.errors["owners"].type).filter(ob => ob?.[1].type === "required").length == 0) {
+      if (formData?.ownershipCategory?.code === "INDIVIDUAL.SINGLEOWNER" && formData?.owners.length == 1 || formData?.ownershipCategory?.code === "INDIVIDUAL.MULTIPLEOWNERS" && formData?.owners.length > 1) {
+        setSubmitValve(true);
+      }
+    } else {
+      setSubmitValve(!Object.keys(formState.errors).length);
     }
-
-    // Check Trade Details
-    const tradeDetail = Array.isArray(formData?.tradedetils) ? formData?.tradedetils?.[0] : formData?.tradedetils;
-    const isTradeDetailValid =
-      !!(tradeDetail?.financialYear &&
-      tradeDetail?.structureType &&
-      tradeDetail?.structureSubType &&
-      tradeDetail?.commencementDate &&
-      tradeDetail?.tradeName);
-
-    // Check Trade Units
-    const tradeUnit = Array.isArray(formData?.tradeUnits) ? formData?.tradeUnits?.[0] : formData?.tradeUnits;
-    const isTradeUnitValid =
-      !!(tradeUnit?.tradeCategory &&
-      tradeUnit?.tradeType &&
-      tradeUnit?.tradeSubType &&
-      (!tradeUnit?.tradeSubType?.uom || (tradeUnit?.uomValue && Number(tradeUnit.uomValue) > 0)));
-
-    // Check Ownership Category
-    const isOwnershipCategoryValid = !!formData?.ownershipCategory?.code;
-
-    // Check Owners
-    const isInstitutional = formData?.ownershipCategory?.code?.includes("INSTITUTIONAL");
-    const isMultipleOwners = formData?.ownershipCategory?.code === "INDIVIDUAL.MULTIPLEOWNERS";
-    const owners = formData?.owners;
-
-    let isOwnersValid = false;
-    if (owners && owners.length > 0) {
-      if (isMultipleOwners && owners.length < 2) {
-        isOwnersValid = false;
-      } else {
-        isOwnersValid = !owners.some((ob) => {
-          if (isInstitutional) {
-            return !ob?.name || !ob?.mobileNumber || !ob?.instituionName;
-          }
-          return (
-            !ob?.name ||
-            !ob?.mobileNumber ||
-            !ob?.fatherOrHusbandName ||
-            !(ob?.relationship?.code || ob?.relationship) ||
-            !(ob?.gender?.code || ob?.gender)
-          );
-        });
+    if (formData?.ownershipCategory?.code === "INDIVIDUAL.MULTIPLEOWNERS") {
+      for (let i = 0; i < formData?.owners.length; i++) {
+        if (formData?.owners[i]?.gender.length === 0 || formData?.owners[i]?.fatherOrHusbandName.length === 0 || formData?.owners[i]?.name.length === 0 || formData?.owners[i]?.mobileNumber.length === 0 || formData?.owners[i]?.relationship.length === 0) {
+          setSubmitValve(false);
+        }
       }
     }
-
-    // Check Address (locality required)
-    const isAddressValid =
-      !!(formData?.address?.locality || formData?.cpt?.details?.address?.locality);
-
-    // Filter blocking errors (excluding optional documents or stale errors where form data is valid)
-    const errors = formState?.errors || {};
-    const blockingErrorKeys = Object.keys(errors).filter((key) => {
-      if (key === "documents") return false;
-      if (key === "mulipleOwnerError") return isMultipleOwners && (!owners || owners.length < 2);
-      if (key === "owners") return !isOwnersValid;
-      if (key === "tradedetils") return !isTradeDetailValid;
-      if (key === "tradeUnits") return !isTradeUnitValid;
-      if (key === "ownershipCategory") return !isOwnershipCategoryValid;
-      if (key === "address") return !isAddressValid;
-      return true;
-    });
-
-    const canSubmitApp =
-      isTradeDetailValid &&
-      isTradeUnitValid &&
-      isOwnershipCategoryValid &&
-      isOwnersValid &&
-      isAddressValid &&
-      blockingErrorKeys.length === 0;
-
-    setSubmitValve(canSubmitApp);
   };
   const onSubmit = data => {
     let isSameAsPropertyOwner = sessionStorage.getItem("isSameAsPropertyOwner");
@@ -317,7 +254,7 @@ const NewApplication = () => {
             .then((response) => {
               if (response?.Licenses?.length > 0) {
                 // setTimeout(() => window.location.reload());
-                sessionStorage.setItem("isCreateEnabledEmployee", "true");
+                sessionStorage.setItem("isCreateEnabledEmployee","true");
                 navigate(`/upyog-ui/employee/tl/response`, { replace: true, state: { data: response?.Licenses } });
                 clearSessionFormData();
               }
@@ -361,10 +298,10 @@ const NewApplication = () => {
   // configs[6] = configs[0];
 
   return <div>
-    <div className="tl-index-ml-md">
-      <Header>{t("ES_TITLE_NEW_TRADE_LICESE_APPLICATION")}</Header>
-    </div>
-    <FormComposer heading={t("")} isDisabled={!canSubmit} label={t("ES_COMMON_APPLICATION_SUBMIT")} config={configs.map(config => {
+      <div className="tl-auto-173">
+        <Header>{t("ES_TITLE_NEW_TRADE_LICESE_APPLICATION")}</Header>
+      </div>
+      <FormComposer heading={t("")} isDisabled={!canSubmit} label={t("ES_COMMON_APPLICATION_SUBMIT")} config={configs.map(config => {
       return {
         ...config,
         body: config.body.filter(a => {
@@ -377,7 +314,7 @@ const NewApplication = () => {
     }} onSubmit={onSubmit} defaultValues={/* defaultValues */sessionFormData} onFormValueChange={onFormValueChange} breaklineStyle={{
       border: "0px"
     }} />
-    {showToast && <Toast isDleteBtn={true} error={showToast?.key === "error" ? true : false} label={error} onClose={closeToast} />}
-  </div>;
+      {showToast && <Toast isDleteBtn={true} error={showToast?.key === "error" ? true : false} label={error} onClose={closeToast} />}
+    </div>;
 };
 export default NewApplication;

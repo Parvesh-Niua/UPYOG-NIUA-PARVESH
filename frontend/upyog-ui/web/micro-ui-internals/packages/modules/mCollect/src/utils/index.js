@@ -19,7 +19,7 @@ export const getActionButton = (businessService, receiptNumber) => {
   return (
     <a
       href="javascript:void(0)"
-      className="mc-mobile-inbox-clickable"
+      className="text-primary-light cursor-pointer"
       onClick={(value) => {
         // printReciept(businessService, receiptNumber);
         downloadAndPrintReciept(businessService, receiptNumber);

@@ -141,9 +141,9 @@ const ComplaintDetailsPage = (props) => {
   return (
     <React.Fragment>
       <div className="complaint-summary">
-        <div className="pgr-complaint-details-flex-row">
+        <div className="flex justify-between" style={{ maxWidth:"960px" }}>
         <Header>{t(`${LOCALIZATION_KEY.CS_HEADER}_COMPLAINT_SUMMARY`)}</Header>
-        <div className="pgr-complaint-details-wrapper">
+        <div className="text-primary-main">
         <LinkButton label={t("VIEW_TIMELINE")}  onClick={handleViewTimeline} ></LinkButton>
         </div>
         </div>

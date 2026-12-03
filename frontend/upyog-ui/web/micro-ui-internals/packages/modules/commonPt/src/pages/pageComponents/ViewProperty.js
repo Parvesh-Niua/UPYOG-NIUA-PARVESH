@@ -59,7 +59,7 @@ const ViewProperty = () => {
         moduleCode="PT"
       />
       {window.location.href.includes("redirectToUrl") && applicationDetails?.applicationData?.status !== "INACTIVE" && (
-        <ActionBar className="cmnpt-view-property-flex-row">
+        <ActionBar className="flex justify-end" style={{ alignItems: "baseline" }}>
           <div>
             <SubmitBar label={t("PT_ADD_PROPERTY_TO_APP")} onSubmit={() => onSubmit()} />
           </div>

@@ -49,16 +49,16 @@ function PTRDocument({ petdetail = {} }) {
   }
 
   return (
-    <div className="ptr-ptrdocument-top-spacing">
+    <div style={{ marginTop: "19px" }}>
       <React.Fragment>
-        <div className="ptr-ptrdocument-flex-container">
+        <div className="flex" style={{ flexWrap: "wrap" }}>
           {documents?.map((document, index) => {
             
             let documentLink = pdfDownloadLink(data.pdfFiles, document?.fileStoreId);
             return (
-              <a target="_" href={documentLink} className="ptr-ptrdocument-wrapper" key={index}>
-                <PDFSvg width={85} height={100} className="ptr-ptrdocument-icon" />
-                <p className="ptr-ptrdocument-top-spacing-2">{t(`PT_${document?.documentType.replace(".","_")}`)}</p>
+              <a target="_" href={documentLink} style={{ minWidth: "160px" }} key={index}>
+                <PDFSvg width={85} height={100} className="p-sm" style={{ background: "#f6f6f6" }} />
+                <p className="mt-sm">{t(`PT_${document?.documentType.replace(".","_")}`)}</p>
               </a>
             );
           })}

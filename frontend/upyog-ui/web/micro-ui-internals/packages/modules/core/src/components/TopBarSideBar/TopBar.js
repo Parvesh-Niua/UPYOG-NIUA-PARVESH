@@ -6,7 +6,7 @@ import ChangeLanguage from "../ChangeLanguage";
 
 const TextToImg = (props) => (
   <span className="user-img-txt" onClick={props.toggleMenu} title={props.name}>
-    {props?.name}
+    {props?.name?.[0]?.toUpperCase()}
   </span>
 );
 const TopBar = ({
@@ -24,8 +24,6 @@ const TopBar = ({
   logoUrl,
   showLanguageChange = true,
   setSideBarScrollTop,
-  toggleSidebarWidth,
-  isSidebarCollapsed
 }) => {
   const [profilePic, setProfilePic] = React.useState(null);
 
@@ -33,22 +31,24 @@ const TopBar = ({
     const fetchProfilePic = async () => {
       const tenant = Digit.ULBService.getCurrentTenantId();
       const uuid = userDetails?.info?.uuid;
-      if (uuid && uuid !== "asdf" && !profilePic) {
-        try {
-          const usersResponse = await Digit.UserService.userSearch(tenant, { uuid: [uuid] }, {});
-          if (usersResponse?.user?.[0]?.photo) {
+      if (uuid) {
+        const usersResponse = await Digit.UserService.userSearch(tenant, { uuid: [uuid] }, {});
+        if (usersResponse?.user?.[0]?.photo) {
+          try {
             const file = await Digit.UploadServices.Filefetch([usersResponse?.user?.[0]?.photo], "pg");
             if (file?.data?.fileStoreIds?.[0]?.url) {
               setProfilePic(file?.data?.fileStoreIds?.[0]?.url.split(",")[0]);
             }
+          } catch (err) {
+            console.error("Error fetching profile photo:", err);
           }
-        } catch (err) {
-          console.error("Error fetching profile photo:", err);
+
+
         }
       }
     };
     fetchProfilePic();
-  }, [profilePic, userDetails?.info?.uuid]);
+  }, [profilePic !== null, userDetails?.info?.uuid]);
 
   const CitizenHomePageTenantId = Digit.ULBService.getCitizenCurrentTenant(true);
 
@@ -71,25 +71,31 @@ const TopBar = ({
     },
   });
 
+  const updateSidebar = () => {
+    if (!Digit.clikOusideFired) {
+      toggleSidebar(true);
+      setSideBarScrollTop(true);
+    } else {
+      Digit.clikOusideFired = false;
+    }
+  };
 
   function onNotificationIconClick() {
     navigate("/upyog-ui/citizen/engagement/notifications");
   }
 
-  const urlsToDisableNotificationIcon = (pathname) => !Digit.UserService?.getUser()?.access_token;
+  const urlsToDisableNotificationIcon = (pathname) =>
+    !!Digit.UserService?.getUser()?.access_token
+      ? false
+      : ["/upyog-ui/citizen/select-language", "/upyog-ui/citizen/select-location"].includes(pathname);
 
-  if (true) {
-    const isEmployee = Digit.UserService?.getType?.() === "employee" || window.location.href.includes("/employee");
+  if (CITIZEN) {
     return (
       <div>
         <TopBarComponent
           img={stateInfo?.logoUrlWhite}
           isMobile={true}
-          toggleSidebar={toggleSidebarWidth}
-          isSidebarCollapsed={isSidebarCollapsed}
-          userOptions={userOptions}
-          profilePic={profilePic}
-          TextToImg={TextToImg}
+          toggleSidebar={updateSidebar}
           logoUrl={stateInfo?.logoUrlWhite}
           onLogout={handleLogout}
           userDetails={userDetails}
@@ -98,10 +104,7 @@ const TopBar = ({
           cityOfCitizenShownBesideLogo={t(CitizenHomePageTenantId)}
           onNotificationIconClick={onNotificationIconClick}
           hideNotificationIconOnSomeUrlsWhenNotLoggedIn={urlsToDisableNotificationIcon(pathname)}
-          changeLanguage={!mobileView ? <ChangeLanguage dropdown={true} classes={"nav-lang-change"} /> : null}
-          changeCity={!mobileView && isEmployee ? <ChangeCity dropdown={true} t={t} classes={"nav-city-change"} /> : null}
-          handleUserDropdownSelection={handleUserDropdownSelection}
-          isEmployee={isEmployee}
+          changeLanguage={!mobileView ? <ChangeLanguage dropdown={true} /> : null}
         />
       </div>
     );
@@ -109,9 +112,9 @@ const TopBar = ({
   const loggedin = userDetails?.access_token ? true : false;
   return (
     <div className="topbar">
-      {mobileView ? <Hamburger handleClick={toggleSidebar} color="#9E9E9E" /> : null}
+      {mobileView ? <Hamburger handleClick={toggleSidebar} color="var(--grey-dark)" /> : null}
       <img className="city" src="https://in-egov-assets.s3.ap-south-1.amazonaws.com/images/Upyog-logo.png" />
-      <span className="core-top-bar-fullwidth">
+      <span className="flex items-center justify-between" style={{ width: "100%" }}>
         {loggedin &&
           (cityDetails?.city?.ulbGrade ? (
             <p className="ulb" style={mobileView ? { fontSize: "14px", display: "inline-block" } : {}}>
@@ -148,7 +151,7 @@ const TopBar = ({
                     profilePic == null ? (
                       <TextToImg name={userDetails?.info?.name || userDetails?.info?.userInfo?.name || "Employee"} />
                     ) : (
-                      <img src={profilePic} className="core-top-bar-wrapper" />
+                      <img src={profilePic} style={{ height: "48px", width: "48px", borderRadius: "50%" }} />
                     )
                   }
                 />

@@ -184,7 +184,7 @@ const PTRSelectAddress = ({ t, config, onSelect, formData, renewApplication }) =
                 title: t("PT_NAME_ERROR_MESSAGE"),
               })}
             />
-            <div className={`input-search-icon-badge ${user.type === "EMPLOYEE" ? "right-52-pct" : "right-95-px"}`} onClick={handleSearchClick}> <SearchIcon /> </div>
+            <div className="cursor-pointer" style={{ position: "relative", zIndex: "100", right: user.type === "EMPLOYEE" ? "52%" :"95px", marginTop: "-14px", marginRight:"-20px" }} onClick={handleSearchClick}> <SearchIcon /> </div>
             </div>
           <CardLabel>{`${t("PTR_HOUSE_NO")}`} <span className="check-page-link-button">*</span></CardLabel>
           <TextInput
@@ -196,7 +196,7 @@ const PTRSelectAddress = ({ t, config, onSelect, formData, renewApplication }) =
             value={houseNo}
             placeholder={"Enter House No"}
             onChange={setApplicantHouseNo}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{ width: user.type === "EMPLOYEE" ? "50%" : "86%" }}
             ValidationRequired={true}
             {...(validation = {
               isRequired: true,
@@ -217,7 +217,7 @@ const PTRSelectAddress = ({ t, config, onSelect, formData, renewApplication }) =
             value={houseName}
             placeholder={"Enter House Name"}
             onChange={sethouseName}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{ width: user.type === "EMPLOYEE" ? "50%" : "86%" }}
             ValidationRequired={false}
           />
 
@@ -231,7 +231,7 @@ const PTRSelectAddress = ({ t, config, onSelect, formData, renewApplication }) =
             value={streetName}
             placeholder={"Enter Street Name"}
             onChange={setApplicantStreetName}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{ width: user.type === "EMPLOYEE" ? "50%" : "86%" }}
             ValidationRequired={true}
             {...(validation = {
               pattern: "^[a-zA-Z0-9 ,\\-]+$",
@@ -250,7 +250,7 @@ const PTRSelectAddress = ({ t, config, onSelect, formData, renewApplication }) =
             value={addressline1}
             placeholder={"Enter Address"}
             onChange={setaddressline1}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{ width: user.type === "EMPLOYEE" ? "50%" : "86%" }}
             ValidationRequired={true}
             {...(validation = {
               isRequired: false,
@@ -271,7 +271,7 @@ const PTRSelectAddress = ({ t, config, onSelect, formData, renewApplication }) =
             value={addressline2}
             placeholder={"Enter Address"}
             onChange={setaddressline2}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{ width: user.type === "EMPLOYEE" ? "50%" : "86%" }}
             ValidationRequired={true}
             {...(validation = {
               isRequired: false,
@@ -290,7 +290,7 @@ const PTRSelectAddress = ({ t, config, onSelect, formData, renewApplication }) =
             value={landmark}
             placeholder={"Enter Landmark"}
             onChange={setApplicantLandmark}
-            className="ptr-ptrselect-address-wrapper"
+            style={{ width: "50%" }}
             ValidationRequired={true}
             {...(validation = {
               isRequired: true,
@@ -371,7 +371,7 @@ const PTRSelectAddress = ({ t, config, onSelect, formData, renewApplication }) =
             value={pincode}
             onChange={setAddressPincode}
             placeholder="Enter Pincode"
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{ width: user.type === "EMPLOYEE" ? "50%" : "86%" }}
             ValidationRequired={true}
             validation={{
               required: false,

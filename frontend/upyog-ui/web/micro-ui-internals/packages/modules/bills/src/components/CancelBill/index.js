@@ -182,22 +182,22 @@ const CancelBills = ({ tenantId, onSubmit, data, count,isLoading,resultOk }) => 
                 {t("ABG_CANCEL_BILL")}
             </Header>
             < Card className={"card-search-heading"}>
-                <span className="bills-index-wrapper">{t("WS_INFO_VALIDATION")}</span>
+                <span className="text-text-secondary">{t("WS_INFO_VALIDATION")}</span>
             </Card>
             <SearchForm className="ws-custom-wrapper" onSubmit={onSubmit} handleSubmit={handleSubmit}>
                 <SearchFields {...{ register, control, reset, tenantId, t,formState }} />
             </SearchForm>
             {isLoading && <Loader/>}
             {data && data?.length == 0 ?  (
-                <Card className="bills-index-centered">
+                <Card className="bg-white text-center">
                 {t("ES_COMMON_NO_DATA")}
             </Card>):
             (isLoading===false && resultOk && 
-                <div className="bills-index-wrapper-2">
-                    <div className="sideContent bills-index-container-padding">
+                <div className="bg-white">
+                    <div className="sideContent text-2xl font-bold" style={{ float: "left", padding:"20px 10px", fontFamily:"Roboto" }}>
                     {t("ABG_SEARCH_RESULTS_HEADER")}
                     </div>
-                    <div className="sideContent bills-index-container-padding-2">
+                    <div className="sideContent" style={{ float: "right", padding: "10px 30px" }}>
                         <span className="table-search-wrapper">
                             <DownloadBtn className="mrlg cursorPointer" onClick={() => handleExcelDownload(tabledata)} />
                         </span>

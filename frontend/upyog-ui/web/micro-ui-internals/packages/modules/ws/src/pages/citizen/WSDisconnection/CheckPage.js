@@ -13,8 +13,8 @@ import { convertDateToEpoch, convertEpochToDate, createPayloadOfWSDisconnection,
     const { t } = useTranslation();
     const navigate = Digit.Hooks.useCustomNavigate();
     const match = Digit.Hooks.useModuleBasePath();
-    const value = Digit.SessionStorage.get("WS_DISCONNECTION") || {};
-    const [documents, setDocuments] = useState(value?.WSDisconnectionForm?.documents || []);
+    const value = Digit.SessionStorage.get("WS_DISCONNECTION");
+    const [documents, setDocuments] = useState( value.WSDisconnectionForm.documents || []);
     let routeLink = `/upyog-ui/citizen/ws/disconnect-application`;
     if(window.location.href.includes("/edit-application/"))
     routeLink=`/upyog-ui/citizen/ws/edit-disconnect-application`
@@ -130,12 +130,12 @@ import { convertDateToEpoch, convertEpochToDate, createPayloadOfWSDisconnection,
     }}>{t("WS_COMMON_SUMMARY")}</Header>
     <DisconnectTimeline currentStep={3} />
   
-    <Card className="ws-check-page-card">
-      <div className="ws-check-page-card-2">
+    <Card className="ws-auto-236">
+      <div className="ws-auto-237">
       <CardHeader styles={{
           fontSize: "28px"
         }}>{t("WS_DISCONNECTION_APPLICATION_DETAILS")}</CardHeader>
-      <LinkButton label={<EditIcon className="ws-check-page-btn-relative-mt-neg" />} onClick={() => routeTo(`${routeLink}/application-form`)} className="ws-check-page-btn" />
+      <LinkButton label={<EditIcon className="ws-auto-239" />} onClick={() => routeTo(`${routeLink}/application-form`)} className="ws-auto-238" />
       </div>
       <StatusTable>
         <Row className="border-none" label={t("WS_DISCONNECTION_CONSUMER_NUMBER")} text={value.connectionNo} />
@@ -146,12 +146,12 @@ import { convertDateToEpoch, convertEpochToDate, createPayloadOfWSDisconnection,
       </StatusTable>
     </Card>
  
-    <Card className="ws-check-page-card">
-      <div className="ws-check-page-card-2">
+    <Card className="ws-auto-240">
+      <div className="ws-auto-241">
         <CardHeader styles={{
           fontSize: "28px"
         }}>{t("WS_COMMON_DOCUMENT_DETAILS")}</CardHeader>
-          <LinkButton label={<EditIcon className="ws-check-page-btn-relative-mt-neg" />} onClick={() => routeTo(`${routeLink}/documents-upload`)} className="ws-check-page-btn" />
+          <LinkButton label={<EditIcon className="ws-auto-243" />} onClick={() => routeTo(`${routeLink}/documents-upload`)} className="ws-auto-242" />
           </div>
         {documents && documents?.map((doc, index) => <div key={`doc-${index}`}>
          {<div><CardSectionHeader>{t(doc?.documentType?.split('.').slice(0, 2).join('_'))}</CardSectionHeader>
@@ -159,7 +159,7 @@ import { convertDateToEpoch, convertEpochToDate, createPayloadOfWSDisconnection,
           {<WSDocument value={{
               documents: value.WSDisconnectionForm
             }} Code={doc?.documentType} index={index} showFileName={true} />}
-          {documents?.length != index + 1 ? <hr className="ws-check-page-mt-md-mb-md" /> : null}
+          {documents?.length != index + 1 ? <hr className="ws-auto-244" /> : null}
           </StatusTable>
           </div>}
           </div>)}

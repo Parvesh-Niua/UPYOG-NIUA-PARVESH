@@ -130,13 +130,16 @@ const MobileSearchApplication = ({ Controller, register, control, t, reset, prev
               <div>
                 <span className="link">
                   <Link
-                    to={`/upyog-ui/employee/payment/collect/${original?.["businessService"]}/${
+                    to={{
+                     // pathname: `/upyog-ui/citizen/payment/collect/${original?.["businessService"]}/${original?.["consumerCode"]}/tenantId=${original?.["tenantId"]}?workflow=mcollect`,
+                     pathname: `/upyog-ui/employee/payment/collect/${original?.["businessService"]}/${
                       original?.["consumerCode"]?.includes("WS") || original?.["consumerCode"]?.includes("SW")
                         ? encodeURIComponent(original?.["consumerCode"], "/", "+")
                         : original?.["consumerCode"]
                     }/tenantId=${original?.["tenantId"]}?workflow=${
                       original?.["consumerCode"]?.includes("WS") || original?.["consumerCode"]?.includes("SW") ? "WS" : "mcollect"
-                    }`}
+                    }`,
+                    }}
                   >
                     {t(`${"ABG_COLLECT"}`)}
                   </Link>
@@ -148,13 +151,15 @@ const MobileSearchApplication = ({ Controller, register, control, t, reset, prev
               <div>
                 <span className="link">
                   <Link
-                    to={`/upyog-ui/employee/payment/collect/${original?.["businessService"]}/${
-                      original?.["consumerCode"]?.includes("WS") || original?.["consumerCode"]?.includes("SW")
-                        ? encodeURIComponent(original?.["consumerCode"], "/", "+")
-                        : original?.["consumerCode"]
-                    }/tenantId=${original?.["tenantId"]}?workflow=${
-                      original?.["consumerCode"]?.includes("WS") || original?.["consumerCode"]?.includes("SW") ? "WS" : "mcollect"
-                    }`}
+                    to={{
+                      pathname: `/upyog-ui/employee/payment/collect/${original?.["businessService"]}/${
+                        original?.["consumerCode"]?.includes("WS") || original?.["consumerCode"]?.includes("SW")
+                          ? encodeURIComponent(original?.["consumerCode"], "/", "+")
+                          : original?.["consumerCode"]
+                      }/tenantId=${original?.["tenantId"]}?workflow=${
+                        original?.["consumerCode"]?.includes("WS") || original?.["consumerCode"]?.includes("SW") ? "WS" : "mcollect"
+                      }`,
+                    }}
                   >
                     {t(`${"ABG_GENERATE_NEW_BILL"}`)}
                   </Link>
@@ -168,7 +173,7 @@ const MobileSearchApplication = ({ Controller, register, control, t, reset, prev
                   <Link>
                     <a
                       href="javascript:void(0)"
-                      className="bills-mobile-search-application-clickable"
+                      className="text-primary-light cursor-pointer"
                       onClick={(value) => {
                         printRecieptMobile(original?.["businessService"], original?.["consumerCode"]);
                       }}
@@ -208,7 +213,7 @@ const MobileSearchApplication = ({ Controller, register, control, t, reset, prev
 
   return (
     <React.Fragment>
-      <div className="sideContent bills-mobile-search-application-top-spacing">
+      <div className="sideContent" style={{ marginLeft:"65%", marginTop:"-12%"}}>
                   <DownloadBtn className="mrlg cursorPointer"  onClick={() => handleExcelDownload(tabledata)}/>
       </div>
             <Header>{t("ABG_SEARCH_BILL_COMMON_HEADER")}:</Header>

@@ -14,7 +14,6 @@ import {
   Loader,
   CardLabelError,
   Toast,
-  MobileNumber,
 } from "@nudmcdgnpm/digit-ui-react-components";
 
 const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
@@ -340,7 +339,7 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
 
   /** Updates text input field in owner reducer and triggers real-time field validation. */
   function handleTextInputField(index, e, key) {
-    const val = typeof e === "object" && e?.target ? e.target.value : e;
+    const val = e.target.value;
     dispatch({
       type: "EDIT_CURRENT_OWNER_PROPERTY",
       payload: {
@@ -469,7 +468,7 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
     <React.Fragment>
 
       <FormStep config={config} onSelect={goNext} onSkip={onSkip} t={t} isDisabled={false}>
-        <CardLabel>{t("NOC_APPLICANT_TYPE_LABEL")} <span className="astericColor">*</span></CardLabel>
+        <CardLabel>{t("NOC_APPLICANT_TYPE_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
         <Dropdown
           selected={selectedMajorCategory}
           option={ownershipData?.major || []}
@@ -477,10 +476,10 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
           optionKey="i18nKey"
           t={t}
           placeholder={t("NOC_APPLICANT_TYPE_PLACEHOLDER")}
-          className="noc-noc-document-details-bottom-spacing-3"
+          style={{ marginBottom: "20px" }}
         />
 
-        <CardLabel>{t("NOC_APPLICANT_SUBTYPE_LABEL")} <span className="astericColor">*</span></CardLabel>
+        <CardLabel>{t("NOC_APPLICANT_SUBTYPE_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
         <Dropdown
           selected={selectedSubCategory}
           option={filteredSubCategories || []}
@@ -488,14 +487,14 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
           optionKey="i18nKey"
           t={t}
           placeholder={t("NOC_APPLICANT_SUBTYPE_PLACEHOLDER")}
-          className="noc-noc-document-details-bottom-spacing-3"
+          style={{ marginBottom: "20px" }}
         />
 
         {typeOfOwner === "INSTITUTIONAL" && (
           <div>
             {formState?.map((field, index) => (
               <div key={index}>
-                <CardLabel>{t("NOC_INSTITUTION_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardLabel>{t("NOC_INSTITUTION_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <TextInput
                   t={t}
                   type="text"
@@ -510,7 +509,7 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                   }}
                 />
                 {fieldErrors?.[index]?.institutionName && <CardLabelError>{fieldErrors[index].institutionName}</CardLabelError>}
-                <CardLabel>{t("NOC_TELEPHONE_NUMBER_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardLabel>{t("NOC_TELEPHONE_NUMBER_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <div className="field-container">
                   <span className="employee-card-input employee-card-input--front">+91</span>
                   <TextInput
@@ -528,8 +527,8 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                   />
                 </div>
                 {fieldErrors?.[index]?.telephoneNumber && <CardLabelError>{fieldErrors[index].telephoneNumber}</CardLabelError>}
-                <CardHeader className="noc-fire-noc-desktop-inbox-card">{t("NOC_AUTHORIZED_PERSON_DETAILS")}</CardHeader>
-                <CardLabel>{t("NOC_AUTHORIZED_PERSON_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardHeader style={{ marginTop: "20px" }}>{t("NOC_AUTHORIZED_PERSON_DETAILS")}</CardHeader>
+                <CardLabel>{t("NOC_AUTHORIZED_PERSON_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <TextInput
                   t={t}
                   type="text"
@@ -544,7 +543,7 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                   }}
                 />
                 {fieldErrors?.[index]?.name && <CardLabelError>{fieldErrors[index].name}</CardLabelError>}
-                <CardLabel>{t("NOC_INSTITUTION_DESIGNATION_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardLabel>{t("NOC_INSTITUTION_DESIGNATION_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <TextInput
                   t={t}
                   type="text"
@@ -559,7 +558,7 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                   }}
                 />
                 {fieldErrors?.[index]?.institutionDesignation && <CardLabelError>{fieldErrors[index].institutionDesignation}</CardLabelError>}
-                <CardLabel>{t("NOC_AUTHORIZED_PERSON_MOBILE_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardLabel>{t("NOC_AUTHORIZED_PERSON_MOBILE_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <div className="field-container">
                   <span className="employee-card-input employee-card-input--front">+91</span>
                   <TextInput
@@ -577,7 +576,7 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                   />
                 </div>
                 {fieldErrors?.[index]?.mobileNumber && <CardLabelError>{fieldErrors[index].mobileNumber}</CardLabelError>}
-                <CardLabel>{t("NOC_AUTHORIZED_PERSON_EMAIL_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardLabel>{t("NOC_AUTHORIZED_PERSON_EMAIL_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <TextInput
                   t={t}
                   type="text"
@@ -592,7 +591,7 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                   }}
                 />
                 {fieldErrors?.[index]?.emailId && <CardLabelError>{fieldErrors[index].emailId}</CardLabelError>}
-                <CardLabel>{t("NOC_OFFICIAL_CORRESPONDENCE_ADDRESS_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardLabel>{t("NOC_OFFICIAL_CORRESPONDENCE_ADDRESS_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <TextInput
                   t={t}
                   type="text"
@@ -626,26 +625,29 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                       paddingTop: "20px",
                       marginTop: "15px",
                       borderColor: "#f3f3f3",
-                      background: "#FAFAFA",
+                      background: "var(--grey-light)",
                     }
                     : {}
                 }
               >
-                <div className="noc-noc-owner-details-flex-row">
-                  <CardLabel className="noc-noc-document-details-card">
+                <div className="flex justify-between items-center">
+                  <CardLabel className="font-bold">
                     {typeOfOwner === "MULTIOWNER" ? `${t("NOC_APPLICANT_INFORMATION_SUBHEADER")} - ${index + 1}` : t("NOC_APPLICANT_INFORMATION_SUBHEADER")}
                   </CardLabel>
                   {typeOfOwner === "MULTIOWNER" && formState.length > 1 && (
                     <LinkButton
                       label={t("NOC_REMOVE_OWNER_LABEL")}
                       onClick={() => dispatch({ type: "REMOVE_THIS_OWNER", payload: { index } })}
-                      className="noc-noc-owner-details-action-btn"
+                      className="text-primary-light text-sm"
                     />
                   )}
                 </div>
 
-                <CardLabel>{t("NOC_APPLICANT_MOBILE_NO_LABEL")} <span className="astericColor">*</span></CardLabel>
-                  <MobileNumber
+                <CardLabel>{t("NOC_APPLICANT_MOBILE_NO_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
+                <div className="field-container">
+                  <span className="employee-card-input employee-card-input--front">+91</span>
+                  <TextInput
+                    type="text"
                     t={t}
                     name="mobileNumber"
                     value={field.mobileNumber || ""}
@@ -657,9 +659,10 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                       title: t("CORE_COMMON_APPLICANT_MOBILE_NUMBER_INVALID"),
                     }}
                   />
+                </div>
                 {fieldErrors?.[index]?.mobileNumber && <CardLabelError>{fieldErrors[index].mobileNumber}</CardLabelError>}
 
-                <CardLabel>{t("NOC_APPLICANT_NAME_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardLabel>{t("NOC_APPLICANT_NAME_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <TextInput
                   t={t}
                   type="text"
@@ -685,7 +688,7 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                   onSelect={(val) => handleSelectorInput(index, val, "gender")}
                 />
 
-                <CardLabel>{t("NOC_APPLICANT_DOB_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardLabel>{t("NOC_APPLICANT_DOB_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <TextInput
                   t={t}
                   type="date"
@@ -715,7 +718,7 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                 />
                 {fieldErrors?.[index]?.emailId && <CardLabelError>{fieldErrors[index].emailId}</CardLabelError>}
 
-                <CardLabel>{t("NOC_APPLICANT_FATHER_HUSBAND_NAME_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardLabel>{t("NOC_APPLICANT_FATHER_HUSBAND_NAME_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <TextInput
                   t={t}
                   type="text"
@@ -731,7 +734,7 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                 />
                 {fieldErrors?.[index]?.fatherOrHusbandName && <CardLabelError>{fieldErrors[index].fatherOrHusbandName}</CardLabelError>}
 
-                <CardLabel>{t("NOC_APPLICANT_RELATIONSHIP_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardLabel>{t("NOC_APPLICANT_RELATIONSHIP_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <RadioButtons
                   t={t}
                   options={relationshipOptions}
@@ -756,7 +759,7 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                 />
                 {fieldErrors?.[index]?.pan && <CardLabelError>{fieldErrors[index].pan}</CardLabelError>}
 
-                <CardLabel>{t("NOC_APPLICANT_CORRESPONDENCE_ADDRESS_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardLabel>{t("NOC_APPLICANT_CORRESPONDENCE_ADDRESS_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <TextInput
                   t={t}
                   type="text"
@@ -772,7 +775,7 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
                 />
                 {fieldErrors?.[index]?.correspondenceAddress && <CardLabelError>{fieldErrors[index].correspondenceAddress}</CardLabelError>}
 
-                <CardLabel>{t("NOC_SPECIAL_APPLICANT_CATEGORY_LABEL")} <span className="astericColor">*</span></CardLabel>
+                <CardLabel>{t("NOC_SPECIAL_APPLICANT_CATEGORY_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
                 <Dropdown
                   t={t}
                   option={specialCategories}
@@ -785,11 +788,15 @@ const NocOwnerDetails = ({ t, config, onSelect, userType, formData }) => {
             ))}
 
             {typeOfOwner === "MULTIOWNER" && (
-              <div className="noc-noc-document-details-card-2">
+              <div style={{ marginTop: "15px" }}>
                 <button
                   type="button"
                   onClick={() => dispatch({ type: "ADD_NEW_OWNER" })}
-                  className="noc-noc-owner-details-clickable"
+                  className="text-primary-light" style={{ background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    fontWeight: "bold",
+                    padding: "10px 0px", }}
                 >
                   {t("NOC_ADD_APPLICANT_LABEL")}
                 </button>

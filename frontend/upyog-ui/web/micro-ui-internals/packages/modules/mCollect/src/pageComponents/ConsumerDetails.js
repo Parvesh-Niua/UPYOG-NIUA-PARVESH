@@ -96,7 +96,7 @@ const OwnerForm1 = (_props) => {
   } = _props;
 
   const { control, formState: localFormState, watch, setError: setLocalError, clearErrors: clearLocalErrors, setValue, trigger, getValues } = useForm();
-  const formValue = useWatch({ control });
+  const formValue = watch();
   const { errors, touchedFields } = localFormState;
   // console.log("errorssssss", errors)
   const isMobile = window.Digit.Utils.browser.isMobile();
@@ -175,7 +175,7 @@ const OwnerForm1 = (_props) => {
           </LabelFieldPair>
           <CardLabelError style={errorStyle}>{touchedFields?.ConsumerName ? errors?.ConsumerName?.message : ""}</CardLabelError>
           <LabelFieldPair>
-            <CardLabel className="card-label-smaller mc-address-details-card">{`${t("UC_MOBILE_NUMBER")}`}<span className="check-page-link-button"> *</span></CardLabel>
+            <CardLabel style={{ paddingTop: "10px" }} className="card-label-smaller">{`${t("UC_MOBILE_NUMBER")}`}<span className="check-page-link-button"> *</span></CardLabel>
             <div className="field">
               <Controller
                 control={control}
@@ -194,7 +194,7 @@ const OwnerForm1 = (_props) => {
                     onBlur={field.onBlur}
                     errorStyle={(touchedFields?.mobileNumber && errors?.mobileNumber?.message) ? true : false}
                     disable={isEdit}
-                  //style={ isMulitpleOwners ? { background: "#FAFAFA" }: ""}
+                  //style={ isMulitpleOwners ? { background: "var(--grey-light)" }: ""}
                   />
                 )}
               />
@@ -203,7 +203,7 @@ const OwnerForm1 = (_props) => {
           <div>
             <CardLabelError style={errorStyle}>{touchedFields?.mobileNumber ? errors?.mobileNumber?.message : ""}</CardLabelError>
             <LabelFieldPair>
-              <CardLabel className="card-label-smaller mc-address-details-card">{`${t("UC_EMAIL_ID")}`}</CardLabel>
+              <CardLabel style={{ paddingTop: "10px" }} className="card-label-smaller">{`${t("UC_EMAIL_ID")}`}</CardLabel>
               <div className="field">
                 <Controller
                   control={control}
@@ -224,7 +224,7 @@ const OwnerForm1 = (_props) => {
                 />
               </div>
             </LabelFieldPair>
-            {formData?.consomerDetails1 && formData?.consomerDetails1[0]?.emailId && errors && <span className="mc-consumer-details-required-asterisk">{errors?.emailId?.message}</span>}
+            {formData?.consomerDetails1 && formData?.consomerDetails1[0]?.emailId && errors && <span style={{ color: "red" }}>{errors?.emailId?.message}</span>}
           </div>
         </div>
       </div>

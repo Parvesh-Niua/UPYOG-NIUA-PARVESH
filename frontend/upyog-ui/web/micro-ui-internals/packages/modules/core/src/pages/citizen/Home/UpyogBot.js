@@ -2,6 +2,8 @@
 import React, { useState, useRef } from "react";
 // Chatbot launcher logo image
 import logo from "./logo.png";
+// CSS keyframe animations and inline style objects for the chatbot UI
+import { animations, styles } from "./UpyogBotStyles";
 
 /**
  * Upyog Component
@@ -12,7 +14,7 @@ import logo from "./logo.png";
  *     The chatbot UI header is displayed with logo and close button.
  *     An iframe loads the external UPYOG voice assistant.
  *  Clicking the close button triggers `handleChatbotClose()`, collapsing the popup and showing the launcher button again.
- *  Styling and animations are managed via UpyogBot.scss (no inline CSS to comply with CSP).
+ *  CSS animations are injected dynamically for smooth UI transitions.
  */
 
 function UpyogBot() {
@@ -61,40 +63,46 @@ function UpyogBot() {
 
   return (
     <>
+      {/* Inject CSS keyframe animations required by the chatbot UI */}
+      <style>{animations}</style>
+
       {/* Launcher button — visible only when the chatbot is closed */}
       {!isOpen && (
         <button
           className="chat-launcher"
+          style={styles.launcherButton}
           onClick={toggleChatbot}
-          aria-label="Open Upyog Voice Assistant"
         >
           {/* Logo acts as the visual trigger for opening the chatbot */}
           <img
             src={logo}
             alt="UPYOGITA"
-            className="chat-launcher-img"
+            style={styles.launcherImage}
           />
         </button>
       )}
 
       {/* Chatbot popup — visible only when isOpen is true */}
       {isOpen && (
-        <div className="chat-popup">
+        <div
+          className="chat-popup"
+          style={styles.popup}
+        >
           {/* Popup header: logo on the left, close button on the right */}
-          <div className="chat-popup-header">
-            <div className="chat-popup-logo-wrapper">
+          <div style={styles.header}>
+            <div style={styles.logoWrapper}>
               <img
                 src={logo}
                 alt="UPYOGITA"
-                className="chat-popup-logo-img"
+                style={styles.logoImage}
               />
             </div>
 
             {/* Close button — collapses the popup back to the launcher */}
             <button
-              className="close-btn chat-popup-close-btn"
+              className="close-btn"
               onClick={handleChatbotClose}
-              aria-label="Close Upyog Voice Assistant"
+              style={styles.closeButton}
             >
               {/* SVG cross icon (18×18 viewport mapped to 20px render size) */}
               <svg
@@ -127,7 +135,7 @@ function UpyogBot() {
             src={Digit.UpyogBotService.url()}
             onLoad={handleIframeLoad}
             title="UPYOG Chatbot"
-            className="chat-popup-iframe"
+            style={styles.iframe}
             allow="microphone"
           />
         </div>

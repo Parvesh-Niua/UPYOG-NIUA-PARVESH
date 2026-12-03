@@ -31,11 +31,11 @@ const StakeholderResponse = (props) => {
           applicationNumber={bparegData?.applicationNumber}
           info={t("BPA_NEW_STAKEHOLDER_REGISTRATION_APP_LABEL")}
           successful={bparegData?.status == "REJECTED" ? false : true}
-          className="obps-acknowledgement-container-padding"
+          style={{ padding: "10px" }}
           headerStyles={{fontSize: "32px", wordBreak: "break-word"}}
         />
-        <CardText className="obps-obpsresponse-card">{getSubHeaderMessage()}</CardText>
-        <ActionBar className="obps-obpsresponse-flex-row">
+        <CardText style={{ paddingBottom: "10px", marginBottom: "10px" }}>{getSubHeaderMessage()}</CardText>
+        <ActionBar className="flex justify-end" style={{ alignItems: "baseline" }}>
           <SubmitBar
             label={t("CORE_COMMON_GO_TO_HOME")}
             onSubmit={onSubmit}

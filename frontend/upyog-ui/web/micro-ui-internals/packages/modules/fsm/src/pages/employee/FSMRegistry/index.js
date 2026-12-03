@@ -242,9 +242,9 @@ const FSMRegistry = () => {
             label: t("ES_FSM_REGISTRY_SEARCH_VEHICLE_NUMBER"),
             name: "registrationNumber",
             labelChildren: (
-              <div className="tooltip fsm-add-vehicle-bottom-spacing">
+              <div className="tooltip" style={{ paddingLeft: "10px", marginBottom: "-3px" }}>
                 <InfoIcon />
-                <span className="tooltiptext fsm-add-vehicle-text-style">
+                <span className="tooltiptext text-sm" style={{ width: "150px", left: "230%" }}>
                   {t("ES_FSM_VEHICLE_FORMAT_TIP")}
                 </span>
               </div>

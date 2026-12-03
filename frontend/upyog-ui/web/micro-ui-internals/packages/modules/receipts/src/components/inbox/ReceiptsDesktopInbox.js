@@ -76,11 +76,11 @@ const ReceiptsDesktopInbox = ({ tableConfig, filterComponent, ...props }) => {
     result = <Loader />;
   } else if (data?.length === 0) {
     result = (
-      <Card className="rcpt-application-card-card">
+      <Card style={{ marginTop: 20 }}>
         {t("CS_MYAPPLICATIONS_NO_APPLICATION")
           .split("\\n")
           .map((text, index) => (
-            <p key={index} className="rcpt-application-card-centered">
+            <p key={index} className="text-center">
               {text}
             </p>
           ))}
@@ -152,7 +152,7 @@ const ReceiptsDesktopInbox = ({ tableConfig, filterComponent, ...props }) => {
           </div>
         </div>
       )}
-      <div className="rcpt-receipts-filter-wrapper">
+      <div style={{ flex: 1 }}>
         <SearchApplication
           defaultSearchParams={props.defaultSearchParams}
           onSearch={props.onSearch}
@@ -162,7 +162,7 @@ const ReceiptsDesktopInbox = ({ tableConfig, filterComponent, ...props }) => {
           isInboxPage={!props?.isSearch}
           searchParams={props.searchParams}
         />
-        <div className={`result ${!props?.isSearch ? "inbox-result--with-margin" : "inbox-result--no-margin"}`}>
+        <div className="result" style={{ marginLeft: !props?.isSearch ? "24px" : "", flex: 1 }}>
           {result}
         </div>
       </div>

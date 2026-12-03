@@ -27,7 +27,7 @@ const MobileInbox = ({ data, t, title, iconName, links, searchFields, searchPara
     })
   }
   return (
-    <div className="eng-mobile-inbox-container-padding">
+    <div style={{ padding: 0 }}>
       <div className="inbox-container">
         <div className="filters-container">
           {/* {!isFstpOperator && !isSearch && <ApplicationLinks linkPrefix={parentRoute} isMobile={true} />} */}

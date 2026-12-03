@@ -1,5 +1,5 @@
 import { DetailsCard, Loader, Table, Modal } from "@nudmcdgnpm/digit-ui-react-components";
-import React, { memo, useMemo, useState, useEffect } from "react";
+import React, { memo, useMemo, useState } from "react";
 import { Link,  } from "react-router-dom";
 import PropertyInvalidMobileNumber from "../../pages/citizen/MyProperties/PropertyInvalidMobileNumber";
 
@@ -12,10 +12,6 @@ const SearchPTID = ({ tenantId, t, payload, showToast, setShowToast,ptSearchConf
     /* ...defaultValues,   to enable pagination */
     ...payload
   });
-
-  useEffect(() => {
-    setSearchQuery({ ...payload });
-  }, [payload]);
   const [showModal, setShowModal] = useState(false);
   const [showUpdateNo, setShowUpdateNo] = useState(false);
   const [selectedProperty, setSelectedProperty] = useState(null);
@@ -119,20 +115,13 @@ const SearchPTID = ({ tenantId, t, payload, showToast, setShowToast,ptSearchConf
     Header: t("PT_COMMON_TABLE_COL_STATUS_LABEL"),
     Cell: ({
       row
-    }) => {
-      const status = row?.original?.status || "NA";
-      const statusClass = status.toLowerCase();
-      return <span className={`pt-status-badge pt-status-${statusClass}`}>{t(status)}</span>;
-    },
+    }) => GetCell(t(row?.original?.status || "NA")),
     disableSortBy: true
   }, {
     Header: t("PT_AMOUNT_DUE"),
     Cell: ({
       row
-    }) => {
-      const due = row?.original?.due;
-      return <span className="pt-due-amount-cell">{due ? `₹ ${due}` : t("PT_NA")}</span>;
-    },
+    }) => GetCell(row?.original?.due ? `₹ ${row?.original?.due}` : t("PT_NA")),
     disableSortBy: true
   }, {
     Header: t("ES_SEARCH_ACTION"),
@@ -142,7 +131,7 @@ const SearchPTID = ({ tenantId, t, payload, showToast, setShowToast,ptSearchConf
     }) => {
       return <div>
               {row.original?.due > 0 && Digit.Utils.didEmployeeHasRole("PT_CEMP") ? <span className="link"> 
-                  <a onClick={() => handleCollectTaxClick(row.original)} className="pt-collect-tax-btn">{t("ES_PT_COLLECT_TAX")}</a>
+                  <a onClick={() => handleCollectTaxClick(row.original)} className="pt-auto-28">{t("ES_PT_COLLECT_TAX")}</a>
                 </span> : null}
             </div>;
     }
@@ -152,8 +141,7 @@ const SearchPTID = ({ tenantId, t, payload, showToast, setShowToast,ptSearchConf
     showToast && setShowToast(null);
     return <Loader />;
   }
-  const tableData = Object.values(data?.FormattedData || {}) || [];
-  if (error && tableData.length === 0) {
+  if (error) {
     !showToast && setShowToast({
       error: true,
       label: error?.response?.data?.Errors?.[0]?.code || error
@@ -174,6 +162,7 @@ const SearchPTID = ({ tenantId, t, payload, showToast, setShowToast,ptSearchConf
       return obj;
     });
   };
+  const tableData = Object.values(data?.FormattedData || {}) || [];
   if (ptSearchConfig?.ptSearchCount && payload.locality && tableData && tableData.length > ptSearchConfig?.ptSearchCount) {
     !showToast && setShowToast({
       error: true,
@@ -181,8 +170,15 @@ const SearchPTID = ({ tenantId, t, payload, showToast, setShowToast,ptSearchConf
     });
     return null;
   }
-  return <div className="pt-search-results-container">
-      {data?.Properties?.length === 0 ? <PTEmptyResultInbox data={true}></PTEmptyResultInbox> : isMobile ? <DetailsCard data={getData(tableData)} t={t} /> : <Table t={t} data={tableData} totalRecords={data?.Properties?.length} columns={columns} getCellProps={() => ({})} manualPagination={false} disableSort={true} />}
+  return <React.Fragment>
+      {data?.Properties?.length === 0 ? <PTEmptyResultInbox data={true}></PTEmptyResultInbox> : isMobile ? <DetailsCard data={getData(tableData)} t={t} /> : <Table t={t} data={tableData} totalRecords={data?.Properties?.length} columns={columns} getCellProps={cellInfo => {
+      return {
+        style: {
+          padding: "20px 18px",
+          fontSize: "16px"
+        }
+      };
+    }} manualPagination={false} disableSort={true} />}
 
       {showModal ? <Modal headerBarMain={<h1 className="heading-m">{showUpdateNo ? t("PTUPNO_HEADER") : t("PT_INVALID_MOBILE_NO")}</h1>} headerBarEnd={<CloseBtn onClick={() => {
       setShowModal(false);
@@ -222,6 +218,6 @@ const SearchPTID = ({ tenantId, t, payload, showToast, setShowToast,ptSearchConf
           {!showUpdateNo && <PropertyInvalidMobileNumber propertyId={selectedProperty?.propertyId} userType={"employee"} skipNContinue={skipNContinue} updateMobileNumber={updateMobileNumber} />}
         </Modal> : null}
 
-    </div>;
+    </React.Fragment>;
 };
 export default SearchPTID;

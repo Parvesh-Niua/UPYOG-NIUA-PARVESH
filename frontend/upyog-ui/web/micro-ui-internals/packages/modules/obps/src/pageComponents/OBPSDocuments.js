@@ -33,20 +33,20 @@ function OBPSDocument({ value = {}, Code, index, isNOC = false, svgStyles = { wi
   }
 
   return (
-    <div className="obps-obpsdocuments-top-spacing">
+    <div style={{ marginTop: "19px" }}>
       <React.Fragment>
-        <div className="obps-document-details-flex-container">
+        <div className="flex" style={{ flexWrap: "wrap" }}>
           {documents.length > 0 ?
-            <div className="obps-obpsdocuments-flex-row">
+            <div className="flex justify-start" style={{ flexWrap: "wrap" }}>
               {documents?.map((document, index) => {
                 let documentLink = pdfDownloadLink(data.pdfFiles, document?.fileStoreId);
                 return (
-                  <a target="_blank" href={documentLink} className="obps-obpsdocuments-spacing" key={index}>
-                    <div className="obps-document-details-flex-row-2">
+                  <a target="_blank" href={documentLink} style={{ minWidth: "80px", marginRight: "10px", maxWidth: "100px", height: "auto" }} key={index}>
+                    <div className="flex justify-center">
                       <PDFSvg />
                     </div>
-                    {isStakeHolder ? <p className="obps-obpsdocuments-centered">{t(`BPAREG_HEADER_${stringReplaceAll(Code?.toUpperCase(), ".", "_")}`)}</p> : null}  {/* document?.fileName ? `${document?.fileName}` : `${t(`ES_COMMON_DOC_DOCUMENT`)} - ${index + 1}` */}
-                    {!isStakeHolder ? <p className="obps-obpsdocuments-centered">{`${t(Code)}`}</p> : null}
+                    {isStakeHolder ? <p className="text-text-secondary mt-sm text-center">{t(`BPAREG_HEADER_${stringReplaceAll(Code?.toUpperCase(), ".", "_")}`)}</p> : null}  {/* document?.fileName ? `${document?.fileName}` : `${t(`ES_COMMON_DOC_DOCUMENT`)} - ${index + 1}` */}
+                    {!isStakeHolder ? <p className="text-text-secondary mt-sm text-center">{`${t(Code)}`}</p> : null}
                   </a>
                 );
               })}

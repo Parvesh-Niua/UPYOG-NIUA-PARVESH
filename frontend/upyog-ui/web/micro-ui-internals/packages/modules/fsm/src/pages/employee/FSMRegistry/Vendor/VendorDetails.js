@@ -295,12 +295,12 @@ const VendorDetails = (props) => {
     <React.Fragment>
       {!isLoading ? (
         <React.Fragment>
-          <Header className="fsm-driver-details-header">{t("ES_FSM_REGISTRY_VENDOR_DETAILS")}</Header>
+          <Header className="mb-md">{t("ES_FSM_REGISTRY_VENDOR_DETAILS")}</Header>
           <div style={!isMobile ? { marginLeft: "-15px" } : {}}>
-            <Card className="fsm-registry-inbox-wrapper">
+            <Card style={{ position: "relative" }}>
               {dsoData?.[0]?.employeeResponse?.map((detail, index) => (
                 <React.Fragment key={index}>
-                  {index > 0 && <CardSectionHeader className="fsm-application-timeline-header">{t(detail.title)}</CardSectionHeader>}
+                  {index > 0 && <CardSectionHeader className="mb-md mt-xl">{t(detail.title)}</CardSectionHeader>}
                   <div style={!isMobile ? { marginLeft: "-15px" } : {}}>
                     <StatusTable>
                       {detail?.values?.map((value, index) => {
@@ -322,12 +322,12 @@ const VendorDetails = (props) => {
                               <h2>
                                 {t(detail.type)} {index + 1}
                               </h2>
-                              <div className="fsm-registry-search-flex-container">
+                              <div className="flex">
                                 <span onClick={() => onEdit(data, detail.type, data.id)}>
-                                  <EditIcon className="edit fsm-vendor-details-clickable" fill="#a82227" />
+                                  <EditIcon className="cursor-pointer edit" style={{ marginRight: "20px" }} fill="var(--primary-main)" />
                                 </span>
                                 <span onClick={() => onDelete(data, detail.type, data.id)}>
-                                  <DeleteIcon className="delete fsm-registry-inbox-clickable" fill="#a82227" />
+                                  <DeleteIcon className="cursor-pointer delete" fill="var(--primary-main)" />
                                 </span>
                               </div>
                             </div>
@@ -347,7 +347,7 @@ const VendorDetails = (props) => {
                       })}
                       {detail.type && (
                         <div
-                          className="fsm-vendor-details-clickable-2"
+                          className="text-primary-main cursor-pointer" style={{ marginLeft: "16px" }}
                           onClick={() => onActionSelect(detail.type === "ES_FSM_REGISTRY_DETAILS_TYPE_DRIVER" ? "ADD_DRIVER" : "ADD_VEHICLE")}
                         >
                           {t(`${detail.type}_ADD`)}
@@ -379,7 +379,7 @@ const VendorDetails = (props) => {
               actionSaveLabel={t(selectedAction === "DELETE" ? "ES_EVENT_DELETE" : "CS_COMMON_SUBMIT")}
               actionSaveOnSubmit={handleVendorUpdate}
             >
-              <Card className="fsm-driver-details-card">{renderModalContent()}</Card>
+              <Card style={{ boxShadow: "none" }}>{renderModalContent()}</Card>
             </Modal>
           )}
           {showToast && (
@@ -389,7 +389,7 @@ const VendorDetails = (props) => {
               onClose={closeToast}
             />
           )}
-          <ActionBar className="fsm-index-wrapper">
+          <ActionBar style={{ zIndex: "19" }}>
             {displayMenu ? (
               <Menu localeKeyPrefix={"ES_FSM_REGISTRY_ACTION"} options={["EDIT", "DELETE", "HOME"]} t={t} onSelect={onActionSelect} />
             ) : null}

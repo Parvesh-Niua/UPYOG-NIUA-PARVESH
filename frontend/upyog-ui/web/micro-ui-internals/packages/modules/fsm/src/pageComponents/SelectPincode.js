@@ -84,7 +84,7 @@ const SelectPincode = ({ t, config, onSelect, formData = {}, userType, register,
             </div>
           </LabelFieldPair>
           {pincodeServicability && (
-            <CardLabelError className="fsm-fsmselect-pincode-card">
+            <CardLabelError className="text-xs" style={{ width: "70%", marginLeft: "30%", marginTop: "-21px" }}>
               {t(pincodeServicability)}
             </CardLabelError>
           )}

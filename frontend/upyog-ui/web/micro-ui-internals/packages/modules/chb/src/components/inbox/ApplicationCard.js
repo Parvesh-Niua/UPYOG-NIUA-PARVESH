@@ -49,11 +49,11 @@ export const ApplicationCard = ({
   let result;
   if (!data || data?.length === 0) {
     result = (
-      <Card className="chb-chbdesktop-inbox-card">
+      <Card style={{ marginTop: 20 }}>
         {t("CS_MYAPPLICATIONS_NO_APPLICATION")
           .split("\\n")
           .map((text, index) => (
-            <p key={index} className="chb-chbdesktop-inbox-centered">
+            <p key={index} className="text-center">
               {text}
             </p>
           ))}

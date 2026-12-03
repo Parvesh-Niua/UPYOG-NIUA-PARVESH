@@ -89,7 +89,7 @@ export const getActionButton = (businessService, receiptNumber) => {
   const { t } = useTranslation();
   return (
     <a
-      className="bills-mobile-search-application-clickable"
+      className="text-primary-light cursor-pointer"
       onClick={() => {
         printReciept(businessService, receiptNumber);
       }}
@@ -104,7 +104,7 @@ export const getBillNumber = (businessService, consumerCode, billNumber) => {
   return (
     <a
       href="javascript:void(0)"
-      className="bills-mobile-search-application-clickable"
+      className="text-primary-light cursor-pointer"
       onClick={() => {
         printBill(businessService, consumerCode);
       }}
@@ -131,7 +131,7 @@ export const getRetryButton = (key, tenantId, locality, isConsolidated, business
   return (
     <>
     <div
-      className="bills-mobile-search-application-clickable"
+      className="text-primary-light cursor-pointer"
       onClick={() => {
         retrywnsDownloadBill(key, tenantId, locality, isConsolidated, businessService,setShowToast,t);
       }}
@@ -146,7 +146,7 @@ export const getCancelButton = (jobid,setShowToast,t) => {
   
   return (
     <div
-      className="bills-mobile-search-application-clickable"
+      className="text-primary-light cursor-pointer"
       onClick={() => {
         cancelwnsDownloadBill(jobid,setShowToast,t);
       }}

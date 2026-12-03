@@ -178,11 +178,11 @@ const VSearchCertificate = () => {
 
     return (
         <React.Fragment>
-            <div className="core-cmsearch-certificate-fullwidth">
-                <div className="h1 core-cmsearch-certificate-text-style">{t("SEARCH_CERTIFICATE")}</div>
+            <div style={{ width: "100%", height: "200px", marginLeft: "2%", marginRight: "2%", marginTop: "20px", marginBottom: "20px" }}>
+                <div className="h1" style={{ fontSize: "40px", fontFamily: "Roboto Condensed", color: "#582766" }}>{t("SEARCH_CERTIFICATE")}</div>
                 <SearchForm onSubmit={onSubmit} handleSubmit={handleSubmit} className="verification-search-form">
                     <SearchField>
-                        <label className="astericColor core-cmsearch-certificate-text-style-2" >{t("CERTIFICATE_TYPE")}</label>
+                        <label className="astericColor" style={{ fontSize: "19px" }} >{t("CERTIFICATE_TYPE")}</label>
                         <Controller
                             control={control}
                             name="certificateType"
@@ -204,7 +204,7 @@ const VSearchCertificate = () => {
                     </SearchField>
                     {!user?.info && (
                         <SearchField>
-                            <label className="astericColor core-cmsearch-certificate-text-style-2">
+                            <label className="astericColor" style={{ fontSize: "19px" }}>
                                 {t("CITY")}
                             </label>
                             <Controller
@@ -230,7 +230,7 @@ const VSearchCertificate = () => {
                         </SearchField>
                     )}
                     <SearchField>
-                        <label className="astericColor core-cmsearch-certificate-text-style-2">{t("CERTIFICATE_NUMBER")}</label>
+                        <label className="astericColor" style={{ fontSize: "19px" }}>{t("CERTIFICATE_NUMBER")}</label>
                         <TextInput
                             name="certificateNo"
                             t={t}
@@ -239,7 +239,8 @@ const VSearchCertificate = () => {
                             placeholder={"Please enter unique certificate number"}
                             value={certificate_No}
                             onChange={setcertificate_No}
-                            className="verificationInput core-assets-qrcode-fullwidth"
+                            style={{ width: "100%" }}
+                            className = "verificationInput"
                         />
                     </SearchField>
                     <SearchField>
@@ -257,7 +258,7 @@ const VSearchCertificate = () => {
                             disabled={!ishuman || !certificate_name || !certificate_No || (!user?.info && !selectedCity)}
                         />
                         <p
-                            className="core-cmsearch-certificate-top-spacing"
+                            style={{ marginTop: "10px" }}
                             onClick={() => {
                                 reset({
                                     applicationNo: "",

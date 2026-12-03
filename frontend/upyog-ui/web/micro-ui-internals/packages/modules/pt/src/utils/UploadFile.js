@@ -284,7 +284,7 @@ const UploadFileDigiLocker = props => {
     };
   };
   const Close = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
-        <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="#0B0C0C" />
+        <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="var(--text-primary)" />
     </svg>;
   const showHint = props?.showHint || false;
   const chooseFileButtonStyle = {
@@ -298,9 +298,9 @@ const UploadFileDigiLocker = props => {
       <div className={`upload-file ${user_type === "employee" ? "" : "upload-file-max-width"} ${props.disabled ? " disabled" : ""}`} style={extraStyles?.uploadFile ? extraStyles?.uploadFile : {}}>
         <div style={extraStyles ? extraStyles?.containerStyles : null}>
           <ButtonSelector theme="border" label={t("CS_COMMON_CHOOSE_FILE")} style={chooseFileButtonStyle} textStyles={props?.textStyles} type={props.buttonType} />
-          <span className="pt-upload-file-bold">OR</span>
-          <div className="col col-md-4  text-md-center p-0 pt-upload-file-item">
-             <button className="digilocker-btn" type="submit" onClick={e => fetchDigiLockerDocuments(e)}><img src="https://meripehchaan.gov.in/assets/img/icon/digi.png" class="mr-2" className="pt-upload-file-btn"></img>Fetch from DigiLocker</button>
+          <span className="pt-auto-171">OR</span>
+          <div className="col col-md-4  text-md-center p-0 pt-auto-172">
+             <button className="digilocker-btn" type="submit" onClick={e => fetchDigiLockerDocuments(e)}><img src="https://meripehchaan.gov.in/assets/img/icon/digi.png" class="mr-2" className="pt-auto-173"></img>Fetch from DigiLocker</button>
                 </div>
             {props?.uploadedFiles?.map((file, index) => {
           const fileDetailsData = file[1];
@@ -331,7 +331,7 @@ const UploadFileDigiLocker = props => {
         target.value = "";
       }} />
       </div>
-      {props.iserror && <p className="pt-upload-file-red">{props.iserror}</p>}
+      {props.iserror && <p className="pt-auto-174">{props.iserror}</p>}
       {props?.showHintBelow && <p className="cell-text">{t(props?.hintText)}</p>}
     </Fragment>;
 };

@@ -358,10 +358,10 @@ const ApplicationDetails = (props) => {
       {!isLoading ? (
         <React.Fragment>
         <div className="cardHeaderWithOptions" style={isMobile ? {} : {width:"100%", display:"flex", alignItems:"center"}}>
-        <div  className="fsm-application-details-wrapper">
+        <div  className="text-left" style={{ flexGrow:1 }}>
         <Header>{t("CS_FSM_APPLICATION_DETAIL_TITLE_APPLICATION_DETAILS")}</Header>
         </div>
-        <div className="fsm-application-details-flex-row">
+        <div className="flex items-center justify-end" style={{ flexDirection:"row-reverse", marginTop:"-25px", gap:"10px" }}>
         {dowloadOptions && dowloadOptions.length > 0 && !showReceiptOptions && (
           <MultiLink
             className="multilinkWrapper"
@@ -371,10 +371,10 @@ const ApplicationDetails = (props) => {
           />
         )}
         
-          <LinkButton label={t("VIEW_TIMELINE")} className="fsm-application-details-action-btn" onClick={handleViewTimeline}></LinkButton>
+          <LinkButton label={t("VIEW_TIMELINE")} className="text-primary-main" onClick={handleViewTimeline}></LinkButton>
 
         </div> 
-        <div className="fsm-application-details-flex-row-2">
+        <div className="flex items-center" style={{ flexDirection:"row-reverse", gap:"10px", marginTop:"-25px", zIndex:"10" }}>
         {receiptOptions && receiptOptions.length > 0 && showReceiptOptions && (
           <MultiLink
             className="multilinkWrapper"
@@ -386,11 +386,11 @@ const ApplicationDetails = (props) => {
         )}   
         </div>    
       </div>
-          <Card className="fsm fsm-registry-inbox-wrapper">
+          <Card className="fsm" style={{ position: "relative" }}>
             {/* {!DSO && (
               <LinkButton
-                label={<span className="custom-style">{t("ES_APPLICATION_DETAILS_VIEW_AUDIT_TRAIL")}</span>}
-                className="custom-style"
+                label={<span className="text-primary-light" style={{ marginLeft: "8px" }}>{t("ES_APPLICATION_DETAILS_VIEW_AUDIT_TRAIL")}</span>}
+                style={{ position: "absolute", top: 0, right: 20 }}
                 onClick={() => {
                   navigate(props.parentRoute + "/application-audit/" + applicationNumber);
                 }}
@@ -398,8 +398,8 @@ const ApplicationDetails = (props) => {
             )} */}
             {applicationDetails?.applicationDetails.map((detail, index) => (
               <React.Fragment key={index}>
-                {index === 0 ? null : ( // <CardSubHeader className="custom-style">{t(detail.title)}</CardSubHeader>
-                  <CardSectionHeader className="fsm-application-timeline-header">{t(detail.title)}</CardSectionHeader>
+                {index === 0 ? null : ( // <CardSubHeader className="mb-md">{t(detail.title)}</CardSubHeader>
+                  <CardSectionHeader className="mb-md mt-xl">{t(detail.title)}</CardSectionHeader>
                 )}
                 <StatusTable>
                   {detail?.values?.map((value, index) => {
@@ -423,7 +423,7 @@ const ApplicationDetails = (props) => {
             ))}
             {applicationData?.pitDetail?.additionalDetails?.fileStoreId?.CITIZEN?.length && (
               <>
-                <CardSectionHeader className="fsm-application-timeline-header">{t("ES_FSM_SUB_HEADING_CITIZEN_UPLOADS")}</CardSectionHeader>
+                <CardSectionHeader className="mb-md mt-xl">{t("ES_FSM_SUB_HEADING_CITIZEN_UPLOADS")}</CardSectionHeader>
                 <ViewImages
                   fileStoreIds={applicationData?.pitDetail?.additionalDetails?.fileStoreId?.CITIZEN}
                   tenantId={state}
@@ -433,7 +433,7 @@ const ApplicationDetails = (props) => {
             )}
             {applicationData?.pitDetail?.additionalDetails?.fileStoreId?.FSM_DSO?.length && (
               <>
-                <CardSectionHeader className="fsm-application-timeline-header">{t("ES_FSM_SUB_HEADING_DSO_UPLOADS")}</CardSectionHeader>
+                <CardSectionHeader className="mb-md mt-xl">{t("ES_FSM_SUB_HEADING_DSO_UPLOADS")}</CardSectionHeader>
                 <ViewImages
                   fileStoreIds={applicationData?.pitDetail?.additionalDetails?.fileStoreId?.FSM_DSO}
                   tenantId={tenantId}
@@ -448,7 +448,7 @@ const ApplicationDetails = (props) => {
             {!workflowDetails?.isLoading && !isDataLoading && (
               <Fragment>
                 <div id="timeline">
-                  <CardSectionHeader className="fsm-application-timeline-header">
+                  <CardSectionHeader className="mb-md mt-xl">
                     {t("ES_APPLICATION_DETAILS_APPLICATION_TIMELINE")}
                   </CardSectionHeader>
                   {workflowDetails?.data?.timeline && workflowDetails?.data?.timeline?.length === 1 ? (
@@ -504,7 +504,7 @@ const ApplicationDetails = (props) => {
             />
           )}
           {!workflowDetails?.isLoading && workflowDetails?.data?.nextActions?.length === 1 && workflowDetails?.data?.nextActions?.[0]?.action !== "RATE" && (
-            <ActionBar className="fsm-index-wrapper">
+            <ActionBar style={{ zIndex: "19" }}>
               <SubmitBar
                 label={t(`ES_FSM_${workflowDetails?.data?.nextActions[0].action}`)}
                 onSubmit={() => onActionSelect(workflowDetails?.data?.nextActions[0].action)}
@@ -512,7 +512,7 @@ const ApplicationDetails = (props) => {
             </ActionBar>
           )}
           {!workflowDetails?.isLoading && workflowDetails?.data?.nextActions?.length > 1 && (
-            <ActionBar className="fsm-index-wrapper">
+            <ActionBar style={{ zIndex: "19" }}>
               {displayMenu && workflowDetails?.data?.nextActions ? (
                 <Menu
                   localeKeyPrefix={"ES_FSM"}

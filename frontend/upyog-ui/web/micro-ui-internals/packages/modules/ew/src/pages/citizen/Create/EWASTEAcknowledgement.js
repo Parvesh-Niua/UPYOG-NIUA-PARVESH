@@ -45,7 +45,7 @@ const BannerPicker = (props) => {
       applicationNumber={props.data?.EwasteApplication[0].requestId}
       info={props.isSuccess ? props.t("EWASTE_APPLICATION_NO") : ""}
       successful={props.isSuccess}
-      className="ew-ewasteacknowledgement-fullwidth"
+      style={{ width: "100%" }}
     />
   );
 };

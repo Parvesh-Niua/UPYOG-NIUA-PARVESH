@@ -35,15 +35,15 @@ function EWASTEDocument({ doc, Code, index }) {
   let documentLink = pdfDownloadLink(documents, doc?.fileStoreId); 
 
   return (
-    <div className="ew-ewastedocument-view-top-spacing">
+    <div style={{ marginTop: "19px" }}>
       <React.Fragment>
-        <div className="ew-ewastedocument-view-flex-container">
+        <div className="flex" style={{ flexWrap: "wrap" }}>
           {/* Link to download or view the document */}
-          <a target="_" href={documentLink} className="ew-ewastedocument-view-wrapper" key={index}>
+          <a target="_" href={documentLink} style={{ minWidth: "160px" }} key={index}>
             {/* Render the PDF icon */}
-            <PDFSvg width={45} height={50} className="ew-ewastedocument-view-icon" />
+            <PDFSvg width={45} height={50} className="p-sm" style={{ background: "#f6f6f6" }} />
             {/* Render the document type */}
-            <p className="ew-ewastedocument-view-top-spacing-2">{t(`EWASTE_${doc?.fileType?.replace(".", "_")}`)}</p>
+            <p className="mt-sm">{t(`EWASTE_${doc?.fileType?.replace(".", "_")}`)}</p>
           </a>
 
         </div>

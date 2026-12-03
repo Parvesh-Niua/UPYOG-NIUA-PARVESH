@@ -114,9 +114,9 @@ const ChbCancellationPolicy = ({ slotDetail, SlotSearchData }) => {
       .map((line, index) => `${line.trim()}`);
 
     return (
-      <ol className="chb-chb-cancellation-policy-spacing">
+      <ol style={{ paddingLeft: '20px' }}>
         {policyLines.map((line, index) => (
-          <li key={index} className="chb-chb-cancellation-policy-bottom-spacing"><CardLabelDesc>{line}</CardLabelDesc></li>
+          <li key={index} style={{ marginBottom: '10px' }}><CardLabelDesc>{line}</CardLabelDesc></li>
         ))}
       </ol>
     );
@@ -129,22 +129,20 @@ const ChbCancellationPolicy = ({ slotDetail, SlotSearchData }) => {
   };
   return (
     <div>
-      <CardSubHeader className="chb-chb-cancellation-policy-header">
+      <CardSubHeader className="text-primary-main text-lg">
         {t("CHB_TOTAL_BOOKING_AMOUNT")}
       </CardSubHeader>
-      <div className="chb-chb-cancellation-policy-flex-row">
-        <div className="chb-chb-cancellation-policy-spacing-2">
+      <div className="flex items-center">
+        <div className="text-md font-bold" style={{ marginLeft: '30px', marginRight: '60px' }}>
           Rs {mutation.data?.demands[0]?.demandDetails ? calculateTotalAmount(mutation.data?.demands[0]?.demandDetails) : 'Loading...'} /-
         </div>
         <div 
-          onClick={handlePriceBreakupClick} 
-          className="chb-chb-cancellation-policy-clickable"
+          onClick={handlePriceBreakupClick} className="cursor-pointer text-primary-main text-xl" style={{ margin: '0 18px', textDecoration: 'none' }}
         >
           {t("CHB_PRICE_BREAKUP")}
         </div>
         <div 
-          onClick={handleCancellationPolicyClick} 
-          className="chb-chb-cancellation-policy-clickable-2"
+          onClick={handleCancellationPolicyClick} className="cursor-pointer text-primary-main text-xl" style={{ textDecoration: 'none' }}
         >
           {t("CHB_TERMS_CONDITION")}
         </div>
@@ -152,7 +150,7 @@ const ChbCancellationPolicy = ({ slotDetail, SlotSearchData }) => {
 
       {showCancellationPolicy && (
         <Modal
-          headerBarMain={<CardSubHeader className="chb-chb-cancellation-policy-header-2">{t('CHB_TERMS_AND_CONDITIONS')}</CardSubHeader>}
+          headerBarMain={<CardSubHeader className="text-primary-main" style={{ margin: '25px' }}>{t('CHB_TERMS_AND_CONDITIONS')}</CardSubHeader>}
           headerBarEnd={<CloseBtn onClick={handleCancellationPolicyClick} />}
           popupStyles={{ backgroundColor: "#fff", position: 'relative', maxHeight: '90vh', width: '80%', overflowY: 'auto' }}
           children={
@@ -162,7 +160,7 @@ const ChbCancellationPolicy = ({ slotDetail, SlotSearchData }) => {
                   {renderCancellationPolicy(cancelpolicyData[0].termsAndCondition)}
                 </div>
               ) : (
-                <CardLabel className="chb-chb-cancellation-policy-card">Loading...</CardLabel>
+                <CardLabel className="text-xl">Loading...</CardLabel>
               )}
             </div>
           }
@@ -177,6 +175,7 @@ const ChbCancellationPolicy = ({ slotDetail, SlotSearchData }) => {
           formId="modalForm"
           isDisabled={false}
           hideSubmit={true}  // Ensure submit is hidden
+          style={{}}
           popupModuleMianStyles={{ padding: "10px" }}
           headerBarMainStyle={{position: "sticky",top: 0, backgroundColor: "#f5f5f5" }}
           isOBPSFlow={false}
@@ -187,22 +186,22 @@ const ChbCancellationPolicy = ({ slotDetail, SlotSearchData }) => {
       )}
       {showPriceBreakup && (
         <Modal
-          headerBarMain={<CardSubHeader className="chb-chb-cancellation-policy-header-2">{t('CHB_PRICE_BREAKUP')}</CardSubHeader>}
+          headerBarMain={<CardSubHeader className="text-primary-main" style={{ margin: '25px' }}>{t('CHB_PRICE_BREAKUP')}</CardSubHeader>}
           headerBarEnd={<CloseBtn onClick={handlePriceBreakupClick} />}
           popupStyles={{ backgroundColor: "#fff", position: 'relative', maxHeight: '60vh', width: '60%', overflowY: 'auto' }}
           children={
             <div>
-              <CardLabelDesc className="chb-chb-cancellation-policy-card-2">{t("CHB_ESTIMATE_PRICE_DETAILS)")}</CardLabelDesc>
+              <CardLabelDesc style={{ marginBottom: '15px' }}>{t("CHB_ESTIMATE_PRICE_DETAILS)")}</CardLabelDesc>
               <ul>
                 {mutation.data?.demands[0]?.demandDetails && mutation.data?.demands[0]?.demandDetails.map((demands, index) => (
-                  <li key={index} className="chb-chb-cancellation-policy-flex-row-2">
+                  <li key={index} className="flex justify-between">
                     <CardText>{t(`${demands.taxHeadMasterCode}`)}</CardText>
                     <CardText>Rs {demands.taxAmount}</CardText>
                   </li>
                 ))}
               </ul>
               <hr />
-              <div className="chb-chb-cancellation-policy-flex-row-3">
+              <div className="font-bold flex justify-between" style={{ marginTop: '10px' }}>
                 <CardLabelDesc>{t("CHB_TOTAL")}</CardLabelDesc>
                 <CardLabelDesc>Rs {mutation.data?.demands[0]?.demandDetails && calculateTotalAmount(mutation.data?.demands[0]?.demandDetails)}</CardLabelDesc>
               </div>
@@ -219,6 +218,7 @@ const ChbCancellationPolicy = ({ slotDetail, SlotSearchData }) => {
           formId="modalForm"
           isDisabled={false}
           hideSubmit={true}  // Ensure submit is hidden
+          style={{}}
           // popupModuleMianStyles={{ padding: "10px" }}
           headerBarMainStyle={{position: "sticky",top: 0, backgroundColor: "#f5f5f5" }}
           isOBPSFlow={false}

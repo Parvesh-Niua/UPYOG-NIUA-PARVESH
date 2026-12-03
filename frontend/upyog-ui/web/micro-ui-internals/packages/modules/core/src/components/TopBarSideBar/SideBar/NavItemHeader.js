@@ -70,10 +70,10 @@ const NavItemHeader = props => {
         onClick={onExpandChange}
         style={item?.elementStyle ? {...item?.elementStyle,display:"flex"}:{display:"flex"}}
       >
-         <div className={`sidebar-link ${expanded ? "active" : ""} ${item?.nested ? "sidebar-link-nested" : "sidebar-link-root"}`}>{!item?.nested && leftIcon}
-         <div className="actions core-nav-item-header-container-padding">
+         <div className={`sidebar-link ${expanded ? "active": ""}`} style={{width:item?.nested ?"240px":"260px",overflow:"auto"}}>{!item?.nested && leftIcon}
+         <div className='actions' style={{padding:"0px",marginRight:"auto"}}>
          <div data-tip="React-tooltip" data-for={`jk-side-${getModuleName}`}>
-        <span className={expanded ? "text-crimson" : ""}>{trimModuleName}</span>
+        <span style={{color:expanded ? "var(--primary-main)":""}}>{trimModuleName}</span>
         {trimModuleName?.includes("...") && <ReactTooltip textColor="white" backgroundColor="grey" place="right" type="info" effect="solid" id={`jk-side-${getModuleName}`}>
                     {t(`ACTION_TEST_${getModuleName}`)}
                   </ReactTooltip>}
@@ -114,11 +114,12 @@ const NavItemHeader = props => {
               <NavLink
                 key={key}
                 to={item?.to?.includes("upyog-ui") ? item?.to : "/employee/" + item?.to}
-                className="custom-link core-nav-item-header-top-spacing"
+                className="custom-link"
                 activeClassName="actions"
+                style={{marginLeft:"40px", marginTop:"10px"}}
               >
                 <div data-tip="React-tooltip" data-for={`jk-side-${getModuleName}`}>
-                <span className="core-nav-item-text-style">{trimModuleName}</span>
+                <span className="text-sm">{trimModuleName}</span>
                 {trimModuleName?.includes("...") && <ReactTooltip textColor="white" backgroundColor="grey" place="right" type="info" effect="solid" id={`jk-side-${getModuleName}`}>
                     {t(`ACTION_TEST_${getModuleName}`)}
                   </ReactTooltip>}

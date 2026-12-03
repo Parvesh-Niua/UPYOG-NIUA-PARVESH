@@ -34,11 +34,11 @@ const ApplicationCard = ({
   let result;
   if (data?.length === 0) {
     result = (
-      <Card className="eng-application-card-card">
+      <Card style={{ marginTop: 20 }}>
         {t("ES_NO_EVENTS")
           .split("\\n")
           .map((text, index) => (
-            <p key={index} className="eng-application-card-centered">
+            <p key={index} className="text-center">
               {text}
             </p>
           ))}

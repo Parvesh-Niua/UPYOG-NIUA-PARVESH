@@ -15,8 +15,8 @@ import {  useLocation } from "react-router-dom";
 
 function WSDisconnectionDocumentsForm({ t, config, onSelect, userType, formData  }) { 
   const tenantId = Digit.ULBService.getStateId();
-  const storedData = Digit.SessionStorage.get("WS_DISCONNECTION") || {};
-  const [documents, setDocuments] = useState(storedData?.WSDisconnectionForm?.documents ? storedData.WSDisconnectionForm.documents : []);
+  const storedData = Digit.SessionStorage.get("WS_DISCONNECTION");
+  const [documents, setDocuments] = useState(storedData.WSDisconnectionForm.documents ? storedData.WSDisconnectionForm.documents : []);
   const [error, setError] = useState(null);
   const [checkRequiredFields, setCheckRequiredFields] = useState(false);
   const navigate = Digit.Hooks.useCustomNavigate();
@@ -43,7 +43,7 @@ function WSDisconnectionDocumentsForm({ t, config, onSelect, userType, formData 
   if (wsDocsLoading) {
     return <Loader />;
   }
-  return <div className="ws-disconnection-documents-form-item">
+  return <div className="ws-auto-81">
       {userType === "citizen" && <DisconnectTimeline currentStep={2} />}
       <FormStep t={t} config={config} onSelect={handleSubmit}
     // isDisabled={enableSubmit}
@@ -147,7 +147,7 @@ function SelectDocument({
       }
     })();
   }, [file]);
-  return <div className="ws-disconnection-documents-form-mb-md">
+  return <div className="ws-auto-82">
           <CardLabel>{t(doc?.i18nKey) + "*"}</CardLabel>
           <Dropdown t={t} isMandatory={false} option={doc?.dropdownData} selected={selectedDocument} optionKey="i18nKey" select={handleSelectDocument} />
           <UploadFile id={`noc-doc-${key}`} extraStyleName={"propertyCreate"} accept="image/*, .pdf, .png, .jpeg, .jpg" onUpload={selectfile} onDelete={() => {

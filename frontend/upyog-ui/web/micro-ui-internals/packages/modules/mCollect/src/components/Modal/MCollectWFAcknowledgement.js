@@ -20,9 +20,9 @@ const MCollectWFAcknowledgement = () => {
       <CardText>{t("UC_BILL_GENERATION_MESSAGE_SUB")}</CardText>
 
       <ActionBar
-        className="mc-mcollect-wfacknowledgement-flex-row"
+        className="flex justify-end" style={{ alignItems: "baseline" }}
       >
-        <Link to={`/upyog-ui/employee`} className="mc-mcollect-wfacknowledgement-spacing">
+        <Link to={`/upyog-ui/employee`} style={{ marginRight: "1rem" }}>
           <LinkButton label={t("CORE_COMMON_GO_TO_HOME")} />
         </Link>
         <SubmitBar label={t("UC_BUTTON_PAY")} onClick={proceedToPayment} />

@@ -25,6 +25,7 @@
           Assetdescription:"",
           Department:"",
           sourceOfFinance:"",
+          assetclassification:"",
           key: Date.now(),
       });
 
@@ -240,8 +241,8 @@ const OwnerForm = _props => {
     marginTop: "-21px"
   };
   return <React.Fragment>
-          <div className="asset-edit-general-details_backup-item">
-              <div className="asset-edit-general-details_backup-bordered">
+          <div className="asset-auto-135">
+              <div className="asset-auto-136">
 
               <LabelFieldPair>
                   <CardLabel className="card-label-smaller">{t("AST_FINANCIAL_YEAR")}</CardLabel>

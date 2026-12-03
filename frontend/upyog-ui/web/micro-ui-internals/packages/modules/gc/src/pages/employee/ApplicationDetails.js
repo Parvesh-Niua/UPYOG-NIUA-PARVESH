@@ -77,7 +77,7 @@ const ApplicationDetails = () => {
 
   if (!application) {
     return (
-      <div className="gc-application-details-centered">
+      <div className="p-md text-center">
         <h2>{t("CS_GC_APPLICATION_NOT_FOUND")}</h2>
       </div>
     );
@@ -88,9 +88,9 @@ const ApplicationDetails = () => {
 
   return (
     <div>
-      <div className={`${"employee-application-details"} gc-application-details-bottom-spacing`}>
+      <div className={"employee-application-details"} style={{ marginBottom: "15px" }}>
         <Header styles={{ marginLeft: "0px", paddingTop: "10px", fontSize: "32px" }}>{t("GC_APPLICATION_DETAILS")}</Header>
-        <div className="gc-application-details-flex-row">
+        <div className="flex items-center" style={{ zIndex: "10", flexDirection: "row-reverse", marginTop: "-45px" }}>
           {downloadOptions && downloadOptions.length > 0 && (
             <MultiLink
               className="multilinkWrapper employee-mulitlink-main-div"

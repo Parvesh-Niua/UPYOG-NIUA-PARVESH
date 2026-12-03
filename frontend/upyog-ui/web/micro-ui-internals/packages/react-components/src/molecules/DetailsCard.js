@@ -8,7 +8,7 @@ const Details = ({ label, name, onClick }) => {
       <span className="label">
         <h2>{label}</h2>
       </span>
-      <span className="name rc-details-card-wrapper">{name}</span>
+      <span className="name" style={{overflowWrap:"break-word"}}>{name}</span>
     </div>
   );
 };
@@ -55,7 +55,8 @@ const DetailsCard = ({ data, serviceRequestIdKey, linkPrefix, handleSelect, sele
         return (
           <div
             key={itemIndex}
-            className={`details-container ${selectedItems?.includes(object[keyForSelected]) ? "details-card-selected-border" : "details-card-unselected-border"}`}
+            style={{ border: selectedItems?.includes(object[keyForSelected]) ? "2px solid var(--primary-main)" : "2px solid var(--white)" }}
+            className="details-container"
             onClick={() =>handleClickEnabled && handleSelect(object)}
           >
             {Object.keys(object).filter(rowEle => !(typeof object[rowEle] == "object" && object[rowEle]?.hidden == true)).map((name, index) => {

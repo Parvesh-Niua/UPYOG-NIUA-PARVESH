@@ -68,7 +68,7 @@ const componentsToRegister = {
   NewNDCStepFormOneEmployee,
   NewNDCStepFormTwoEmployee,
   NDCNewFormSummaryStepThreeEmployee,
-  NDCMyApplications: MyApplications,
+  MyApplications,
   NDCResponseCitizen,
   CitizenApplicationOverview,
   Timeline

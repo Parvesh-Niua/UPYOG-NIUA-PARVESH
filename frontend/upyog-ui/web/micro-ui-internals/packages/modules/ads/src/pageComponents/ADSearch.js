@@ -144,86 +144,6 @@ const ADSSearch = ({
       value: `${slot.name}`
     });
   });
-  const normalizeKey = (val = "") =>
-    String(val || "")
-      .trim()
-      .toUpperCase()
-      .replace(/[\s-]+/g, "_");
-
-  const resolveUnitPrice = (calcData, locationInput, faceInput, adTypeInput) => {
-    if (!Array.isArray(calcData) || calcData.length === 0) return undefined;
-
-    const locationCandidates = [
-      typeof locationInput === "string" ? locationInput : "",
-      locationInput?.value,
-      locationInput?.i18nKey,
-      locationInput?.name,
-      locationInput?.code,
-    ]
-      .filter(Boolean)
-      .map((v) => String(v).trim());
-
-    const normalizedLocations = locationCandidates.map(normalizeKey);
-
-    const matchedItem =
-      calcData.find((entry) => {
-        const entryLoc = String(entry?.location || "").trim();
-        const entryLocNorm = normalizeKey(entryLoc);
-        return (
-          locationCandidates.some((loc) => loc.toLowerCase() === entryLoc.toLowerCase()) ||
-          normalizedLocations.includes(entryLocNorm)
-        );
-      }) || calcData[0];
-
-    if (!matchedItem) return undefined;
-
-    const faceCandidates = [
-      typeof faceInput === "string" ? faceInput : "",
-      faceInput?.code,
-      faceInput?.value,
-      faceInput?.i18nKey,
-      faceInput?.name,
-    ]
-      .filter(Boolean)
-      .map(normalizeKey);
-
-    const adTypeCandidates = [
-      typeof adTypeInput === "string" ? adTypeInput : "",
-      adTypeInput?.code,
-      adTypeInput?.value,
-      adTypeInput?.i18nKey,
-      adTypeInput?.name,
-    ]
-      .filter(Boolean)
-      .map(normalizeKey);
-
-    const itemKeys = Object.keys(matchedItem).filter((k) => k.startsWith("CalculationType_"));
-
-    for (const faceNorm of faceCandidates) {
-      const directKey = `CalculationType_${faceNorm}`;
-      if (matchedItem[directKey]?.[0]?.amount !== undefined) {
-        return matchedItem[directKey][0].amount;
-      }
-
-      for (const adNorm of adTypeCandidates) {
-        const combinedKey = `CalculationType_${adNorm}_${faceNorm}`;
-        if (matchedItem[combinedKey]?.[0]?.amount !== undefined) {
-          return matchedItem[combinedKey][0].amount;
-        }
-      }
-
-      const partialMatchKey = itemKeys.find(
-        (k) => normalizeKey(k).endsWith(`_${faceNorm}`) || normalizeKey(k).includes(faceNorm)
-      );
-      if (partialMatchKey && matchedItem[partialMatchKey]?.[0]?.amount !== undefined) {
-        return matchedItem[partialMatchKey][0].amount;
-      }
-    }
-
-    const fallbackKey = itemKeys.find((k) => matchedItem[k]?.[0]?.amount !== undefined);
-    return fallbackKey ? matchedItem[fallbackKey][0].amount : undefined;
-  };
-
   const mutation = Digit.Hooks.ads.useADSSlotSearch();
   let formdata = {
     advertisementSlotSearchCriteria: [{
@@ -240,15 +160,6 @@ const ADSSearch = ({
   };
   useEffect(() => {
     if (mutation.data && mutation.data?.advertisementSlotAvailabiltityDetails) {
-      const fallbackPrice =
-        Searchdata?.unitPrice ??
-        resolveUnitPrice(
-          CalculationTypeData,
-          selectedLocation || Searchdata?.location,
-          selectedFace || Searchdata?.faceArea,
-          adsType || Searchdata?.addType
-        );
-
       const newData = mutation.data?.advertisementSlotAvailabiltityDetails.map((slot, index) => ({
         slotId: index + 1,
         addType: `${t(slot.addType)}`,
@@ -259,9 +170,7 @@ const ADSSearch = ({
         location: `${t(slot.location)}`,
         nightLight: slot.nightLight === false ? "No" : "Yes",
         bookingDate: slot.bookingDate,
-        price:
-          fallbackPrice ??
-          resolveUnitPrice(CalculationTypeData, slot.location, slot.faceArea, slot.addType),
+        price: Searchdata.unitPrice,
         status: slot.slotStaus === "AVAILABLE" ? <div className="sla-cell-success">Available</div> : <div className="sla-cell-error">Booked</div>
       }));
       // Only update state if newData is different from current state
@@ -278,15 +187,12 @@ const ADSSearch = ({
         return prevShowTable;
       });
     }
-  }, [mutation.data, Searchdata, CalculationTypeData]);
+  }, [mutation.data, Searchdata]);
   const [data, setData] = useState("");
   const [showTable, setShowTable] = useState(false); // State to control table visibility
   const columns = [{
     Header: `${t("ADS_TYPE")}`,
     accessor: "addType"
-  }, {
-    Header: `${t("ADS_LOCATION")}`,
-    accessor: "location"
   }, {
     Header: `${t("ADS_FACE_AREA")}`,
     accessor: "faceArea"
@@ -380,7 +286,7 @@ const ADSSearch = ({
     id: "selection",
     Header: ({
       getToggleAllRowsSelectedProps
-    }) => <div className="ads-ad-search-indent-50">
+    }) => <div className="ads-auto-63">
         <input type="checkbox" checked={selectedCheckboxes.length === data.length} onChange={() => {
           if (selectedCheckboxes.length === data.length) {
             setSelectedCheckboxes([]);
@@ -392,7 +298,7 @@ const ADSSearch = ({
       </div>,
     Cell: ({
       row
-    }) => <div className="ads-ad-search-indent-50">
+    }) => <div className="ads-auto-64">
         <input type="checkbox" checked={selectedCheckboxes.includes(row.original.slotId)} onChange={() => handleRowSelection(row.index)} disabled={row.original.status.props.children !== "Available"} />
       </div>
   };
@@ -491,39 +397,15 @@ const ADSSearch = ({
   };
   const enhancedColumns = [checkboxColumn, ...columns];
   useEffect(() => {
-    if (Array.isArray(CalculationTypeData) && CalculationTypeData.length > 0 && cartDetails?.length > 0) {
-      const needsPriceUpdate = cartDetails.some((item) => item?.price === undefined || item?.price === null || Number.isNaN(Number(item?.price)));
-      if (needsPriceUpdate) {
-        setCartDetails((prevCart) =>
-          prevCart.map((item) => {
-            if (item?.price !== undefined && item?.price !== null && !Number.isNaN(Number(item?.price))) {
-              return item;
-            }
-            const resolvedPrice = resolveUnitPrice(
-              CalculationTypeData,
-              item?.location || item?.locationCode || selectedLocation,
-              item?.faceAreaCode || item?.faceArea || selectedFace,
-              item?.addTypeCode || item?.addType || adsType
-            );
-            return {
-              ...item,
-              price: resolvedPrice,
-            };
-          })
-        );
-      }
-    }
-  }, [CalculationTypeData, cartDetails, selectedLocation, selectedFace, adsType]);
-
-  useEffect(() => {
     // Check if all required fields are filled
     if (formData?.adType && formData?.faceArea && formData?.fromDate && formData?.toDate && formData?.nightLight && formData?.location && CalculationTypeData) {
-      const unitPrice = resolveUnitPrice(
-        CalculationTypeData,
-        formData?.location,
-        formData?.faceArea,
-        formData?.adType
-      );
+      let unitPrice;
+      let location = formData?.location?.value;
+      const item = CalculationTypeData?.find(item => item?.location === location);
+      if (item) {
+        const calculationTypeKey = `CalculationType_${formData?.faceArea?.code}`;
+        unitPrice = item?.[calculationTypeKey]?.[0]?.amount;
+      }
       const filters = {
         addType: formData?.adType?.code,
         faceArea: formData?.faceArea?.code,
@@ -545,14 +427,14 @@ const ADSSearch = ({
     const startDate = fromDate;
     const endDate = toDate;
     const faceArea = selectedFace?.code;
-    const location = selectedLocation?.code;
+    const location = selectedLocation?.value;
     const nightLight = selectNight?.value;
-    const unitPrice = resolveUnitPrice(
-      CalculationTypeData,
-      selectedLocation,
-      selectedFace,
-      adsType
-    );
+    let unitPrice;
+    const item = CalculationTypeData?.find(item => item?.location === location);
+    if (item) {
+      const calculationTypeKey = `CalculationType_${faceArea}`;
+      unitPrice = item?.[calculationTypeKey]?.[0]?.amount;
+    }
     if (adsType && startDate && endDate && faceArea && location && nightLight) {
       // Check if startDate is less than endDate
       if (new Date(startDate) > new Date(endDate)) {
@@ -636,8 +518,7 @@ const ADSSearch = ({
             className="form-field"
             selected={adsType}
             select={(selected) => {
-              setAdsType(selected);
-            }}
+              setAdsType(selected);}}
             placeholder={"Select Advertisement Type"}
             option={ADSTypeData}
             optionKey="i18nKey"
@@ -698,7 +579,7 @@ const ADSSearch = ({
         name="fromDate"
         value={fromDate || ""}
         onChange={SetFromDate}
-        className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+        style={{width:user.type==="EMPLOYEE"?"50%":"86%" }}
         min={new Date(new Date().setDate(new Date().getDate() + 1)).toISOString().split('T')[0]}
         rules={{
           required: t("CORE_COMMON_REQUIRED_ERRMSG"),
@@ -715,7 +596,7 @@ const ADSSearch = ({
         name="toDate"
         value={toDate || ""}
         onChange={SetToDate}
-        className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+        style={{width:user.type==="EMPLOYEE"?"50%":"86%" }}
         min={new Date(new Date().setDate(new Date().getDate() + 1)).toISOString().split('T')[0]}
         rules={{
           required: t("CORE_COMMON_REQUIRED_ERRMSG"),
@@ -733,16 +614,16 @@ const ADSSearch = ({
         paddingBottom: "2px",
         marginBottom: "2px"
       }} onSelect={setselectNight} isDependent={true} />
-      <div className="ads-ad-search-flex">
+      <div className="ads-auto-65">
         <SubmitBar label={t("ES_COMMON_SEARCH")} onSubmit={handleSearch} />
         <SubmitBar label={t("ADS_ADD_TO_CART")} onSubmit={handleCartClick} />
 
         <div>
           <SubmitBar label={t("ADS_VIEW_CART")} onSubmit={handleViewCart} />
         </div>
-        <div>
-          <div className="ads-ad-search-relative">
-            <div className="ads-ad-search-absolute-center-text">
+        <div class="container" className="ads-auto-66">
+          <div className="ads-auto-67">
+            <div className="ads-auto-68">
               <div> {cartDetails.length}</div>
             </div>
           </div>
@@ -754,14 +635,14 @@ const ADSSearch = ({
     </FormStep>
     {showTable &&
       // Only show table when showTable is true
-      <Card className="ads-ad-search-card-scrollable">
+      <Card className="ads-auto-69">
         <ApplicationTable t={t} data={data} columns={enhancedColumns} getCellProps={cellInfo => ({
           style: {
             minWidth: "140px",
             padding: "20px",
             fontSize: "16px"
           }
-        })} isPaginationRequired={false} totalRecords={data.length} className="ads-ad-search-link-full-width-scrollable" />
+        })} isPaginationRequired={false} totalRecords={data.length} className="ads-auto-70" />
       </Card>}
     {showToast && <Toast error={showToast.error} warning={showToast.warning} label={t(showToast.label)} onClose={() => {
       setShowToast(null);
@@ -770,7 +651,7 @@ const ADSSearch = ({
       actionCancelOnSubmit={() => setShowModal(false)} /* Close modal when "BACK" is clicked */
       onSubmit={(sessionData) => {
         /* Pass sessionData synchronously to avoid React state batching race condition in writing to session storage */
-        goNext(sessionData);
+        goNext(sessionData); 
         setShowModal(false); /* Close modal after action */
       }} setExistingDataSet={setExistingDataSet} Searchdata={cartDetails} selectedLocation={selectedLocation} /* Pass selectedLocation to map raw location codes */ />}
   </React.Fragment>;

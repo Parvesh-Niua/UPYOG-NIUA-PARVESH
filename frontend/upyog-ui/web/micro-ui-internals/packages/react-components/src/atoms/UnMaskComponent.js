@@ -42,7 +42,7 @@ const UnMaskComponent = React.memo(({ iseyevisible = true, privacy = {}, style =
         <div className={`tooltip`}>
           <PrivacyMaskIcon className="privacy-icon" style={style}></PrivacyMaskIcon>
           <span
-            className="tooltiptext rc-un-mask-component-spacing"
+            className="tooltiptext block" style={{ fontSize: "medium", width: "unset", marginRight: "-60px" }}
           >
             {t("CORE_UNMASK_DATA")}
           </span>

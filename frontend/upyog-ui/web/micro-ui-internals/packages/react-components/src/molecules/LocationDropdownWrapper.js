@@ -55,7 +55,7 @@ const LocationDropdownWrapper = ({ populators, formData, props, inputRef, errors
   return (
     <Fragment>
       {populators.allowMultiSelect && (
-        <div className="rc-api-dropdown-grid-container">
+        <div style={{ display: "grid", gridAutoFlow: "row" }}>
           <MultiSelectDropdown
             options={options}
             optionsKey={populators?.optionsKey}
@@ -82,8 +82,7 @@ const LocationDropdownWrapper = ({ populators, formData, props, inputRef, errors
       )}
       {!populators.allowMultiSelect && (
         <Dropdown
-          inputRef={inputRef}
-          className="rc-advertisement-module-card-flex-row"
+          inputRef={inputRef} className="flex justify-between"
           option={options}
           key={populators.name}
           optionKey={populators?.optionsKey}

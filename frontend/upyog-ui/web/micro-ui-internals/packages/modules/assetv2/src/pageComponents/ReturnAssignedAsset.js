@@ -106,22 +106,20 @@ import {
         }
     }, [formValue]);
 
-    const errorKeys = Object.keys(errors || {}).join(",");
-
     useEffect(() => {
     if (Object.keys(errors).length && !_.isEqual(formState.errors[config.key]?.type || {}, errors))
         setError(config.key, { type: errors });
     else if (!Object.keys(errors).length && formState.errors[config.key]) clearErrors(config.key);
-    }, [errors, errorKeys, formState.errors[config.key]]);
+    }, [errors]);
 
     const errorStyle = { width: "70%", marginLeft: "30%", fontSize: "12px", marginTop: "-21px" };
 
     return (
         <React.Fragment>
-        <div className="assetv2-asset-assign-bottom-spacing">
-            <div className="assetv2-asset-assign-top-spacing">
+        <div className="mb-md">
+            <div className="p-md mt-sm border border-solid border-grey-bg">
             {allAssets?.length > 2 ? (
-                <div className="assetv2-asset-assign-clickable">
+                <div className="mb-md cursor-pointer text-right" style={{ padding: "5px" }}>
                 X
                 </div>
             ) : null}
@@ -167,7 +165,7 @@ import {
                         required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                         validDate: (val) => (/^\d{4}-\d{2}-\d{2}$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG")),
                         }}
-                        render={({ field: props }) => (
+                        render={(props) => (
                         <TextInput
                             type="date"
                             value={props.value}
@@ -180,7 +178,7 @@ import {
                     />
                     </div>
                 </LabelFieldPair>
-                <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
+                <CardLabelError style={errorStyle}>{localFormState.touched.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
                
 
                

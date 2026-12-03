@@ -9,7 +9,6 @@ import {
   PTModule,
   PTLinks,
   PTComponents,
-  initPTComponents,
 } from "@upyog/digit-ui-module-pt";
 import { MCollectModule, MCollectLinks, initMCollectComponents } from "@upyog/digit-ui-module-mcollect";
 import { initDSSComponents } from "@upyog/digit-ui-module-dss";
@@ -67,7 +66,6 @@ import { ESTComponents, ESTLinks, ESTModule } from "@nudmcdgnpm/upyog-ui-module-
 import { initNDCComponents, NDCReducers } from "@nudmcdgnpm/upyog-ui-module-ndc";
 import { GCModule, GCComponents } from "@nudmcdgnpm/upyog-ui-module-gc";
 import { FinanceModule, FinanceComponents } from "@nudmcdgnpm/upyog-ui-module-finance";
-import { initReportsComponents } from "@nudmcdgnpm/digit-ui-module-reports";
 
 
 // import "leaflet/dist/leaflet.css";
@@ -101,6 +99,7 @@ const enabledModules = [
   "Birth",
   "Death",
   "PTR",
+  "ASSET",
   "ADS",
   "EW",
   "CHB",
@@ -182,11 +181,10 @@ initOBPSComponents();
 initNOCComponents();
 initEngagementComponents();
 initWSComponents();
-initPTComponents();
 initCommonPTComponents();
 initBillsComponents();
 initNDCComponents();
-initReportsComponents();
+// initReportsComponents();
 // initCustomisationComponents();
 
 const moduleReducers = (initData) => ({

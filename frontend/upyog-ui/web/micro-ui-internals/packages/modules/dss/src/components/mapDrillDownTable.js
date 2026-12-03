@@ -16,7 +16,7 @@ const Backsvg = ({ onClick }) => (
     >
       <path
         d="M16 7H3.83L9.42 1.41L8 0L0 8L8 16L9.41 14.59L3.83 9H16V7Z"
-        fill="#0B0C0C"
+        fill="var(--text-primary)"
       />
     </svg>
   );
@@ -97,11 +97,11 @@ const MapDrillChart = ({
     >
         <div>
           {" "}
-          <div className="dss-map-drill-down-table-wrapper">
+          <div style={{ float: "left" }}>
             <Backsvg onClick={onBack} />
           </div>
           {data2 && data2.length == 0 && (
-            <div className="dss-map-drill-down-table-spacing">
+            <div style={{ paddingTop: "60px" }}>
               {t("DSS_NO_DATA")}
             </div>
           )}
@@ -114,7 +114,10 @@ const MapDrillChart = ({
           {data2.map((dat, i) => {
             return (
               <span
-                className={`tab-rows ${i % 2 !== 0 ? "bg-table-alt" : ""}`}
+                className={"tab-rows"}
+                style={{
+                  background: i % 2 == 0 ? "none" : "var(--grey-mid)",
+                }}
               >
                 <span>{t(`DSS_${dat.plots[1].label}`)}</span>
                 <span>{dat.plots[2].value}</span>

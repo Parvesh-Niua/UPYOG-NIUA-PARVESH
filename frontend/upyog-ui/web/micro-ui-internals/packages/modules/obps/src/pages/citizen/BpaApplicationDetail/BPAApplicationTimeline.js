@@ -54,7 +54,7 @@ const BPAApplicationTimeline = (props) => {
       {!isLoading && (
         <Fragment>
           {data?.timeline?.length > 0 && (
-            <CardSectionHeader className="obps-application-timeline-header">
+            <CardSectionHeader className="mb-md mt-xl">
               {t("CS_APPLICATION_DETAILS_APPLICATION_TIMELINE")}
             </CardSectionHeader>
           )}

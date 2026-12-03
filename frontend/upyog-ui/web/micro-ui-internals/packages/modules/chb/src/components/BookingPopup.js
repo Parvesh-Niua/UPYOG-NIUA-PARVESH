@@ -108,11 +108,11 @@ const BookingPopup = ({ t,tenantId,closeModal,onSubmit,setExistingDataSet,search
             actionCancelOnSubmit={() => setShowExistingBookingDetails(false)}
             formId="modal-action"
         >
-            <Card className="chb-booking-popup-card">
+            <Card style={{ boxShadow: "none" }}>
             {showExistingBookingDetails && <ExistingBookingDetails onSubmit={onSubmit} setExistingDataSet={setExistingDataSet} Searchdata={searchData} setShowExistingBookingDetails={setShowExistingBookingDetails} />}
-            <div className="chb-booking-popup-flex-row">
+                <div className="flex flex-col items-center justify-center gap-5">
                     {!showExistingBookingDetails && <SubmitBar label={t("USE_EXISTING_DETAILS")} onSubmit={handleExistingDetailsClick} />}
-                    {!showExistingBookingDetails &&<SubmitBar label={t("FILL_NEW_DETAILS")} onSubmit={setchbData} />}
+                    {!showExistingBookingDetails && <SubmitBar label={t("FILL_NEW_DETAILS")} onSubmit={setchbData} />}
                 </div>
             </Card>
         </Modal>

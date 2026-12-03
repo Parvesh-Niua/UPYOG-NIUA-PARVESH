@@ -77,11 +77,11 @@ const DesktopInbox = ({
     result = <Loader />;
   } else if (data && data.length === 0) {
     result = (
-      <Card className="pgr-desktop-inbox-card">
+      <Card style={{ marginTop: 20 }}>
         {t(LOCALE.NO_COMPLAINTS_EMPLOYEE)
           .split("\\n")
           .map((text, index) => (
-            <p key={index} className="pgr-desktop-inbox-centered">
+            <p key={index} className="text-center">
               {text}
             </p>
           ))}
@@ -112,11 +112,11 @@ const DesktopInbox = ({
     );
   } else {
     result = (
-      <Card className="pgr-desktop-inbox-card">
+      <Card style={{ marginTop: 20 }}>
         {t(LOCALE.ERROR_LOADING_RESULTS)
           .split("\\n")
           .map((text, index) => (
-            <p key={index} className="pgr-desktop-inbox-centered">
+            <p key={index} className="text-center">
               {text}
             </p>
           ))}
@@ -132,9 +132,9 @@ const DesktopInbox = ({
           <Filter complaints={data} onFilterChange={onFilterChange} type="desktop" searchParams={searchParams} />
         </div>
       </div>
-      <div className="pgr-desktop-inbox-wrapper">
+      <div style={{ flex: 1 }}>
         <SearchComplaint onSearch={onSearch} type="desktop" searchParams={searchParams} />
-        <div className="pgr-desktop-inbox-top-spacing">{result}</div>
+        <div className="mt-lg" style={{ marginLeft: "24px", flex: 1 }}>{result}</div>
       </div>
     </div>
   );

@@ -263,8 +263,7 @@ const property = sessionStorage.getItem("Digit_FSM_PT")
             <div className="field">
               <RadioButtons
                 selectedOption={selectLocation}
-                onSelect={selectedValue}
-                className="fsm-fsmselect-address-flex-container"
+                onSelect={selectedValue} className="flex" style={{ marginBottom: 0 }}
                 innerStyles={{ marginLeft: "10px" }}
                 options={inputs}
                 optionsKey="i18nKey"

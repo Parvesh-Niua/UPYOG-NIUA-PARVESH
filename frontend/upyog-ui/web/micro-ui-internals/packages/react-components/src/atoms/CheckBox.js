@@ -9,14 +9,15 @@ const CheckBox = ({ onChange, label, value, disable, ref, checked, inputRef, pag
     return (
       <div className="checkbox-wrap" style={wrkflwStyle ? wrkflwStyle : {}}>
         <p style={style ? style : null}> {index+1}.</p>
-        <p className="label rc-check-box-spacing">
+        <p className="label" style={{maxWidth: "80%", marginLeft: "10px"}}>
           {label}
         </p>
         <div>
           <input
             type="checkbox"
-            className={`${userType === "employee" ? "input-emp" : ""} rc-check-box-clickable`}
+            className={`${userType === "employee" ? "input-emp" : ""} cursor-pointer`}
             onChange={onChange}
+            style={{ left: "90%" }}
             value={value || label}
             {...props}
             ref={inputRef}
@@ -35,7 +36,7 @@ const CheckBox = ({ onChange, label, value, disable, ref, checked, inputRef, pag
         <div>
           <input
             type="checkbox"
-            className={`${userType === "employee" ? "input-emp" : ""} rc-bread-crumb-clickable`}
+            className={`${userType === "employee" ? "input-emp" : ""} cursor-pointer`}
             onChange={onChange}
             value={value || label}
             {...props}

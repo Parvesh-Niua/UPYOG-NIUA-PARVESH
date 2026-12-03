@@ -1,12 +1,11 @@
 import React, {useEffect, useState} from "react";
 import { FormStep, CardHeader, CardLabel, Dropdown, SubmitBar, Calender, Toast, InfoIcon, Card} from "@nudmcdgnpm/digit-ui-react-components";
+import { Controller, useForm } from "react-hook-form";
 import BookingPopup from "../components/BookingPopup";
 import VenueDetails from "../components/VenueDetails";
 import DateRangeFilter from "../components/DateRangeFilter";
 import {format} from "date-fns";
 import ApplicationTable from "../components/inbox/ApplicationTable";
-import { useLocation } from "react-router-dom";
-
 
 /**
  * VenueSearch Component
@@ -47,12 +46,11 @@ import { useLocation } from "react-router-dom";
  */
 
 const VenueSearch = ({ t, config, onSelect, userType, formData }) => {
-    const location = useLocation();
-    const { selectedVenueType, selectedCommunityHall } = location.state || {};
+    const { control } = useForm();
     const isMobile = window.Digit.Utils.browser.isMobile();
     const tenantId = Digit.ULBService.getCitizenCurrentTenant(true) || Digit.ULBService.getCurrentTenantId();
-    const [venueTypes, setVenueTypes] = useState(selectedVenueType || formData?.slotlist?.venueTypes || "");
-    const [venueName, setVenueNames] = useState(selectedCommunityHall || formData?.slotlist?.venueName || "");
+    const [venueTypes, setVenueTypes] = useState(formData?.slotlist?.venueTypes || "");
+    const [venueName, setVenueNames] = useState(formData?.slotlist?.venueName || "");
     const [venueCode, setVenueCode] = useState(formData?.slotlist?.venueCode || "");
     const [bookingDate, setBookingDate] = useState(formData?.slotlist?.bookingDate || null);
     const [searchData, setSearchData] = useState(formData?.slotlist?.searchData || {})
@@ -327,7 +325,7 @@ const VenueSearch = ({ t, config, onSelect, userType, formData }) => {
   const checkboxColumn = {
     id: "selection",
     Header: ({ getToggleAllRowsSelectedProps }) => (
-      <div className="chb-chbsearch-hall-spacing">
+      <div style={{ paddingLeft: '50px' }}>
         <input
           type="checkbox"
           checked={bookingSlotDetails.length === data.length}
@@ -348,7 +346,7 @@ const VenueSearch = ({ t, config, onSelect, userType, formData }) => {
       </div>
     ),
     Cell: ({ row }) => (
-      <div className="chb-chbsearch-hall-spacing">
+      <div style={{ paddingLeft: '50px' }}>
         <input
           type="checkbox"
           checked={bookingSlotDetails.some(selectedRow => selectedRow.slotId === row.original.slotId)}
@@ -386,7 +384,7 @@ const VenueSearch = ({ t, config, onSelect, userType, formData }) => {
                     optionKey="i18nKey"
                 />
                 <CardLabel>{t("CHB_VENUE_NAME_LABEL")}<span className="astericColor"> *</span></CardLabel>
-                <div className="chb-date-range-filter-wrapper">
+                <div style={{position:"relative"}}>
                 <Dropdown
                     t={t}
                     option={venuenames}
@@ -400,7 +398,16 @@ const VenueSearch = ({ t, config, onSelect, userType, formData }) => {
                     placeholder={t("CHB_VENUE_NAME_PLACEHOLDER")}
                     optionKey="i18nKey"
                 />
-                <div onClick={handleViewReportClick} className={`chb-venue-report-btn ${isMobile ? "mobile-pos" : ""}`}>
+                <div onClick={handleViewReportClick}  style={{ cursor: "pointer",position: "absolute", ...(isMobile ? {
+                    top: "-30px",
+                    right: "0",
+                  }
+                : {
+                    top: "50%",
+                    left: "calc(50% + 20px)",
+                    transform: "translateY(-50%)",
+                  }),
+                }}>
                     <InfoIcon/>
                 </div>
                 {showDetails &&(
@@ -440,11 +447,11 @@ const VenueSearch = ({ t, config, onSelect, userType, formData }) => {
                 </div>
                 <div>
                   <SubmitBar label={t("ES_COMMON_SEARCH")} onSubmit={handleSearch} />
-                  <SubmitBar label={t("VENUE_BOOK")} onSubmit={handleBookClick} className="chb-chbsearch-hall-spacing-2" disabled={!isCheckboxSelected} />
+                  <SubmitBar label={t("VENUE_BOOK")} onSubmit={handleBookClick} style={{ margin: "20px" }} disabled={!isCheckboxSelected} />
                 </div>
         </FormStep>
             {showTable && ( // Only show table when showTable is true
-        <Card className="chb-chbsearch-hall-card">
+        <Card style={{ overflowX: 'auto'}}>
             <ApplicationTable
             t={t}
             data={data}

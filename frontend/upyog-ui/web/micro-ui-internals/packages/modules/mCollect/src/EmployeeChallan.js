@@ -122,34 +122,41 @@ const EmployeeChallan = (props) => {
   return (
     <React.Fragment>
       <div className="employee-application-details employee-challan-root">
-        <Header>{`${t("CHALLAN_DETAILS")}`}</Header>
-        <MultiLink
-          className="multilinkWrapper employee-mulitlink-main-div mc-employee-challan-wrapper"
-          onHeadClick={() => setIsDisplayDownloadMenu(!isDisplayDownloadMenu)}
-          displayOptions={isDisplayDownloadMenu}
-          options={challanDetails?.applicationStatus === "PAID" ? [challanDownload, receiptDownload] : [challanDownload]}
-          downloadBtnClassName={"employee-download-btn-className"}
-          optionsClassName={"employee-options-btn-className"}
-        />
+        <div className="employee-challan-header-row">
+          <div className="employee-challan-title">
+        <Header>{`${t("CHALLAN_DETAILS")}`} </Header>
+        </div>
+        <div className="employee-challan-download">
+          <MultiLink
+              className="multilinkWrapper employee-mulitlink-main-divNew"
+              onHeadClick={() => setIsDisplayDownloadMenu(!isDisplayDownloadMenu)}
+              displayOptions={isDisplayDownloadMenu}
+              options={challanDetails?.applicationStatus === "PAID" ? [challanDownload , receiptDownload] : [challanDownload]}
+              downloadBtnClassName={"employee-download-btn-className"}
+              optionsClassName={"employee-options-btn-className"}
+              style={{ maxWidth: "100%" }}
+            />
+         </div>
       </div>
+</div>
       <div>
         <Card>
-          <StatusTable className="mc-employee-challan-table-cell">
+          <StatusTable style={{ padding: "10px 0px" }}>
             <Row label={`${t("UC_CHALLAN_NO")}`} text={challanno} />
-            <hr className="mc-employee-challan-top-spacing" />
+            <hr className="border border-solid border-border" style={{ width: "35%", marginTop: "1rem", marginBottom: "1rem" }} />
             {challanBillDetails?.map((data) => {
               return (
                 <Row label={t(stringReplaceAll(data?.taxHeadCode, ".", "_"))} text={`₹${data?.amount}` || 0} textStyle={{ whiteSpace: "pre" }} />
               );
             })}
-            <hr className="mc-employee-challan-top-spacing" />
+            <hr className="border border-solid border-border" style={{ width: "35%", marginTop: "1rem", marginBottom: "1rem" }} />
             <Row
-              label={<b className="mc-employee-challan-table-cell">{t("UC_TOTAL_DUE_AMOUT_LABEL")}</b>}
+              label={<b style={{ padding: "10px 0px" }}>{t("UC_TOTAL_DUE_AMOUT_LABEL")}</b>}
               text={`₹${totalDueAmount}`}
               textStyle={{ fontSize: "24px", padding: "10px 0px", fontWeight: "700" }}
             />
           </StatusTable>
-          <div className="mc-employee-challan-container-padding">{t("UC_SERVICE_DETAILS_LABEL")}</div>
+          <div className="text-2xl font-bold" style={{ padding: "10px 0px" }}>{t("UC_SERVICE_DETAILS_LABEL")}</div>
           <StatusTable>
             <Row
               label={`${t("UC_SERVICE_CATEGORY_LABEL")}`}
@@ -161,7 +168,7 @@ const EmployeeChallan = (props) => {
             <Row label={`${t("UC_COMMENT_LABEL")}`} text={`${challanDetails?.description || t("CS_NA")}`} />
             <Row label={`${t("CS_INBOX_STATUS_FILTER")}`} text={t(`UC_${challanDetails?.applicationStatus || t("CS_NA")}`)} />
           </StatusTable>
-          <div className="mc-employee-challan-container-padding">{t("UC_CONSUMER_DETAILS_LABEL")}</div>
+          <div className="text-2xl font-bold" style={{ padding: "10px 0px" }}>{t("UC_CONSUMER_DETAILS_LABEL")}</div>
           <StatusTable>
             <Row label={`${t("UC_CONS_NAME_LABEL")}`} text={challanDetails?.citizen.name || t("CS_NA")} />
             <Row label={`${t("UC_MOBILE_NUMBER")}`} text={challanDetails?.citizen.mobileNumber || t("CS_NA")} />

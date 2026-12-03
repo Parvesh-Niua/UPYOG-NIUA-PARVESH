@@ -315,7 +315,7 @@ const OwnerForm1 = _props => {
       setError(config.key, {
         type: errors
       });
-    } else if (!Object.keys(errors).length && formState.errors[config.key]) {
+    } else if (!Object.keys(errors).length && formState.errors[config.key] && isErrors) {
       clearErrors(config.key);
     }
   }, [errors]);
@@ -326,7 +326,7 @@ const OwnerForm1 = _props => {
     marginTop: "-21px"
   };
   return <React.Fragment>
-      <div className="tl-trade-details-employee-item">
+      <div className="tl-auto-127">
         <div>
           <LabelFieldPair>
             <CardLabel className="card-label-smaller">{`${t("TL_FINANCIAL_YEAR_LABEL")}`}<span className="check-page-link-button"> *</span></CardLabel>

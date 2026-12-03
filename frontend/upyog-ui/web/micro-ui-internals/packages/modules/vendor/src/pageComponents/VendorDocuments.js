@@ -94,9 +94,9 @@ const VendorDocuments = ({ t, config, onSelect, formData }) => {
         isDisabled={uploadedFiles.some((file) => file === null) && files.some((file) => file === null)}
       >
         {files.map((file, index) => (
-          <LabelFieldPair key={index} className="vnd-vendor-documents-bottom-spacing">
+          <LabelFieldPair key={index} className="mb-lg">
             <CardLabel className="card-label-smaller">{t("VENDOR_ID") + (index !== 0 ? index : "")}</CardLabel>
-            <div className="field vnd-new-inbox-filter-flex-row">
+            <div className="field flex items-center">
               <UploadFile
                 onUpload={(e) => handleFileSelect(e, index)}
                 onDelete={() =>
@@ -116,15 +116,15 @@ const VendorDocuments = ({ t, config, onSelect, formData }) => {
               />
 
               {/* {index > 0 && (
-                <button className="custom-style" onClick={() => removeFileField(index)}>
-                  <DeleteIcon className="delete" fill="#a82227" className="custom-style" />
+                <button style={{ marginLeft: "10px" }} onClick={() => removeFileField(index)}>
+                  <DeleteIcon className="delete cursor-pointer" fill="var(--primary-main)" style={{ marginLeft: "20px" }} />
                 </button>
               )} */}
             </div>
           </LabelFieldPair>
         ))}
 {/* this is for adding more than 1 file
-        <SubmitBar label={t("CS_COMMON_ADD")} className="custom-style" onSubmit={addFileField} disabled={ind > 4} /> */}
+        <SubmitBar label={t("CS_COMMON_ADD")} style={{ marginBottom: "10px", marginLeft: "2px" }} onSubmit={addFileField} disabled={ind > 4} /> */}
 
         {error && <Toast label={error} onClose={() => setError(null)} error />}
       </FormStep>

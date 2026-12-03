@@ -95,15 +95,9 @@ const CustomTable = ({ data = {}, onSearch, setChartData, setChartDenomination, 
     setChartKey(id);
     setFilterStack([{ id: id }]);
   }, [data, value]);
-
-  useEffect(() => {
-    if (response?.responseData?.data?.[0]?.headerSymbol && setChartDenomination) {
-      setChartDenomination(response?.responseData?.data?.[0]?.headerSymbol);
-    }
-  }, [response?.responseData?.data?.[0]?.headerSymbol, setChartDenomination]);
-
   const tableData = useMemo(() => {
     if (!response || !lastYearResponse) return;
+    setChartDenomination(response?.responseData?.data?.[0]?.headerSymbol);
     return response?.responseData?.data?.map((rows, id) => {
       const lyData = lastYearResponse?.responseData?.data?.find((lyRow) => lyRow?.headerName === rows?.headerName);
       return rows?.plots?.reduce((acc, row, currentIndex) => {
@@ -505,7 +499,7 @@ else {
           if (response?.responseData?.drillDownChartId !== "none" && filter !== undefined) {
             return (
               <span
-                className="dss-custom-table-clickable"
+                className="text-primary-main cursor-pointer"
                 onClick={() =>
                   getDrilldownCharts(
                     cellValue?.includes("DSS_TB_") ? row?.original?.key : cellValue,
@@ -558,13 +552,13 @@ else {
     return <Loader />;
   }
   return (
-    <div className="dss-custom-table-fullwidth">
-      { !(isFinance) && <span className={`${"dss-table-subheader"} dss-custom-pie-chart-wrapper`}>
+    <div style={{ width: "100%" }}>
+      { !(isFinance) && <span className={"dss-table-subheader"} style={{ position: "sticky", left: 0 }}>
         {t("DSS_CMN_TABLE_INFO")}
       </span> }
       {filterStack?.length > 1 && (
         <div className="tag-container">
-          <span className="dss-custom-pie-chart-top-spacing">{t("DSS_FILTERS_APPLIED")}: </span>
+          <span style={{ marginTop: "20px" }}>{t("DSS_FILTERS_APPLIED")}: </span>
           {filterStack.map((filter, id) =>
             id > 0 ? (
               <RemoveableTag
@@ -577,7 +571,7 @@ else {
         </div>
       )}
       {filterStack?.length > 2 && data?.showOptionalInfo && (
-        <span className={`${"dss-table-subheader"} dss-custom-table-required-asterisk`}>
+        <span className={"dss-table-subheader"} style={{ position: "sticky", left: 0, color: "red" }}>
           {t(data?.optionalInfo)}
         </span>
       )}

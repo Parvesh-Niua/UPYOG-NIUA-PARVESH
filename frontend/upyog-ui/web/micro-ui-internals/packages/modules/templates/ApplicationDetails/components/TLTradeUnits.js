@@ -8,12 +8,20 @@ function TLTradeUnits({ units }) {
     <React.Fragment>
       {units.map((unit, index) => (
         // TODO, Later will move to classes
-        <div key={t(unit?.title)} className="tmpl-tltrade-accessories-top-spacing">
-          <CardSubHeader className="tmpl-tltrade-units-header">{`${t(unit?.title)} ${index + 1}`}</CardSubHeader>
+        <div key={t(unit?.title)} className="bg-grey-light border border-solid border-border rounded-sm p-sm" style={{ marginTop: "19px", lineHeight: "19px", maxWidth: "600px", minWidth: "280px" }}>
+          <CardSubHeader className="text-text-primary text-md" style={{ marginBottom: "9px", paddingBottom: "9px", lineHeight: "19px" }}>{`${t(unit?.title)} ${index + 1}`}</CardSubHeader>
           <React.Fragment key={index}>
-            <StatusTable className="tmpl-tltrade-accessories-table-cell">
+            <StatusTable style={{ position: "relative", marginTop: "19px" }}>
               <div
-                className="tmpl-tltrade-accessories-wrapper"
+                style={{
+                  position: "absolute",
+                  maxWidth: "640px",
+                  top: 0,
+                  left: 0,
+                  bottom: 0,
+                  right: 0,
+                  width: "auto"
+                }}
               ></div>
               {unit?.values?.map((value, index) => {
                 if (value.map === true && value.value !== "N/A") {
@@ -28,7 +36,7 @@ function TLTradeUnits({ units }) {
                     caption={value.caption}
                     className="border-none"
                     // TODO, Later will move to classes
-                    rowContainerStyle={{justifyContent: "space-between", fontSize: "16px", lineHeight: "19px", color: "#0B0C0C"}}
+                    rowContainerStyle={{justifyContent: "space-between", fontSize: "16px", lineHeight: "19px", color: "var(--text-primary)"}}
                   />
                 );
               })}

@@ -159,7 +159,7 @@ if (property !== "undefined")
               name={input.name}
               rules={{ validate: convertValidationToRules(input) }}
               render={({ field }) => (
-                <div className="fsm-fsmselect-street-flex-row">
+                <div className="flex" style={{ alignItems: "baseline", marginRight: "unset" }}>
                   <TextInput
                     id={input.name}
                     key={input.name}
@@ -174,7 +174,7 @@ if (property !== "undefined")
                     autoFocus={focusIndex?.index == index}
                     {...input?.validation}
                   />
-                  <div className="fsm-fsmselect-street-spacing">
+                  <div style={{ marginRight: "-50px", marginLeft: "10px" }}>
                     <WrapUnMaskComponent
                       unmaskField={(e) => {
                         field.onChange(e);

@@ -234,7 +234,7 @@ const CommunityHallSearch = ({ t, onSelect, config, userType, formData }) => {
   const checkboxColumn = {
     id: "selection",
     Header: ({ getToggleAllRowsSelectedProps }) => (
-      <div className="chb-chbsearch-hall-spacing">
+      <div style={{ paddingLeft: '50px' }}>
         <input
           type="checkbox"
           checked={bookingSlotDetails.length === data.length}
@@ -255,7 +255,7 @@ const CommunityHallSearch = ({ t, onSelect, config, userType, formData }) => {
       </div>
     ),
     Cell: ({ row }) => (
-      <div className="chb-chbsearch-hall-spacing">
+      <div style={{ paddingLeft: '50px' }}>
         <input
           type="checkbox"
           checked={bookingSlotDetails.some(selectedRow => selectedRow.slotId === row.original.slotId)}
@@ -410,7 +410,7 @@ const handleBookClick = () => {
         <CardHeader>{`${t("CHB_SEARCH_COMMUNITY_HALL_HEADER")}`}/{`${t("CHB_PARK")}`}</CardHeader>
         <div>
           <CardLabel>{`${t("CHB_SELECT_HALL_NAME")}`} <span className="check-page-link-button">*</span></CardLabel>
-          <div className="chb-chbsearch-hall-flex-container">
+          <div className="flex" style={{ flexDirection: "row", gap: "10px" }}>
             <Controller
               control={control}
               name={"selectedHall"}
@@ -431,7 +431,7 @@ const handleBookClick = () => {
                 />
               )}
             />
-            <div onClick={handleViewReportClick} className="chb-chbsearch-hall-clickable">
+            <div onClick={handleViewReportClick} className="cursor-pointer flex" style={{ marginTop:"10px" }}>
                <InfoIcon/>
             </div>
             {showDetails &&(
@@ -439,7 +439,7 @@ const handleBookClick = () => {
               )}
           </div>
           <div className="filter-label"><CardLabel>{`${t("CHB_SELECT_DATE")}`} <span className="check-page-link-button">*</span></CardLabel></div>
-          <div className="employee-select-wrap chb-chbaddress-details-wrapper">
+          <div className="employee-select-wrap" style={{ width: "50%" }}>
             <div className="select">
               <input
                 className="employee-select-wrap--elipses"
@@ -467,7 +467,7 @@ const handleBookClick = () => {
                   ranges={dateRange}
                   onChange={handleDateRangeChange}
                   showSelectionPreview={true}
-                  rangeColors={["#9E9E9E"]}
+                  rangeColors={["var(--grey-dark)"]}
                   moveRangeOnFirstSelection={false}
                   staticRanges={staticRanges}
                   inputRanges={[]}
@@ -498,11 +498,11 @@ const handleBookClick = () => {
         </div>
         <div>
           <SubmitBar label={t("ES_COMMON_SEARCH")} onSubmit={handleSearch} />
-          <SubmitBar label={t("CHB_BOOK")} onSubmit={handleBookClick} className="chb-chbsearch-hall-spacing-2" disabled={!isCheckboxSelected} />
+          <SubmitBar label={t("CHB_BOOK")} onSubmit={handleBookClick} style={{ margin: "20px" }} disabled={!isCheckboxSelected} />
         </div>
       </FormStep>
       {showTable && ( // Only show table when showTable is true
-       <Card className="chb-chbsearch-hall-card">
+       <Card style={{ overflowX: 'auto'}}>
          <ApplicationTable
            t={t}
            data={data}

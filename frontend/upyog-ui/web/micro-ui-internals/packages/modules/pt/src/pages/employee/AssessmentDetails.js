@@ -406,10 +406,10 @@ const AssessmentDetails = () => {
         belowComponent: () => <LinkLabel onClick={() => {
           showPopUp(true);
         }} style={isMobile ? {
-          color: "#a82227",
+          color: "var(--primary-main)",
           marginLeft: "0px"
         } : {
-          color: "#a82227"
+          color: "var(--primary-main)"
         }}>{t("PT_ADD_REBATE_PENALITY")}</LinkLabel>
       } : {}, {
         title: "PT_ASSESMENT_INFO_SUB_HEADER",
@@ -461,15 +461,15 @@ const AssessmentDetails = () => {
         }
       }, {
         belowComponent: () => {
-          return <div className="pt-assessment-details-item">
-                  <CardSubHeader className="pt-assessment-details-title-lg">
+          return <div className="pt-auto-154">
+                  <CardSubHeader className="pt-auto-155">
                   {t("PT_CALC_DETAILS")}<br />
                   </CardSubHeader>
-                  <CardSectionHeader className="pt-assessment-details-subheader">{t("PT_CALC_LOGIC_HEADER")}</CardSectionHeader>
-                  <CardText className="pt-assessment-details-card">{t("PT_CALC_LOGIC")}</CardText>
+                  <CardSectionHeader className="pt-auto-156">{t("PT_CALC_LOGIC_HEADER")}</CardSectionHeader>
+                  <CardText className="pt-auto-157">{t("PT_CALC_LOGIC")}</CardText>
                     {/* <div className="employee-data-table">
                      <div /> */}
-                    <div className="pt-assessment-details-label-bordered-rounded">
+                    <div className="pt-auto-158">
                     <div className="row border-none"><h2>{t("PT_APPLICABLE_CHARGE_SLABS")}</h2></div>
                     {/* <div className="row border-none"><h2>{t("PT_GRND_FLOOR_UNIT-1")}</h2>
                      <div className="value">{t("PT_RATE")}</div>

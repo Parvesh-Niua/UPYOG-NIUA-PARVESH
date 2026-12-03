@@ -146,7 +146,7 @@ const OwnerForm1 = (_props) => {
   } = _props;
 
   const { control, formState: localFormState, watch, setError: setLocalError, clearErrors: clearLocalErrors, setValue, trigger, getValues } = useForm();
-  const formValue = useWatch({ control });
+  const formValue = watch();
   const { errors } = localFormState;
   const isMobile = window.Digit.Utils.browser.isMobile();
 
@@ -157,25 +157,28 @@ const OwnerForm1 = (_props) => {
   const TaxHeadMasterFields = Digit.Hooks.mcollect.useMCollectTaxHeads(selectedCategoryType, categoriesandTypes);
 
   useEffect(() => {
+    if (!isEdit && getValues("categoryType") !== "")
+      setValue("categoryType", "");
+  }, [selectedCategory?.code])
+
+  useEffect(() => {
     if (isEdit && getValues("city") !== selectedCity)
       setValue("city", selectedCity);
   }, [selectedCity]);
 
+  // useEffect(() => {
+  //   if(!isEdit)
+  //   TaxHeadMasterFields && TaxHeadMasterFields.length>0 && TaxHeadMasterFields?.map((ob) => {
+  //     consumerdetail[ob.code] = "";
+  //   })
+  // },[TaxHeadMasterFields])
+
   useEffect(() => {
     if (isEdit && TaxHeadMasterFields && !(formValue[`${formValue?.categoryType?.code?.split(".")[0]}`])) {
-      let cdTax = JSON.parse(sessionStorage.getItem("InitialTaxFeilds")) || {};
-      let stored = JSON.parse(sessionStorage.getItem("mcollectFormData")) || {};
-      stored.taxHeadAmounts = stored.taxHeadAmounts || {};
+      let cdTax = JSON.parse(sessionStorage.getItem("InitialTaxFeilds"));
       TaxHeadMasterFields && TaxHeadMasterFields.length > 0 && TaxHeadMasterFields?.map((ob) => {
-        const prefix = ob.code.split(".")[0];
-        const suffix = ob.code.split(".")[1];
-        const val = cdTax[suffix] || "";
-        setValue(ob.code, val);
-        if (!stored[prefix]) stored[prefix] = {};
-        stored[prefix][suffix] = val;
-        stored.taxHeadAmounts[ob.code] = val;
-      });
-      sessionStorage.setItem("mcollectFormData", JSON.stringify(stored));
+        setValue(ob.code.replace(/\./g, "_"), cdTax[`${ob.code.split(".")[1]}`]);
+      })
     }
   }, [TaxHeadMasterFields])
 
@@ -212,20 +215,15 @@ const OwnerForm1 = (_props) => {
             setIsErrors(true);
           }
         });
-        let mcollectFormValue = JSON.parse(sessionStorage.getItem("mcollectFormData")) || {};
-        const prefix = formValue?.category?.code?.split(".")[0] || formValue?.categoryType?.code?.split(".")[0];
-        const mergedPrefixObj = prefix ? { ...(mcollectFormValue[prefix] || {}), ...(formValue[prefix] || {}) } : undefined;
-        let ob = [{
-          ...formValue,
-          ...(prefix && mergedPrefixObj ? { [prefix]: mergedPrefixObj } : {}),
-          taxHeadAmounts: mcollectFormValue.taxHeadAmounts || {},
-        }];
-        mcollectFormValue = { ...mcollectFormValue, ...ob[0] };
+        let ob = [{ ...formValue }];
+        let mcollectFormValue = JSON.parse(sessionStorage.getItem("mcollectFormData"));
+        mcollectFormValue = { ...mcollectFormValue, ...ob[0] }
         sessionStorage.setItem("mcollectFormData", JSON.stringify(mcollectFormValue));
         setconsumerDetails(ob);
+        trigger();
       }
     }
-  }, [JSON.stringify(formValue)]);
+  }, [formValue]);
 
 
   useEffect(() => {
@@ -240,7 +238,7 @@ const OwnerForm1 = (_props) => {
   const errorStyle = { width: "70%", marginLeft: "30%", fontSize: "12px", marginTop: "-21px" };
   return (
     <div style={isMobile ? {} : { marginTop: "-50px" }}>
-      <div className="mc-address-details-bottom-spacing">
+      <div className="mb-md">
         <div>
           <CardSectionHeader>{t("SERVICEDETAILS")}</CardSectionHeader>
           <LabelFieldPair>
@@ -352,8 +350,6 @@ const OwnerForm1 = (_props) => {
             </div>
           </LabelFieldPair>
           {TaxHeadMasterFields && TaxHeadMasterFields.length > 0 && TaxHeadMasterFields.map((tax) => {
-            const prefix = tax?.code?.split(".")[0];
-            const suffix = tax?.code?.split(".")[1];
             const safeName = tax?.code?.replace(/\./g, "_");
             return (
               <div key={tax?.code}>
@@ -362,33 +358,24 @@ const OwnerForm1 = (_props) => {
                   <div className="field">
                     <Controller
                       control={control}
-                      name={tax?.code}
-                      defaultValue={
-                        consumerdetail?.[prefix]?.[suffix] ||
-                        consumerdetail?.[tax?.code] ||
-                        consumerdetail?.[safeName] ||
-                        ""
-                      }
+                      name={safeName}
+                      defaultValue={consumerdetail[safeName] || consumerdetail[tax?.code]}
                       isMandatory={tax.isRequired}
                       rules={tax.isRequired ? { required: t("REQUIRED_FIELD") } : ""}
                       render={({ field }) => (
-                        <div className="mc-service-details-flex-container">
+                        <div className="flex">
                           <div className="employee-card-input employee-card-input--front">₹</div>
                           <TextInput
-                            value={field.value !== undefined && field.value !== null ? field.value : ""}
+                            value={field.value}
+                            autoFocus={focusIndex.index === consumerdetail?.key && focusIndex.type === "name"}
                             onChange={(e) => {
-                              const val = e.target.value;
-                              field.onChange(val);
-                              let stored = JSON.parse(sessionStorage.getItem("mcollectFormData")) || {};
-                              if (prefix && suffix) {
-                                stored[prefix] = { ...(stored[prefix] || {}), [suffix]: val };
-                              }
-                              stored[tax.code] = val;
-                              stored[safeName] = val;
-                              stored.taxHeadAmounts = { ...(stored.taxHeadAmounts || {}), [tax.code]: val };
-                              sessionStorage.setItem("mcollectFormData", JSON.stringify(stored));
+                              field.onChange(e.target.value);
+                              setFocusIndex({ index: consumerdetail.key, type: tax?.code });
                             }}
-                            onBlur={field.onBlur}
+                            onBlur={(e) => {
+                              setFocusIndex({ index: -1 });
+                              field.onBlur(e);
+                            }}
                           />
                         </div>
                       )}

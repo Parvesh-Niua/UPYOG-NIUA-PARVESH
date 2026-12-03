@@ -54,7 +54,7 @@ const CHBRequiredDoc = ({ t, config, onSelect, userType, formData, value = formD
   return (
     <React.Fragment>
       <Card>
-      <div className="chb-chbaddress-details-fullwidth">
+      <div className="flex justify-between" style={{ width: "100%" }}>
         <CardHeader>{t("MODULE_CHB")}</CardHeader>
         <CardSubHeader>
           <TimerValues timerValues={value?.existingDataSet?.timervalue?.timervalue} SlotSearchData={value?.searchData} draftId={value?.existingDataSet?.draftId} />

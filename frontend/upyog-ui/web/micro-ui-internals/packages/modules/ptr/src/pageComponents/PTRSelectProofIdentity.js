@@ -81,8 +81,8 @@ const PTRSelectProofIdentity = ({ t, config, onSelect, formData, renewApplicatio
             if (document?.code === "PET.PETPHOTO" && !pathname.includes("revised-application")) {
               return (
                 <div key={index}>
-                  <CardLabel className="card-label-smaller ptr-ptrselect-proof-identity-card">{t("PET_PETPHOTO")}<span className="ptr-ptrselect-proof-identity-wrapper">{t("PET_ONLY_PNG_ALLOWED")} </span></CardLabel>
-                  <div className={user?.type === "EMPLOYEE" ? "margin-left-37" : ""}>
+                  <CardLabel className="card-label-smaller" style={{display: "inline"}}>{t("PET_PETPHOTO")}<span style={{color: "#b0242c"}}>{t("PET_ONLY_PNG_ALLOWED")} </span></CardLabel>
+                  <div style={{marginLeft: user?.type==="EMPLOYEE"?"37%":""}}>
                   <ImageUploadHandler
                     tenantId={stateId}
                     uploadedImages={documents.filter((doc) => doc.documentType === "PET.PETPHOTO").map((doc) => doc.filestoreId)}
@@ -268,14 +268,15 @@ function PTRSelectDocument({
   }, [isHidden]);
 
   return (
-    <div className="ptr-ptrselect-proof-identity-bottom-spacing">
+    <div className="mb-lg">
       {/* Render document dropdown if the document has dropdown */}
       {doc?.hasDropdown ? (
         <LabelFieldPair>
           <CardLabel className="card-label-smaller">{t(doc?.code.replaceAll(".", "_"))} <span className="astericColor">*</span></CardLabel>
           <Dropdown
-            className={`form-field ${user?.type === "EMPLOYEE" ? "field-width--employee-50" : "field-width--full"}`}
+            className="form-field"
             selected={selectedDocument}
+            style={{width: user?.type==="EMPLOYEE"?"50%":"100%"}}
             option={dropDownData.map((e) => ({ ...e, i18nKey: e.code?.replaceAll(".", "_") }))}
             select={handlePTRSelectDocument}
             optionKey="i18nKey"
@@ -299,7 +300,7 @@ function PTRSelectDocument({
             }}
             id={id}
             message={isUploading ? (
-              <div className="ptr-ptrselect-proof-identity-flex-row">
+              <div className="flex items-center" style={{ gap: '8px' }}>
                 <LoadingSpinner />
                 <span>Uploading...</span>
               </div>

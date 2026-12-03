@@ -128,12 +128,12 @@ const EWASTEDocuments = ({ t, config, onSelect, formData }) => {
         isDisabled={uploadedFiles.some((file) => file === null) && files.some((file) => file === null)}
       >
         {files.map((file, index) => (
-          <LabelFieldPair key={index} className="ew-ewastedocuments-bottom-spacing">
+          <LabelFieldPair key={index} className="mb-lg">
             <CardLabel className="card-label-smaller">
-              {t("EWASTE_PR_DOCUMENT") + (index !== 0 ? " " + (index + 1) : " 1")} <span className="ew-ewastecitizen-address-required-asterisk">*</span> <span className="ew-ewastedocuments-text-style">{t("ONLY_PNG_JPEG_JPG_")}</span>
+              {t("EWASTE_PR_DOCUMENT") + (index !== 0 ? " " + (index + 1) : " 1")} <span style={{ color: "red" }}>*</span> <span className="text-xs">{t("ONLY_PNG_JPEG_JPG_")}</span>
             </CardLabel>
 
-            <div className="field ew-ewasteproduct-list-flex-row">
+            <div className="field flex items-center">
               <UploadFile
                 onUpload={(e) => handleFileSelect(e, index)}
                 onDelete={() =>
@@ -152,14 +152,14 @@ const EWASTEDocuments = ({ t, config, onSelect, formData }) => {
                 error={!uploadedFiles[index]}
               />
               {index > 0 && (
-                <button className="ew-ewastedocuments-action-btn" onClick={() => removeFileField(index)}>
-                  <DeleteIcon className="delete ew-ewasteproduct-list-clickable-3" fill="#a82227" />
+                <button style={{ marginLeft: "10px" }} onClick={() => removeFileField(index)}>
+                  <DeleteIcon className="delete cursor-pointer" fill="var(--primary-main)" style={{ marginLeft: "20px" }} />
                 </button>
               )}
             </div>
           </LabelFieldPair>
         ))}
-        <SubmitBar label={t("CS_COMMON_ADD")} className="ew-ewastedocuments-bottom-spacing-2" onSubmit={addFileField} disabled={ind > 4} />
+        <SubmitBar label={t("CS_COMMON_ADD")} style={{ marginBottom: "10px" }} onSubmit={addFileField} disabled={ind > 4} />
         {error && <Toast label={error} onClose={() => setError(null)} error />}
       </FormStep>
     </div>

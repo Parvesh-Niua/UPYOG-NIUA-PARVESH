@@ -258,15 +258,15 @@ const SearchWaterConnection = ({ tenantId, onSubmit, data, count, resultOk, busi
       case "Active":
         return <div>
             <span className="link">
-              {row.original?.service === "WATER" ? (
-                <Link to={`/upyog-ui/employee/payment/collect/${row.original?.["service"] === "WATER" ? "WS" : "SW"}/${encodeURIComponent(row.original?.["connectionNo"])}/${row.original?.["tenantId"]}?tenantId=${row.original?.["tenantId"]}&workflow=WS&ISWSCON`}>
+              {row.original?.service === "WATER" ? <Link to={{
+              pathname: `/upyog-ui/employee/payment/collect/${row.original?.["service"] === "WATER" ? "WS" : "SW"}/${encodeURIComponent(row.original?.["connectionNo"])}/${row.original?.["tenantId"]}?tenantId=${row.original?.["tenantId"]}&workflow=WS&ISWSCON`
+            }}>
                   {t(`${"WS_COMMON_COLLECT_LABEL"}`)}{" "}
-                </Link>
-              ) : (
-                <Link to={`/upyog-ui/employee/payment/collect/${row.original?.["service"] === "WATER" ? "WS" : "SW"}/${encodeURIComponent(row.original?.["connectionNo"])}/${row.original?.["tenantId"]}?tenantId=${row.original?.["tenantId"]}&workflow=SW&ISWSCON`}>
+                </Link> : <Link to={{
+              pathname: `/upyog-ui/employee/payment/collect/${row.original?.["service"] === "WATER" ? "WS" : "SW"}/${encodeURIComponent(row.original?.["connectionNo"])}/${row.original?.["tenantId"]}?tenantId=${row.original?.["tenantId"]}?workflow=SW&ISWSCON`
+            }}>
                   {t(`${"WS_COMMON_COLLECT_LABEL"}`)}{" "}
-                </Link>
-              )}
+                </Link>}
             </span>
           </div>;
     }
@@ -287,8 +287,8 @@ const SearchWaterConnection = ({ tenantId, onSubmit, data, count, resultOk, busi
      , onSubmit: handleSearchSubmit, onClearSearch: handleClearSearch}} />
       </SearchForm>}
       {isLoading ? <Loader /> : null} 
-      {isClearSearch ? null : data?.display && !resultOk ? <Card className="ws-index-card-mt-md">
-          {t(data?.display).split("\\n").map((text, index) => <p key={index} className="ws-index-card-center-text">
+      {isClearSearch ? null : data?.display && !resultOk ? <Card className="ws-auto-27">
+          {t(data?.display).split("\\n").map((text, index) => <p key={index} className="ws-auto-28">
                 {text}
               </p>)}
         </Card>
@@ -317,8 +317,8 @@ const SearchWaterConnection = ({ tenantId, onSubmit, data, count, resultOk, busi
     }} onPageSizeChange={onPageSizeChange} currentPage={getValues("offset") / getValues("limit")} onNextPage={nextPage} onPrevPage={previousPage} pageSizeLimit={getValues("limit")} onSort={onSort} disableSort={false} sortParams={[{
       id: getValues("sortBy"),
       desc: getValues("sortOrder") === "DESC" ? true : false
-    }]} /> : <Card className="ws-index-card-mt-md">
-          {<p className="ws-index-card-center-text">
+    }]} /> : <Card className="ws-auto-29">
+          {<p className="ws-auto-30">
               No Data Found
             </p>}
   </Card> : ""}

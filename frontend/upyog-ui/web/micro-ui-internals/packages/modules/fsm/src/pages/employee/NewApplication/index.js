@@ -547,7 +547,7 @@ export const NewApplication = ({ parentUrl, heading }) => {
   
   return (
     <React.Fragment>
-      <div className="fsm-index-spacing">
+      <div style={{ marginLeft: "15px" }}>
         <Header>{t("ES_TITLE_NEW_DESULDGING_APPLICATION")}</Header>
       </div>
       <FormComposer

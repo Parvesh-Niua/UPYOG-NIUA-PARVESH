@@ -108,7 +108,7 @@ const SelectPaymentType = (props) => {
         return <span>
           {/* {index == 0 && "CCF"} */}
           {data?.linkPrefix && <span>{t(`${data?.linkPrefix}_`)}</span>}
-          {data?.link && <span id={data?.linkId} onClick={(e) => { onLinkClick(e) }} className="cmn-index-clickable">{t(`${data?.link}_`)}</span>}
+          {data?.link && <span id={data?.linkId} onClick={(e) => { onLinkClick(e) }} className="text-primary-main cursor-pointer">{t(`${data?.link}_`)}</span>}
           {data?.linkPostfix && <span>{t(`${data?.linkPostfix}_`)}</span>}
           {(index == isCCFEnabled?.checkBoxLabels?.length - 1) && t("LABEL")}
         </span>
@@ -182,9 +182,9 @@ const SelectPaymentType = (props) => {
             inputStyle={{ marginTop: "11px" }}
             innerStyles={{ display: "flex" }}
           />
-          <div className="cmn-bill-details-wrapper">
+          <div style={{ position: "relative" }}>
             {paymentType?.code !== optionFirst?.code && !userInfo ? (
-              <div className="cmn-bill-details-wrapper">
+              <div style={{ position: "relative" }}>
                 <span>
                   <span>{t("PT_PAYERS_MOBILE_NO")}</span>
                   <MobileNumber
@@ -196,7 +196,7 @@ const SelectPaymentType = (props) => {
                 <span>
                   <span>{t("PT_PAYERS_NAME")}</span>
                   <TextInput
-                    //className="custom-style"
+                    //style={{ width: "40%" }}
 
                     onChange={(e) => onChangePayersName(e.target.value)}
                     value={payersName}
@@ -208,10 +208,11 @@ const SelectPaymentType = (props) => {
 
           {isCCFEnabled?.isCitizenConsentFormEnabled && !isLoggedIn?.access_token && <div>
             <CheckBox
-              className="form-field cmn-index-top-spacing"
+              className="form-field"
               label={checkLabels()}
               value={isCheckBox}
               checked={isCheckBox}
+              style={{ marginTop: "5px", marginLeft: "55px" }}
               styles={{marginBottom: "30px"}}
               onChange={setTermsAndPolicyDetails}
             />

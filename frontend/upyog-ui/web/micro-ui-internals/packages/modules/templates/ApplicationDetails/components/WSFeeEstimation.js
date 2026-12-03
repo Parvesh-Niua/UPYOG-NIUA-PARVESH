@@ -186,7 +186,7 @@ const WSFeeEstimation = ({ wsAdditionalDetails, workflowDetails }) => {
 
     return (
         <Fragment>
-            <div className="tmpl-view-breakup-wrapper">
+            <div style={{ lineHeight: "19px", maxWidth: "950px", minWidth: "280px" }}>
                 {values &&
                     <StatusTable>
                         <div>
@@ -194,10 +194,10 @@ const WSFeeEstimation = ({ wsAdditionalDetails, workflowDetails }) => {
                                 return <Row className="border-none" key={`${value.title}`} label={`${t(`${value.title}`)}`} text={value?.value ? value?.value : ""} />
                             })}
                         </div>
-                        <hr className="tmpl-wsfee-estimation-spacing"></hr>
+                        <hr className="border border-solid border-border text-border my-md"></hr>
                         <div>
                             <Row className="border-none" key={`WS_COMMON_TOTAL_AMT`} label={`${t(`WS_COMMON_TOTAL_AMT`)}`} text={<span>&#8377;{billDetails?.totalAmount || 0}</span>} textStyle={{fontSize: "24px", fontWeight: "700"}}/>
-                            <Row className="border-none" key={`CS_INBOX_STATUS_FILTER`} label={`${t(`CS_INBOX_STATUS_FILTER`)}`} text={isPaid ? t("WS_COMMON_PAID_LABEL") : t("WS_COMMON_NOT_PAID")} textStyle={!isPaid ? { color: "#D4351C" } : { color: "#00703C" }} />
+                            <Row className="border-none" key={`CS_INBOX_STATUS_FILTER`} label={`${t(`CS_INBOX_STATUS_FILTER`)}`} text={isPaid ? t("WS_COMMON_PAID_LABEL") : t("WS_COMMON_NOT_PAID")} textStyle={!isPaid ? { color: "var(--error)" } : { color: "var(--success)" }} />
                         </div>
                     </StatusTable>}
                 {
@@ -206,7 +206,7 @@ const WSFeeEstimation = ({ wsAdditionalDetails, workflowDetails }) => {
                             showPopUp(true)
                         }}
                     >
-                        <span className="tmpl-view-breakup-clickable">{t("WS_PAYMENT_ADD_REBATE_PENALTY")}</span>
+                        <span className="text-primary-main cursor-pointer">{t("WS_PAYMENT_ADD_REBATE_PENALTY")}</span>
                     </div> : null
                 }
                 {popup &&
@@ -230,8 +230,8 @@ const WSFeeEstimation = ({ wsAdditionalDetails, workflowDetails }) => {
                     >
                         {
                             <div>
-                                <Card className="tmpl-wsfee-estimation-card">
-                                    <CardSectionHeader className="tmpl-wsfee-estimation-header" >{t("PT_AD_PENALTY")}</CardSectionHeader>
+                                <Card style={{ padding: "10px 10px 1px 10px", margin: "0px 0px 15px 0px" }}>
+                                    <CardSectionHeader className="text-md font-bold" style={{ lineHeight: "18px", padding: "0px", margin: "0px 0px 10px 0px" }} >{t("PT_AD_PENALTY")}</CardSectionHeader>
                                     <CardLabel>
                                         {t("PT_TX_HEADS")}
                                     </CardLabel>
@@ -251,7 +251,7 @@ const WSFeeEstimation = ({ wsAdditionalDetails, workflowDetails }) => {
                                         <CardLabel>{t("PT_REASON")}</CardLabel>
                                         <div className="field">
                                             <TextInput
-                                                className="tmpl-wsfee-estimation-wrapper"
+                                                className="bg-grey-light"
                                                 t={t}
                                                 type={"text"}
                                                 isMandatory={false}
@@ -270,7 +270,7 @@ const WSFeeEstimation = ({ wsAdditionalDetails, workflowDetails }) => {
                                     <CardLabel>{t("PT_HEAD_AMT")}</CardLabel>
                                     <div className="field">
                                         <TextInput
-                                            className="tmpl-wsfee-estimation-wrapper"
+                                            className="bg-grey-light"
                                             t={t}
                                             type={"number"}
                                             isMandatory={false}
@@ -286,8 +286,8 @@ const WSFeeEstimation = ({ wsAdditionalDetails, workflowDetails }) => {
 
                                     </div>
                                 </Card>
-                                <Card className="tmpl-wsfee-estimation-card">
-                                    <CardSectionHeader className="tmpl-wsfee-estimation-header" >{t("PT_AD_REBATE")}</CardSectionHeader>
+                                <Card style={{ padding: "10px 10px 1px 10px", margin: "0px 0px 15px 0px" }}>
+                                    <CardSectionHeader className="text-md font-bold" style={{ lineHeight: "18px", padding: "0px", margin: "0px 0px 10px 0px" }} >{t("PT_AD_REBATE")}</CardSectionHeader>
                                     <CardLabel>{t("PT_TX_HEADS")}</CardLabel>
                                     <div className="field">
                                         <Dropdown
@@ -304,7 +304,7 @@ const WSFeeEstimation = ({ wsAdditionalDetails, workflowDetails }) => {
                                     {fields?.adhocRebateReason_data?.title === "PT_OTHERS" && <div className="field">
                                         <CardLabel>{t("PT_REASON")}</CardLabel>
                                         <TextInput
-                                            className="tmpl-wsfee-estimation-wrapper"
+                                            className="bg-grey-light"
                                             t={t}
                                             type={"text"}
                                             isMandatory={false}
@@ -322,7 +322,7 @@ const WSFeeEstimation = ({ wsAdditionalDetails, workflowDetails }) => {
                                     <CardLabel>{t("PT_HEAD_AMT")}</CardLabel>
                                     <div className="field">
                                         <TextInput
-                                            className="tmpl-wsfee-estimation-wrapper"
+                                            className="bg-grey-light"
                                             t={t}
                                             type={"number"}
                                             isMandatory={false}
@@ -341,7 +341,7 @@ const WSFeeEstimation = ({ wsAdditionalDetails, workflowDetails }) => {
                         } </Modal>}
                 {showToast &&
                     <Toast
-                        className="tmpl-wsfee-estimation-wrapper-2"
+                        style={{ zIndex: "10000" }}
                         warning={showToast?.isWarning}
                         error={showToast?.isWarning ? false : true}
                         label={t(showToast?.message)}

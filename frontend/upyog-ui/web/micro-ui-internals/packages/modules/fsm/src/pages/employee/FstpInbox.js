@@ -141,7 +141,7 @@ const FstpInbox = () => {
   } else {
     return (
       <React.Fragment>
-        <div className="fsm-fstp-inbox-spacing">
+        <div style={{ marginLeft: "20px" }}>
           <Header>{t("ES_COMMON_INBOX")}</Header>
         </div>
         <DesktopInbox

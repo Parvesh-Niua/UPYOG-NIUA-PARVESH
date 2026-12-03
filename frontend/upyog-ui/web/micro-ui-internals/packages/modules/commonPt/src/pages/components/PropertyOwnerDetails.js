@@ -228,13 +228,13 @@ const PropertyOwnerDetails = ({ t, config, onSelect, userType, formData, formSta
       {ownerDetails?.map((owner, index) => {
         return (
           <div
-            className="cmnpt-property-owner-details-container-padding"
+            className="border border-solid border-border bg-grey-light rounded-sm my-md" style={{ boxSizing: "border-box", padding: "16px 8px" }}
           >
             {isMobile && ismultiple && ownerDetails.length > 1 && (
-              <div className="cmnpt-property-owner-details-flex-row">
+              <div className="flex justify-end">
                 <LinkButton
-                  label={<DeleteIcon className="cmnpt-property-owner-details-icon" fill={!(ownerDetails.length == 1) ? "#494848" : "#FAFAFA"} />}
-                  className="cmnpt-property-owner-details-action-btn"
+                  label={<DeleteIcon style={{ bottom: "5px" }} fill={!(ownerDetails.length == 1) ? "#494848" : "var(--grey-light)"} />}
+                  style={{ margin: "0px" }}
                   onClick={(e) => {
                     setOwnerDetails([...ownerDetails.filter((own, ind) => ind != index)]);
                   }}
@@ -407,11 +407,11 @@ const PropertyOwnerDetails = ({ t, config, onSelect, userType, formData, formSta
                       />
                     </div>
                     {!isMobile && (
-                      <div className="cmnpt-property-owner-details-flex-row-2">
+                      <div className="flex justify-end" style={{ width: "20%", alignSelf: "flex-start" }}>
                         {ismultiple && (
                           <LinkButton
-                            label={<DeleteIcon className="cmnpt-property-owner-details-icon-2" fill={!(ownerDetails.length == 1) ? "#494848" : "#FAFAFA"} />}
-                            className="cmnpt-property-owner-details-action-btn"
+                            label={<DeleteIcon style={{ bottom: "0px" }} fill={!(ownerDetails.length == 1) ? "#494848" : "var(--grey-light)"} />}
+                            style={{ margin: "0px" }}
                             onClick={(e) => {
                               setOwnerDetails([...ownerDetails.filter((own, ind) => ind != index)]);
                             }}
@@ -516,11 +516,11 @@ const PropertyOwnerDetails = ({ t, config, onSelect, userType, formData, formSta
                       />
                     </div>
                     {!isMobile && (
-                      <div className="cmnpt-property-owner-details-flex-row-2">
+                      <div className="flex justify-end" style={{ width: "20%", alignSelf: "flex-start" }}>
                         {ismultiple && (
                           <LinkButton
-                            label={<DeleteIcon className="cmnpt-property-owner-details-icon-2" fill={!(ownerDetails.length == 1) ? "#494848" : "#FAFAFA"} />}
-                            className="cmnpt-property-owner-details-action-btn"
+                            label={<DeleteIcon style={{ bottom: "0px" }} fill={!(ownerDetails.length == 1) ? "#494848" : "var(--grey-light)"} />}
+                            style={{ margin: "0px" }}
                             onClick={(e) => {
                               setOwnerDetails([...ownerDetails.filter((own, ind) => ind != index)]);
                             }}
@@ -730,10 +730,10 @@ const PropertyOwnerDetails = ({ t, config, onSelect, userType, formData, formSta
       })}
       {ismultiple ? (
         <div>
-          <div className="cmnpt-property-owner-details-flex-container">
+          <div className="flex" style={{ paddingBottom: "15px", color: "#FF8C00" }}>
             <button
               type="button"
-              className="cmnpt-property-owner-details-action-btn-2"
+              style={{ paddingTop: "10px" }}
               onClick={() =>
                 setOwnerDetails((prev) => [
                   ...prev,
@@ -755,7 +755,7 @@ const PropertyOwnerDetails = ({ t, config, onSelect, userType, formData, formSta
               {t("PT_COMMON_ADD_APPLICANT_LABEL")}
             </button>
           </div>
-          <CardLabelError className="cmnpt-property-owner-details-card">
+          <CardLabelError className="text-xs" style={{ width: "70%", marginLeft: "30%", marginTop: "-35px" }}>
             {t(formState.errors?.mulipleOwnerError?.message || "")}
           </CardLabelError>
         </div>

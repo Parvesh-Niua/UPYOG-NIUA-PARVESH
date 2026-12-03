@@ -134,7 +134,7 @@ export const ExistingBookingDetails = ({
       <div>
         {filteredApplications.length > 0 && filteredApplications.map((application, index) => <div key={index}>
               
-  <Card className="existing-booking-card" style={applicationContainerStyle} onMouseEnter={e => {
+  <Card className="cursor-pointer" style={{ ...applicationContainerStyle }} onMouseEnter={e => {
           e.currentTarget.style.backgroundColor = applicationContainerHoverStyle.backgroundColor;
           e.currentTarget.style.boxShadow = applicationContainerHoverStyle.boxShadow;
         }} onMouseLeave={e => {
@@ -149,7 +149,7 @@ export const ExistingBookingDetails = ({
                 <KeyNote keyValue={t("PT_COMMON_TABLE_COL_STATUS_LABEL")} note={t(`${application?.bookingStatus}`)} />
               </Card>
             </div>)}
-        {filteredApplications.length === 0 && !isLoading && <p className="ads-existing-booking-details-mt-md-ml-md">
+        {filteredApplications.length === 0 && !isLoading && <p className="ads-auto-43">
             {t("ADS_NO_APPLICATION_FOUND_MSG")}
           </p>}
       </div>

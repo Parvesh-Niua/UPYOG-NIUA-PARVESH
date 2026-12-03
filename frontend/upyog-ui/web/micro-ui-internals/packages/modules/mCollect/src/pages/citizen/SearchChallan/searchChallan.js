@@ -75,7 +75,7 @@ const SearchChallan = ({ config: propsConfig, formData }) => {
   }
 
   return (
-    <div className="mc-my-challan-top-spacing">
+    <div className="mt-md">
       {/* <FormComposer
         onSubmit={onChallanSearch}
         noBoxShadow
@@ -93,9 +93,10 @@ const SearchChallan = ({ config: propsConfig, formData }) => {
         label={propsConfig.texts.submitButtonLabel}
         heading={propsConfig.texts.header}
         text={propsConfig.texts.text}
-        cardStyle={{ maxWidth: "960px" }}
+        cardStyle={{ margin: "auto",maxWidth:"960px" }}
         headingStyle={{ fontSize: "32px", marginBottom: "16px" }}
         onSelect={onChallanSearch}
+        componentInFront={<div className="employee-card-input employee-card-input--front">+91</div>}
         isDisabled={!Servicecateogry || !city.code}
         forcedError={t(mobileNumberError)}
         //onSkip={onSkip}
@@ -136,14 +137,14 @@ const SearchChallan = ({ config: propsConfig, formData }) => {
         )}
         <CardLabel>{`${t("UC_SEARCH_MOBILE_NO_LABEL")}`}</CardLabel>
         <div className="field-container">
-          <span className="citizen-card-input citizen-card-input--front mc-search-challan-top-spacing">
+          <span className="employee-card-input employee-card-input--front" style={{ marginTop: "-1px" }}>
             +91
           </span>
           <TextInput
             type={"mobileNumber"}
             t={t}
             isMandatory={false}
-            className="mc-search-challan-wrapper"
+            style={{maxWidth:"500px"}}
             optionKey="i18nKey"
             name="mobileNumber"
             value={mobileNumber}

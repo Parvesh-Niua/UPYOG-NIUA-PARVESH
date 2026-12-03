@@ -266,14 +266,14 @@ const DesktopInbox = (props) => {
     result = <Loader />;
   } else if ((props.isSearch && !props.shouldSearch) || props?.data?.table?.length === 0) {
     result = (
-      <Card className="fsm-desktop-inbox-card">
+      <Card style={{ marginTop: 20 }}>
         {/* TODO Change localization key */}
         {
           // t("CS_MYCOMPLAINTS_NO_COMPLAINTS")
           t("CS_MYAPPLICATIONS_NO_APPLICATION")
             .split("\\n")
             .map((text, index) => (
-              <p key={index} className="fsm-desktop-inbox-centered">
+              <p key={index} className="text-center">
                 {text}
               </p>
             ))
@@ -328,7 +328,7 @@ const DesktopInbox = (props) => {
           </div>
         </div>
       )}
-      <div className="fsm-desktop-inbox-spacing">
+      <div style={{ flex: 1, marginLeft: "24px" }}>
         <SearchApplication
           onSearch={props.onSearch}
           type="desktop"
@@ -336,7 +336,7 @@ const DesktopInbox = (props) => {
           isInboxPage={!props?.isSearch}
           searchParams={props.searchParams}
         />
-        <div className={`result ${!props?.isSearch && !FSTP ? "inbox-result--with-margin" : "inbox-result--no-margin"}`}>
+        <div className="result" style={{ marginLeft: FSTP ? "" : !props?.isSearch ? "24px" : "", flex: 1 }}>
           {result}
         </div>
       </div>

@@ -35,7 +35,13 @@ const ESTCard = () => {
   const propsForModuleCard = {
     Icon: <PropertyHouse />,
     moduleName: (
-      <div className={`est-card-item ${isMobile ? "width-150-mobile" : "width-200-desktop"}`}>
+      <div
+        style={{
+          width: isMobile ? "150px" : "200px",
+          wordWrap: "break-word",
+          fontSize: isMobile ? "14px" : "16px",
+        }}
+      >
         {t("ESTATE_MANAGEMENT")}
       </div>
     ),
@@ -44,7 +50,7 @@ const ESTCard = () => {
   };
 
   return (
-    <div className="est-estcard-fullwidth">
+    <div style={{ width: "100%" }}>
       <EmployeeModuleCard {...propsForModuleCard} />
     </div>
   );

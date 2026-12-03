@@ -59,22 +59,20 @@ const PTSelectPincode = ({ t, config, onSelect, formData = {}, userType, registe
       setPincode(formData.address.pincode);
     }
   }, [formData?.address?.pincode]);
-  function onChange(eOrValue) {
-    // Accept either an event object or a direct value (FormStep may pass the value directly)
-    const val = eOrValue?.target?.value ?? eOrValue;
-    setPincode(val);
+  function onChange(e) {
+    setPincode(e.target.value);
     setPincodeServicability(null);
     setLocalError("");
-    const validPincode = Digit.Utils.getPattern("Pincode").test(val);
+    let validPincode = Digit.Utils.getPattern("Pincode").test(e.target.value);
     if (userType === "employee") {
-      if (val && !validPincode) setLocalError(t("ERR_DEFAULT_INPUT_FIELD_MSG"));
+      if (e.target.value && !validPincode) setLocalError(t("ERR_DEFAULT_INPUT_FIELD_MSG"));
       if (validPincode) {
-        const foundValue = tenants?.find(obj => obj.pincode?.find(item => item.toString() === val));
+        const foundValue = tenants?.find(obj => obj.pincode?.find(item => item.toString() === e.target.value));
         if (!foundValue) setLocalError(t("PT_COMMON_PINCODE_NOT_SERVICABLE"));
       }
       onSelect(config.key, {
         ...formData.address,
-        pincode: val,
+        pincode: e.target.value
       });
     }
   }
@@ -96,7 +94,7 @@ const PTSelectPincode = ({ t, config, onSelect, formData = {}, userType, registe
               <TextInput key={input.name} value={pincode} onChange={onChange} {...input.validation} disable={presentInModifyApplication} autoFocus={presentInModifyApplication} />
             </div>
           </LabelFieldPair>
-          {error ? <CardLabelError className="pt-select-pincode-label-text-sm-mt-neg">{error}</CardLabelError> : null}
+          {error ? <CardLabelError className="pt-auto-60">{error}</CardLabelError> : null}
         </React.Fragment>;
     });
   }
@@ -116,7 +114,7 @@ const PTSelectPincode = ({ t, config, onSelect, formData = {}, userType, registe
       isDisabled={!pincode && !locationText || isEditProperty}
     >
       {/* Location Input with Fetch Button */}
-      <div className="pt-ptselect-pincode-bottom-spacing">
+      <div style={{ marginBottom: "20px" }}>
         <GeoLocationWithDigipin
           t={t}
           value={locationText}

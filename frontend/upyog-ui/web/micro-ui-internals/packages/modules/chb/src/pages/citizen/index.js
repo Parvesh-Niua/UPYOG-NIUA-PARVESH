@@ -54,7 +54,7 @@ const App = () => {
   const CHBMapView = Digit?.ComponentRegistryService?.getComponent("CHBMapView");
  
   return (
-    <span className={`${"chb-citizen"} chb-index-fullwidth`}>
+    <span className={"chb-citizen"} style={{ width: "100%" }}>
       <AppContainer>
         {!shouldHideBackButton(hideBackButtonConfig) ? <BackButton>Back</BackButton> : ""}
         <Routes>

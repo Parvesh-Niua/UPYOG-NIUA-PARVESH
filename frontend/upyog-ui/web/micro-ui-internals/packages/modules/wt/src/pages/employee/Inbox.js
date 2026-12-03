@@ -127,7 +127,7 @@ const Inbox = ({
       );
     } else {
       return (
-        <div className={user?.type === "CITIZEN" ? "citizen-container-padding-24" : ""}>
+        <div style={{ padding: user?.type === "CITIZEN" ? "0 24px" : "" }}>
           {isInbox && <Header>{t("ES_COMMON_INBOX")}</Header>}
           <WTDesktopInbox
             moduleCode={moduleCode}

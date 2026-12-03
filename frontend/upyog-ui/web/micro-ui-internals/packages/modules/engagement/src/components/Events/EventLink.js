@@ -7,8 +7,8 @@ const EventLink = ({ title = "EVENTS_EVENTS_HEADER", links, icon = 'calender' })
   const { t } = useTranslation();
 
   const GetLogo = () => (
-    <div className="header eng-event-link-wrapper">
-      <span className="logo eng-event-link-wrapper-2">
+    <div className="header justify-start">
+      <span className="logo bg-white">
         {icon === "calender" ? <EventCalendar /> : icon === "survey" ? 'surveyIcon' :  <DocumentIcon />}
       </span>
       {" "}

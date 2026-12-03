@@ -14,7 +14,6 @@ import {
   CardLabelError,
   CardHeader,
   Toast,
-SearchIcon
 } from "@nudmcdgnpm/digit-ui-react-components";
 import GIS from "./GIS";
 import { CurrentLocationIcon, ChooseLocationIcon } from "../utils";
@@ -608,7 +607,7 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
         isDisabled={false}
       >
         {/* --- SECTION A: Building Specs --- */}
-        <CardHeader className="noc-noc-document-details-bottom-spacing-3">{t("NOC_BUILDINGS_DETAILS_HEADER")}</CardHeader>
+        <CardHeader style={{ marginBottom: "20px" }}>{t("NOC_PROPERTY_DETAILS_HEADER")}</CardHeader>
         <CardLabel>{t("NOC_NO_OF_BUILDINGS_LABEL")}</CardLabel>
         <RadioButtons
           t={t}
@@ -634,25 +633,25 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
                     paddingTop: "20px",
                     marginTop: "15px",
                     borderColor: "#f3f3f3",
-                    background: "#FAFAFA",
+                    background: "var(--grey-light)",
                   }
                   : {}
               }
             >
-              <div className="noc-noc-owner-details-flex-row">
-                <CardLabel className="noc-noc-document-details-card">
+              <div className="flex justify-between items-center">
+                <CardLabel className="font-bold">
                   {noOfBuildings === "MULTIPLE" ? `${t("NOC_BUILDING_LABEL")} - ${index + 1}` : t("NOC_BUILDING_LABEL")}
                 </CardLabel>
                 {noOfBuildings === "MULTIPLE" && formState.length > 1 && (
                   <LinkButton
                     label={t("NOC_REMOVE_BUILDING_LABEL")}
                     onClick={() => handleRemoveBuilding(index)}
-                    className="noc-noc-owner-details-action-btn"
+                    className="text-primary-light text-sm"
                   />
                 )}
               </div>
 
-              <CardLabel>{t("NOC_PROPERTY_DETAILS_NAME_OF_BUILDING_LABEL")} <span className="astericColor">*</span></CardLabel>
+              <CardLabel>{t("NOC_PROPERTY_DETAILS_NAME_OF_BUILDING_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
               <TextInput
                 t={t}
                 type="text"
@@ -668,7 +667,7 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
               />
               {bldgErrors?.[index] && <CardLabelError>{bldgErrors[index]}</CardLabelError>}
 
-              <CardLabel>{t("NOC_PROPERTY_DETAILS_BUILDING_USAGE_TYPE_LABEL")} <span className="astericColor">*</span></CardLabel>
+              <CardLabel>{t("NOC_PROPERTY_DETAILS_BUILDING_USAGE_TYPE_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
               <Dropdown
                 t={t}
                 option={majorCategories}
@@ -677,7 +676,7 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
                 optionKey="i18nKey"
               />
 
-              <CardLabel>{t("NOC_PROPERTY_DETAILS_BUILDING_USAGE_SUBTYPE_LABEL")} <span className="astericColor">*</span></CardLabel>
+              <CardLabel>{t("NOC_PROPERTY_DETAILS_BUILDING_USAGE_SUBTYPE_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
               <Dropdown
                 t={t}
                 option={subUsageOptions}
@@ -687,7 +686,7 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
                 disabled={!field.buildingUsageType}
               />
 
-              <CardLabel>{t("NOC_PROPERTY_DETAILS_NO_OF_FLOORS_LABEL")} <span className="astericColor">*</span></CardLabel>
+              <CardLabel>{t("NOC_PROPERTY_DETAILS_NO_OF_FLOORS_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
               <Dropdown
                 t={t}
                 option={floorsOptions}
@@ -697,7 +696,7 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
                 placeholder={t("NOC_PROPERTY_DETAILS_NO_OF_FLOORS_PLACEHOLDER")}
               />
 
-              <CardLabel>{t("NOC_PROPERTY_DETAILS_NO_OF_BASEMENTS_LABEL")} <span className="astericColor">*</span></CardLabel>
+              <CardLabel>{t("NOC_PROPERTY_DETAILS_NO_OF_BASEMENTS_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
               <Dropdown
                 t={t}
                 option={basementsOptions}
@@ -709,7 +708,7 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
 
               <CardLabel>
                 {t("NOC_PROPERTY_DETAILS_PLOT_SIZE_LABEL")}
-                {activeUoms.includes("PLOT_SIZE") && <span className="astericColor">*</span>}
+                {activeUoms.includes("PLOT_SIZE") && <span style={{ color: "red" }}>*</span>}
               </CardLabel>
               <TextInput
                 t={t}
@@ -729,7 +728,7 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
 
               <CardLabel>
                 {t("NOC_PROPERTY_DETAILS_BUILTUP_AREA_LABEL")}
-                {activeUoms.includes("BUILTUP_AREA") && <span className="astericColor">*</span>}
+                {activeUoms.includes("BUILTUP_AREA") && <span style={{ color: "red" }}>*</span>}
               </CardLabel>
               <TextInput
                 t={t}
@@ -749,7 +748,7 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
 
               <CardLabel>
                 {t("NOC_PROPERTY_DETAILS_HEIGHT_OF_BUILDING_LABEL")}
-                {activeUoms.includes("HEIGHT_OF_BUILDING") && <span className="astericColor">*</span>}
+                {activeUoms.includes("HEIGHT_OF_BUILDING") && <span style={{ color: "red" }}>*</span>}
               </CardLabel>
               <TextInput
                 t={t}
@@ -771,7 +770,7 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
                 if (!["NO_OF_FLOORS", "NO_OF_BASEMENTS", "PLOT_SIZE", "BUILTUP_AREA", "HEIGHT_OF_BUILDING"].includes(uom)) {
                   return (
                     <React.Fragment key={uom}>
-                      <CardLabel>{t(`NOC_PROPERTY_DETAILS_${uom}_LABEL`)} <span className="astericColor">*</span></CardLabel>
+                      <CardLabel>{t(`NOC_PROPERTY_DETAILS_${uom}_LABEL`)} <span style={{ color: "red" }}>*</span></CardLabel>
                       <TextInput
                         t={t}
                         type="number"
@@ -795,11 +794,11 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
         })}
 
         {noOfBuildings === "MULTIPLE" && (
-          <div className="noc-noc-property-details-top-spacing">
+          <div style={{ marginTop: "15px", marginBottom: "30px" }}>
             <button
               type="button"
               onClick={handleAddBuilding}
-              className="noc-noc-owner-details-clickable"
+              className="text-primary-light cursor-pointer font-bold" style={{ background: "none", border: "none", padding: "10px 0px" }}
             >
               {t("NOC_ADD_BUILDING_LABEL")}
             </button>
@@ -807,9 +806,30 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
         )}
 
         {/* --- SECTION B: Location Details --- */}
-        <CardHeader className="noc-noc-property-details-header">{t("NOC_LOCATION_DETAILS_HEADER")}</CardHeader>
+        <CardHeader style={{ marginTop: "30px", marginBottom: "20px" }}>{t("NOC_LOCATION_DETAILS_HEADER")}</CardHeader>
 
-        <CardLabel>{t("NOC_PROPERTY_CITY_LABEL")} <span className="astericColor">*</span></CardLabel>
+        <CardLabel>{t("NOC_PROPERTY_ID_LABEL")}</CardLabel>
+        <div className="flex" style={{ gap: "10px", marginBottom: "15px" }}>
+          <TextInput
+            t={t}
+            type="text"
+            name="propertyId"
+            value={propertyId}
+            onChange={(e) => setPropertyId(e.target.value)}
+            placeholder={t("NOC_PROPERTY_ID_PLACEHOLDER")}
+            style={{ flex: 1 }}
+          />
+          <button
+            className="submit-bar"
+            type="button"
+            onClick={handlePropertySearch}
+            style={{ minWidth: "80px", height: "48px", marginTop: "0px" }}
+          >
+            {isSearchingProperty ? t("NOC_SEARCHING") : t("NOC_SEARCH")}
+          </button>
+        </div>
+
+        <CardLabel>{t("NOC_PROPERTY_CITY_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
         <Dropdown
           selected={selectedCity}
           option={allCities}
@@ -818,22 +838,9 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
           t={t}
           placeholder={t("NOC_PROPERTY_CITY_PLACEHOLDER")}
         />
-        <CardLabel>{t("NOC_PROPERTY_ID_LABEL")}</CardLabel>
-        <div className="noc-noc-location-details-flex-container-2">
-          <TextInput
-            t={t}
-            type="text"
-            name="propertyId"
-            value={propertyId}
-            onChange={(e) => setPropertyId(e.target.value)}
-            placeholder={t("NOC_PROPERTY_ID_PLACEHOLDER")}
-            className="noc-fire-noc-desktop-inbox-wrapper"
-          />
-          <div className="noc-noc-property-details-clickable" onClick={handlePropertySearch}> <SearchIcon /> </div>
-        </div>
         {fieldErrors.city && <CardLabelError>{fieldErrors.city}</CardLabelError>}
 
-        <CardLabel>{t("NOC_PROPERTY_DETAILS_MOHALLA_LABEL")} <span className="astericColor">*</span></CardLabel>
+        <CardLabel>{t("NOC_PROPERTY_DETAILS_MOHALLA_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
         <Dropdown
           selected={selectedLocality}
           option={fetchedLocalities || []}
@@ -893,7 +900,7 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
         {fieldErrors.pincode && <CardLabelError>{fieldErrors.pincode}</CardLabelError>}
 
         <CardLabel>{t("NOC_PROPERTY_DETAILS_GIS_CORD_LABEL")}</CardLabel>
-        <div className="noc-noc-location-details-flex-row">
+        <div className="flex items-center" style={{ gap: "10px", marginBottom: "15px" }}>
           <TextInput
             t={t}
             type="text"
@@ -901,31 +908,33 @@ const NocPropertyDetails = ({ t, config, onSelect, userType, formData }) => {
             value={latitude && longitude ? `${latitude}, ${longitude}` : ""}
             disabled={true}
             placeholder={t("NOC_PROPERTY_DETAILS_GIS_CORD_PLACEHOLDER")}
-            className="noc-fire-noc-desktop-inbox-wrapper"
+            style={{ flex: 1 }}
           />
-          <div className="noc-noc-property-details-flex-container">
+          <div className="flex" style={{ flexDirection: "column", gap: "5px" }}>
             <LinkButton
               label={
-                <div>
+                <div className="flex items-center" style={{ gap: "5px" }}>
                   <span>{t("NOC_CURRENT_LOCATION")}</span>
+                  <CurrentLocationIcon />
                 </div>
               }
               onClick={fetchCurrentLocation}
-              className="noc-noc-property-details-clickable-2"
+              className="text-primary-light" style={{ cursor: "pointer", fontSize: "14px", fontWeight: "bold", padding: "5px 0px" }}
             />
             <LinkButton
               label={
-                <div>
+                <div className="flex items-center" style={{ gap: "5px" }}>
                   <span>{t("NOC_CHOOSE_LOCATION")}</span>
+                  <ChooseLocationIcon />
                 </div>
               }
               onClick={() => setIsOpen(true)}
-              className="noc-noc-property-details-clickable-2"
+              className="text-primary-light" style={{ cursor: "pointer", fontSize: "14px", fontWeight: "bold", padding: "5px 0px" }}
             />
           </div>
         </div>
 
-        <CardLabel>{t("NOC_PROPERTY_DETAILS_FIRESTATION_LABEL")} <span className="astericColor">*</span></CardLabel>
+        <CardLabel>{t("NOC_PROPERTY_DETAILS_FIRESTATION_LABEL")} <span style={{ color: "red" }}>*</span></CardLabel>
         <Dropdown
           selected={selectedFireStation}
           option={filteredFirestations}

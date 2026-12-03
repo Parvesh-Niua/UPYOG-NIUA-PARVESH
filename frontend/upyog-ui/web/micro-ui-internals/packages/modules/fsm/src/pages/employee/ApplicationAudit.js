@@ -63,7 +63,7 @@ const ApplicationAudit = ({ parentRoute }) => {
           <p>
             New Request{" "}
             <Link to={`/upyog-ui/employee/fsm/application-details/${id}`}>
-              <LinkButton label={t("ES_VIEW_APPLICATION")} className="fsm-application-audit-action-btn" />
+              <LinkButton label={t("ES_VIEW_APPLICATION")} style={{ color: "#1671ba", marginLeft: "8px" }} />
             </Link>
           </p>
         ) : (
@@ -75,7 +75,7 @@ const ApplicationAudit = ({ parentRoute }) => {
   if (isLoading || userList.isLoading) return <Loader />;
 
   return (
-    <div className="fsm-application-audit-wrapper">
+    <div style={{ overflow: "auto" }}>
       <Header>{t("ES_TITLE_APPLICATION_AUDIT")}</Header>
       <Table
         t={t}

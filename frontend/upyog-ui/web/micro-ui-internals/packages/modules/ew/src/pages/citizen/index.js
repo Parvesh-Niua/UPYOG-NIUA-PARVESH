@@ -31,7 +31,7 @@ const App = () => {
   const EWASTEApplicationDetails = Digit?.ComponentRegistryService?.getComponent("EWASTECitizenApplicationDetails");
  
   return (
-    <span className={`${"citizen"} ew-ewasteacknowledgement-fullwidth`}>
+    <span className={"citizen"} style={{ width: "100%" }}>
       <AppContainer>
         {!shouldHideBackButton(hideBackButtonConfig) ? <BackButton>Back</BackButton> : ""}
         <Routes>

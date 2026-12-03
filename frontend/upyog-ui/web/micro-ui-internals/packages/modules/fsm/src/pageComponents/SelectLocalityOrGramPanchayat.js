@@ -303,7 +303,7 @@ if(formData?.address?.gramPanchayat)
               <LabelFieldPair>
                 <CardLabel className="card-label-smaller">{`${t("ES_INBOX_PLEASE_SPECIFY_LOCALITY")}`}<span className="check-page-link-button"> *</span></CardLabel>
                 <TextInput
-                  className="fsm-select-locality-or-gram-panchayat-wrapper"
+                  style={{ width: "86%" }}
                   type="text"
                   id="newLocality"
                   key="newLocality"
@@ -334,7 +334,7 @@ if(formData?.address?.gramPanchayat)
               <LabelFieldPair>
                 <CardLabel className="card-label-smaller">{`${t("ES_INBOX_PLEASE_SPECIFY_GRAM_PANCHAYAT")}`}<span className="check-page-link-button"> *</span></CardLabel>
                 <TextInput
-                  className="fsm-select-locality-or-gram-panchayat-wrapper"
+                  style={{ width: "86%" }}
                   type="text"
                   id="newGp"
                   key="newGp"
@@ -361,7 +361,7 @@ if(formData?.address?.gramPanchayat)
               <LabelFieldPair>
                 <CardLabel className="card-label-smaller">{t("CS_VILLAGE_NAME")}</CardLabel>
                 <TextInput
-                  className="fsm-select-locality-or-gram-panchayat-wrapper"
+                  style={{ width: "86%" }}
                   type="text"
                   id="village"
                   key="village"

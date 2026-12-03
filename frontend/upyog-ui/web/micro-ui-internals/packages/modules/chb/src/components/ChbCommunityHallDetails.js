@@ -87,55 +87,55 @@ const ChbCommunityHallDetails = ({ hallId, setShowDetails }) => {
     return text
       .split('\n')
       .filter(line => line.trim() !== '')
-      .map((line, index) => <li key={index} className="chb-chb-cancellation-policy-bottom-spacing">{line.trim()}</li>);
+      .map((line, index) => <li key={index} style={{ marginBottom: '10px' }}>{line.trim()}</li>);
   };
 
   return (
     <div>
       {showPopup && selectedHall && (
         <Modal
-          headerBarMain={<CardSubHeader className="chb-chb-community-hall-details-header">Community Hall Details</CardSubHeader>}
+          headerBarMain={<CardSubHeader className="text-primary-main" style={{ margin: '35px' }}>Community Hall Details</CardSubHeader>}
           headerBarEnd={<CloseBtn onClick={handleClosePopup} />}
           popupStyles={{ backgroundColor: "#fff", position: 'relative', width: '90%', maxWidth: '1200px', maxHeight: '90vh', overflowY: 'auto' }}
           children={
-            <div className="chb-chb-community-hall-details-container-padding">
-              <div className="chb-chb-community-hall-details-flex-container">
-                <div className="chb-chb-community-hall-details-wrapper">
-                  <CardLabel className="chb-chb-cancellation-policy-card">Name</CardLabel>
+            <div style={{ padding: '15px', paddingTop: '1px' }}>
+              <div className="flex" style={{ flexWrap: 'wrap', gap: '10px' }}>
+                <div style={{ flex: '1 1 45%' }}>
+                  <CardLabel className="text-xl">Name</CardLabel>
                   <CardLabelDesc>{selectedHall.name}</CardLabelDesc>
                 </div>
-                <div className="chb-chb-community-hall-details-wrapper">
-                  <CardLabel className="chb-chb-cancellation-policy-card">Geo Location</CardLabel>
+                <div style={{ flex: '1 1 45%' }}>
+                  <CardLabel className="text-xl">Geo Location</CardLabel>
                   <CardLabelDesc>{selectedHall.geoLocation}</CardLabelDesc>
                 </div>
-                <div className="chb-chb-community-hall-details-wrapper">
-                  <CardLabel className="chb-chb-cancellation-policy-card">Address</CardLabel>
+                <div style={{ flex: '1 1 45%' }}>
+                  <CardLabel className="text-xl">Address</CardLabel>
                   <CardLabelDesc>{selectedHall.address}</CardLabelDesc>
                 </div>
-                <div className="chb-chb-community-hall-details-wrapper">
-                  <CardLabel className="chb-chb-cancellation-policy-card">Contact Details</CardLabel>
+                <div style={{ flex: '1 1 45%' }}>
+                  <CardLabel className="text-xl">Contact Details</CardLabel>
                   <CardLabelDesc>{selectedHall.contactDetails}</CardLabelDesc>
                 </div>
-                <div className="chb-chb-community-hall-details-wrapper">
-                  <CardLabel className="chb-chb-cancellation-policy-card">Description</CardLabel>
+                <div style={{ flex: '1 1 45%' }}>
+                  <CardLabel className="text-xl">Description</CardLabel>
                   <CardLabelDesc>{selectedHall.hallDescription}</CardLabelDesc>
                 </div>
-                <div className="chb-chb-community-hall-details-wrapper">
-                  <CardLabel className="chb-chb-cancellation-policy-card">Type</CardLabel>
+                <div style={{ flex: '1 1 45%' }}>
+                  <CardLabel className="text-xl">Type</CardLabel>
                   <CardLabelDesc>{selectedHall.type}</CardLabelDesc>
                 </div>
               </div>
-              <CardLabel className="chb-chb-community-hall-details-card">Terms and Conditions</CardLabel>
+              <CardLabel className="text-xl" style={{ marginTop: '10px' }}>Terms and Conditions</CardLabel>
               <CardLabelDesc>
                 <ul>{renderList(selectedHall.termsAndCondition)}</ul>
               </CardLabelDesc>
-              {/* <CardLabel className="custom-style">Disclaimer</CardLabel>
+              {/* <CardLabel className="text-xl" style={{ marginTop: '15px' }}>Disclaimer</CardLabel>
               <CardLabelDesc>{selectedHall.disclaimer}</CardLabelDesc>
-              <CardLabel className="custom-style">Cancellation Policy</CardLabel>
+              <CardLabel className="text-xl" style={{ marginTop: '15px' }}>Cancellation Policy</CardLabel>
               <CardLabelDesc>
                 <ul>{renderList(selectedHall.cancellationPolicy)}</ul>
               </CardLabelDesc>
-              <CardLabel className="custom-style">Remarks</CardLabel>
+              <CardLabel className="text-xl" style={{ marginTop: '15px' }}>Remarks</CardLabel>
               <CardLabelDesc>{selectedHall.remarks}</CardLabelDesc> */}
             </div>
           }
@@ -150,6 +150,7 @@ const ChbCommunityHallDetails = ({ hallId, setShowDetails }) => {
           formId="modalForm"
           isDisabled={false}
           hideSubmit={true}  // Ensure submit is hidden
+          style={{}}
           popupModuleMianStyles={{ padding: "10px" }}
           headerBarMainStyle={{ position: "sticky",top: 0,backgroundColor: "#f5f5f5" }}
           isOBPSFlow={false}

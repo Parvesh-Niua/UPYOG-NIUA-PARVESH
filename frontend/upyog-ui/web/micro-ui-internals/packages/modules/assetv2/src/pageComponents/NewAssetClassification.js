@@ -320,11 +320,19 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
       >
         <div>
           <div>
-            {t("AST_FINANCIAL_YEAR")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-            <div className="tooltip assetv2-new-asset-spacing">
+            {t("AST_FINANCIAL_YEAR")} <span style={{ color: "red" }}>*</span>
+            <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
               <InfoBannerIcon />
               <span
-                className="tooltiptext assetv2-asset-all-details-bottom-spacing"
+                className="tooltiptext"
+                style={{
+                  whiteSpace: "pre-wrap",
+                  fontSize: "small",
+                  wordWrap: "break-word",
+                  width: "300px",
+                  marginLeft: "15px",
+                  marginBottom: "-10px",
+                }}
               >
                 {`${t(`AST_WHICH_FINANCIAL_YEAR`)}`}
               </span>
@@ -350,11 +358,19 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
           />
 
           <div>
-            {t("AST_SOURCE_FINANCE")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-            <div className="tooltip assetv2-new-asset-spacing">
+            {t("AST_SOURCE_FINANCE")} <span style={{ color: "red" }}>*</span>
+            <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
               <InfoBannerIcon />
               <span
-                className="tooltiptext assetv2-asset-all-details-bottom-spacing"
+                className="tooltiptext"
+                style={{
+                  whiteSpace: "pre-wrap",
+                  fontSize: "small",
+                  wordWrap: "break-word",
+                  width: "300px",
+                  marginLeft: "15px",
+                  marginBottom: "-10px",
+                }}
               >
                 {`${t(`AST_SOURCE_OF_FUNDING`)}`}
               </span>
@@ -378,7 +394,7 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
             )}
           />
 
-          <div>{`${t("AST_PARENT_CATEGORY")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span></div>
+          <div>{`${t("AST_PARENT_CATEGORY")}`} <span style={{ color: "red" }}>*</span></div>
           <Controller
             control={control}
             name={"assettype"}
@@ -398,11 +414,19 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
           />
 
           <div>
-            {t("AST_CATEGORY")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-            <div className="tooltip assetv2-new-asset-spacing">
+            {t("AST_CATEGORY")} <span style={{ color: "red" }}>*</span>
+            <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
               <InfoBannerIcon />
               <span
-                className="tooltiptext assetv2-asset-all-details-bottom-spacing"
+                className="tooltiptext"
+                style={{
+                  whiteSpace: "pre-wrap",
+                  fontSize: "small",
+                  wordWrap: "break-word",
+                  width: "300px",
+                  marginLeft: "15px",
+                  marginBottom: "-10px",
+                }}
               >
                 {`${t(`AST_CLASSIFICATION_ASSET`)}`}
               </span>
@@ -427,7 +451,7 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
             )}
           />
         
-          <div>{`${t("AST_SUB_CATEGORY")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span></div>
+          <div>{`${t("AST_SUB_CATEGORY")}`} <span style={{ color: "red" }}>*</span></div>
           <Controller
             control={control}
             name={"assetsubtype"}
@@ -484,11 +508,19 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
           /> */}
 
           <div>
-            {t("AST_BOOK_REF_SERIAL_NUM")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-            <div className="tooltip assetv2-new-asset-spacing">
+            {t("AST_BOOK_REF_SERIAL_NUM")} <span style={{ color: "red" }}>*</span>
+            <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
               <InfoBannerIcon />
               <span
-                className="tooltiptext assetv2-asset-all-details-bottom-spacing"
+                className="tooltiptext"
+                style={{
+                  whiteSpace: "pre-wrap",
+                  fontSize: "small",
+                  wordWrap: "break-word",
+                  width: "300px",
+                  marginLeft: "15px",
+                  marginBottom: "-10px",
+                }}
               >
                 {`${t(`AST_BOOK_REF_NUMBER`)}`}
               </span>
@@ -502,17 +534,17 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
             name="BookPagereference"
             value={BookPagereference}
             onChange={setbookpagereference}
-            className="assetv2-asset-streets-wrapper"
+            style={{ width: "50%" }}
             ValidationRequired={false}
             {...(validation = {
               isRequired: true,
-              pattern: "^[a-zA-Z0-9\\/\\-]*$",
+              pattern: "^[a-zA-Z0-9/-]*$",
               type: "text",
               title: t("PT_NAME_ERROR_MESSAGE"),
             })}
           />
 
-          <div>{`${t("AST_NAME")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span> </div>
+          <div>{`${t("AST_NAME")}`} <span style={{ color: "red" }}>*</span> </div>
           <TextInput
             t={t}
             type={"text"}
@@ -521,11 +553,11 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
             name="AssetName"
             value={AssetName}
             onChange={setassetname}
-            className="assetv2-asset-streets-wrapper"
+            style={{ width: "50%" }}
             ValidationRequired={false}
             {...(validation = {
               isRequired: true,
-              pattern: "^[a-zA-Z0-9\\/\\-]*$",
+              pattern: "^[a-zA-Z0-9/-]*$",
               type: "text",
               title: t("PT_NAME_ERROR_MESSAGE"),
             })}
@@ -533,10 +565,18 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
 
           <div>
             {t("ASSET_DESCRIPTION")}
-            <div className="tooltip assetv2-new-asset-spacing">
+            <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
               <InfoBannerIcon />
               <span
-                className="tooltiptext assetv2-asset-all-details-bottom-spacing"
+                className="tooltiptext"
+                style={{
+                  whiteSpace: "pre-wrap",
+                  fontSize: "small",
+                  wordWrap: "break-word",
+                  width: "300px",
+                  marginLeft: "15px",
+                  marginBottom: "-10px",
+                }}
               >
                 {`${t(`AST_ANY_DESCRIPTION`)}`}
               </span>
@@ -555,7 +595,7 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
               ValidationRequired={false}
               {...(validation = {
                 isRequired: true,
-                pattern: "^[a-zA-Z0-9\\/\\-]*$",
+                pattern: "^[a-zA-Z0-9/-]*$",
                 type: "text",
                 title: t("PT_NAME_ERROR_MESSAGE"),
               })}
@@ -563,11 +603,19 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
           </div>
 
           <div>
-            {t("AST_DEPARTMENT")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-            <div className="tooltip assetv2-new-asset-spacing">
+            {t("AST_DEPARTMENT")} <span style={{ color: "red" }}>*</span>
+            <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
               <InfoBannerIcon />
               <span
-                className="tooltiptext assetv2-asset-all-details-bottom-spacing"
+                className="tooltiptext"
+                style={{
+                  whiteSpace: "pre-wrap",
+                  fontSize: "small",
+                  wordWrap: "break-word",
+                  width: "300px",
+                  marginLeft: "15px",
+                  marginBottom: "-10px",
+                }}
               >
                 {`${t(`AST_PROCURED_DEPARTMENT`)}`}
               </span>
@@ -591,7 +639,7 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
             )}
           />
 
-          <div>{t("AST_USAGE")} <span className="assetv2-asset-all-details-required-asterisk">*</span></div>
+          <div>{t("AST_USAGE")} <span style={{ color: "red" }}>*</span></div>
           <Controller
             control={control}
             name={"assetsUsage"}
@@ -610,7 +658,7 @@ const NewAssetClassification = ({ t, config, onSelect, userType, formData }) => 
             )}
           />
 
-          <div>{t("AST_STATUS_ASSIGNABLE")} <span className="assetv2-asset-all-details-required-asterisk">*</span> </div>
+          <div>{t("AST_STATUS_ASSIGNABLE")} <span style={{ color: "red" }}>*</span> </div>
           <Controller
             control={control}
             name={"assetAssignable"}

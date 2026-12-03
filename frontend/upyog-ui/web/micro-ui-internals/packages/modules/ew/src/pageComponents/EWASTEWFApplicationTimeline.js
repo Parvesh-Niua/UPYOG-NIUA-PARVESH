@@ -88,7 +88,7 @@ const EWASTEWFApplicationTimeline = (props) => {
   //     case "PAY":
   //       return (
   //         props?.userType === "citizen" ? (
-  //           <div className="custom-style">
+  //           <div style={{ marginTop: "1em", bottom: "0px", width: "100%", marginBottom: "1.2em" }}>
   //             <Link
   //               to={{
   //                 pathname: `/upyog-ui/citizen/payment/my-bills/${businessService}/${props?.application?.applicationNumber}`,
@@ -103,7 +103,7 @@ const EWASTEWFApplicationTimeline = (props) => {
 
   //     case "SUBMIT_FEEDBACK":
   //       return (
-  //         <div className="custom-style">
+  //         <div className="mt-lg">
   //           <Link to={`/upyog-ui/citizen/fsm/rate/${props.id}`}>
   //             <SubmitBar label={t("CS_APPLICATION_DETAILS_RATE")} />
   //           </Link>
@@ -123,7 +123,7 @@ const EWASTEWFApplicationTimeline = (props) => {
       {!isLoading && (
         <Fragment>
           {data?.timeline?.length > 0 && (
-            <CardSectionHeader className="ew-ewastewfapplication-timeline-header">
+            <CardSectionHeader className="mb-md mt-xl">
               {t("CS_APPLICATION_DETAILS_APPLICATION_TIMELINE")}
             </CardSectionHeader>
           )}

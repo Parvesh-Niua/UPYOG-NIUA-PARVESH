@@ -121,9 +121,9 @@ const EditVendorDetails = (props) => {
       case "ADD_DRIVER":
         return setShowModal(true);
       case "EDIT":
-        return navigate("/upyog-ui/employee/vendor/registry/modify-vendor/" + dsoId);
+        return navigate("/upyog-ui/employee/fsm/registry/modify-vendor/" + dsoId);
       case "HOME":
-        return navigate("/upyog-ui/employee/vendor/search-vendor?selectedTabs=VENDOR");
+        return navigate("/upyog-ui/employee/fsm/registry?selectedTabs=VENDOR");
       default:
         break;
     }
@@ -192,7 +192,7 @@ const EditVendorDetails = (props) => {
         refetchDriver();
         setTimeout(() => {
           closeToast();
-          if (selectedAction === "DELETE") navigate(`/upyog-ui/employee/vendor/search-vendor?selectedTabs=VENDOR`);
+          if (selectedAction === "DELETE") navigate(`/upyog-ui/employee/fsm/registry`);
         }, 5000);
       },
     });
@@ -202,10 +202,10 @@ const EditVendorDetails = (props) => {
 
   const onEdit = (details, type, id) => {
     if (type === "ES_FSM_REGISTRY_DETAILS_TYPE_DRIVER") {
-      navigate("/upyog-ui/employee/vendor/registry/modify-driver/" + id);
+      navigate("/upyog-ui/employee/fsm/registry/modify-driver/" + id);
     } else {
       let registrationNumber = details?.values?.find((ele) => ele.title === "ES_FSM_REGISTRY_VEHICLE_NUMBER")?.value;
-      navigate("/upyog-ui/employee/vendor/registry/modify-vehicle/" + registrationNumber);
+      navigate("/upyog-ui/employee/fsm/registry/modify-vehicle/" + registrationNumber);
     }
   };
 
@@ -300,12 +300,12 @@ const EditVendorDetails = (props) => {
     <React.Fragment>
       {!isLoading ? (
         <React.Fragment>
-          <Header className="vnd-driver-details-header">{t("ES_FSM_REGISTRY_VENDOR_DETAILS")}</Header>
+          <Header className="mb-md">{t("ES_FSM_REGISTRY_VENDOR_DETAILS")}</Header>
           <div style={!isMobile ? { marginLeft: "-15px" } : {}}>
-            <Card className="vnd-driver-details-card">
+            <Card style={{ position: "relative" }}>
               {dsoData?.[0]?.employeeResponse?.map((detail, index) => (
                 <React.Fragment key={index}>
-                  {index > 0 && <CardSectionHeader className="vnd-driver-details-header-2">{t(detail.title)}</CardSectionHeader>}
+                  {index > 0 && <CardSectionHeader className="mb-md mt-xl">{t(detail.title)}</CardSectionHeader>}
                   <div style={!isMobile ? { marginLeft: "-15px" } : {}}>
                     <StatusTable>
                       {detail?.values?.map((value, index) => {
@@ -327,12 +327,12 @@ const EditVendorDetails = (props) => {
                               <h2>
                                 {t(detail.type)} {index + 1}
                               </h2>
-                              <div className="vnd-registered-vendor-search-flex-container">
+                              <div className="flex">
                                 <span onClick={() => onEdit(data, detail.type, data.id)}>
-                                  <EditIcon className="edit vnd-edit-vendor-details-clickable" fill="#a82227" />
+                                  <EditIcon className="cursor-pointer edit" style={{ marginRight: "20px" }} fill="var(--primary-main)" />
                                 </span>
                                 <span onClick={() => onDelete(data, detail.type, data.id)}>
-                                  <DeleteIcon className="delete vnd-edit-vendor-details-clickable-2" fill="#a82227" />
+                                  <DeleteIcon className="cursor-pointer delete" fill="var(--primary-main)" />
                                 </span>
                               </div>
                             </div>
@@ -352,7 +352,7 @@ const EditVendorDetails = (props) => {
                       })}
                       {detail.type && (
                         <div
-                          className="vnd-edit-vendor-details-clickable-3"
+                          className="text-primary-main cursor-pointer" style={{ marginLeft: "16px" }}
                           onClick={() => onActionSelect(detail.type === "ES_FSM_REGISTRY_DETAILS_TYPE_DRIVER" ? "ADD_DRIVER" : "ADD_VEHICLE")}
                         >
                           {t(`${detail.type}_ADD`)}
@@ -384,7 +384,7 @@ const EditVendorDetails = (props) => {
               actionSaveLabel={t(selectedAction === "DELETE" ? "ES_EVENT_DELETE" : "CS_COMMON_SUBMIT")}
               actionSaveOnSubmit={handleVendorUpdate}
             >
-              <Card className="vnd-driver-details-card-2">{renderModalContent()}</Card>
+              <Card style={{ boxShadow: "none" }}>{renderModalContent()}</Card>
             </Modal>
           )}
           {showToast && (
@@ -394,7 +394,7 @@ const EditVendorDetails = (props) => {
               onClose={closeToast}
             />
           )}
-          <ActionBar className="vnd-driver-details-wrapper">
+          <ActionBar style={{ zIndex: "19" }}>
             {displayMenu ? (
               <Menu localeKeyPrefix={"ES_FSM_REGISTRY_ACTION"} options={["EDIT", "DELETE", "HOME"]} t={t} onSelect={onActionSelect} />
             ) : null}

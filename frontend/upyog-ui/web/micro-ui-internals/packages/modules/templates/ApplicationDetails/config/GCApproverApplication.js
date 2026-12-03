@@ -28,7 +28,7 @@ export const configGCApproverApplication = ({ t, action, selectFile, uploadedFil
                 onUpload={selectFile}
                 onDelete={() => setUploadedFile(null)}
                 message={isUploading ? (
-                  <div className="tmpl-application-details-content-flex-row">
+                  <div className="flex items-center" style={{ gap: "8px" }}>
                     <LoadingSpinner />
                     <span>{t("CS_UPLOADING")}</span>
                   </div>

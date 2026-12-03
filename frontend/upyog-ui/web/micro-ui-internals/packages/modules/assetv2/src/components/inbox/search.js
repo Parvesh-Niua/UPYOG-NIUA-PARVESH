@@ -39,7 +39,7 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
   };
 
   const mobileView = innerWidth <= 640;
-  const assetClassification = [
+  const assetClassification=[
     {
       code: "MOVABLE",
       i18nKey: "MOVABLE",
@@ -85,8 +85,9 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
   }
 
   const clearAll = (mobileView) => {
+    const mobileViewStyles = mobileView ? { margin: 0 } : {};
     return (
-      <LinkLabel className={`pt-inline-link-label ${mobileView ? "pt-inline-link-label-mobile" : ""}`} onClick={clearSearch}>
+      <LinkLabel style={{ display: "inline", ...mobileViewStyles }} onClick={clearSearch}>
         {t("ES_COMMON_CLEAR_SEARCH")}
       </LinkLabel>
     );
@@ -95,7 +96,7 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
   return (
     <form onSubmit={handleSubmit(onSubmitInput)}>
       <React.Fragment>
-        <div className={`search-container pt-inline-search-container ${isInboxPage ? "pt-inline-search-container-inbox" : ""}`}>
+        <div className="search-container" style={{ width: "auto", marginLeft: isInboxPage ? "24px" : "revert" }}>
           <div className="search-complaint-container">
             {(type === "mobile" || mobileView) && (
               <div className="complaint-header">
@@ -105,7 +106,7 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
                 </span>
               </div>
             )}
-            <div className={"complaint-input-container for-pt pt-inline-complaint-grid " + (!isInboxPage ? "for-search" : "")}>
+            <div className={"complaint-input-container for-pt " + (!isInboxPage ? "for-search" : "")} style={{ width: "100%", display:"grid" }}>
               {searchFields
                 ?.filter((e) => true)
                 ?.map((input, index) => (
@@ -126,12 +127,12 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
                         <Controller
                           render={({ field }) => {
                             const Comp = fieldComponents?.[input.type];
-                            return <Comp
-                              onChange={field.onChange}
-                              value={field.value}
+                            return <Comp 
+                              onChange={field.onChange} 
+                              value={field.value} 
                               select={field.onChange}  // For Dropdown component
                               selected={field.value}   // For Dropdown component
-                              option={assetClassification}
+                              option={assetClassification} 
                               optionKey="i18nKey"
                               t={t}
                             />;
@@ -143,9 +144,7 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
                       )}
                     </span>
                     {formState?.dirtyFields?.[input.name] ? (
-                      <span
-                        className="inbox-search-form-error assetv2-search-top-spacing"
-                      >
+                      <span className="inbox-search-form-error font-bold text-xs text-error">
                         {formState?.errors?.[input.name]?.message}
                       </span>
                     ) : null}
@@ -153,20 +152,20 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
                 ))}
 
               {isInboxPage && (
-                <div className="input-fields pt-inline-clear-all-wrap">
+                <div className="input-fields text-right">
                   <div>{clearAll()}</div>
                 </div>
               )}
 
               {type === "desktop" && !mobileView && (
-                <div className="search-submit-wrapper pt-inline-search-submit-wrapper">
+                <div className="search-submit-wrapper">
                   <SubmitBar
                     className="submit-bar-search"
                     label={t("ES_COMMON_SEARCH")}
                     disabled={!!Object.keys(formState.errors).length || formValueEmpty()}
                     submit
                   />
-
+                  {/* style={{ paddingTop: "16px", textAlign: "center" }} className="clear-search" */}
                   {!isInboxPage && <div>{clearAll()}</div>}
                 </div>
               )}
@@ -175,10 +174,10 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
         </div>
         {(type === "mobile" || mobileView) && (
           <ActionBar className="clear-search-container">
-            <button className="clear-search pt-inline-flex-1">
+            <button className="clear-search" style={{ flex: 1 }}>
               {clearAll(mobileView)}
             </button>
-            <SubmitBar disabled={!!Object.keys(formState.errors).length} label={t("ES_COMMON_SEARCH")} className="pt-inline-submit-flex" submit={true} />
+            <SubmitBar disabled={!!Object.keys(formState.errors).length} label={t("ES_COMMON_SEARCH")} style={{ flex: 1 }} submit={true} />
           </ActionBar>
         )}
       </React.Fragment>

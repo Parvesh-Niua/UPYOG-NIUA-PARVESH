@@ -59,7 +59,7 @@ const TextField = (props) => {
   return (
     <input
       ref={props.inputRef}
-      className={`employee-select-wrap--elipses ${props.disable ? "disabled" : ""} pgrai-dropdown-input`}
+      className={`employee-select-wrap--elipses ${props.disable && "disabled"}`}
       type="text"
       value={value}
       onChange={inputChange}
@@ -78,7 +78,8 @@ const TextField = (props) => {
       readOnly={props.disable}
       autoFocus={props.autoFocus}
       placeholder={props.placeholder}
-      autoComplete={"off"} style={props.style}
+      autoComplete={"off"}
+      className="rounded-md p-sm" style={{ ...props.style, zIndex: "auto", border: "none", height: "40px", width: "40%" }}
     />
   );
 };
@@ -159,7 +160,8 @@ const Dropdown = (props) => {
 
   return (
     <div
-      className={`${user_type === "employee" ? "employee-select-wrap" : "select-wrap"} ${props?.className ? props?.className : ""} pgrai-dropdown-wrap`} style={props.style}
+      className={`${user_type === "employee" ? "employee-select-wrap" : "select-wrap"} ${props?.className ? props?.className : ""} rounded-md`}
+      style={{ ...props.style, width: "44%" }}
     >
       {hasCustomSelector && (
         <div className={props.showArrow ? "cp flex-right column-gap-5" : "cp"} onClick={dropdownSwitch}>
@@ -190,7 +192,7 @@ const Dropdown = (props) => {
             selectedVal={
               selectedOption
                 ? props.t
-                  ? props.isMultiSelectEmp
+                ? props.isMultiSelectEmp
                     ? `${selectedOption} ${t("BPA_SELECTED_TEXT")}`
                     : props.t(props.optionKey ? selectedOption[props.optionKey] : selectedOption)
                   : props.optionKey
@@ -216,7 +218,8 @@ const Dropdown = (props) => {
         props.optionKey ? (
           <div
             id="jk-dropdown-unique"
-            className={`${hasCustomSelector ? "margin-top-10 display: table" : ""} options-card pgrai-dropdown-options`} style={props.optionCardStyles}
+            className={`${hasCustomSelector ? "margin-top-10 display: table" : ""} options-card rounded-md`}
+            style={{ ...props.optionCardStyles, boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)" }}
             ref={optionRef}
           >
             {filteredOption &&
@@ -251,7 +254,8 @@ const Dropdown = (props) => {
           </div>
         ) : (
           <div
-            className="options-card options-card--scrollable" style={props?.optionCardStyles}
+            className="options-card"
+            style={{ ...props.optionCardStyles, overflow: "scroll", maxHeight: "350px" }}
             id="jk-dropdown-unique"
             ref={optionRef}
           >

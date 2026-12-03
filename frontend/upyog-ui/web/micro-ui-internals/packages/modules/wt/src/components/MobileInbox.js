@@ -55,7 +55,7 @@ const MobileInbox = ({
       return obj;
     });
   };
-  return <div className="wt-mobile-inbox-no-pad">
+  return <div className="wt-auto-4">
       <div className="inbox-container">
         <div className="filters-container">
           {!isSearch && <ApplicationLinks classNameForMobileView="linksWrapperForMobileInbox" linkPrefix={parentRoute} isMobile={true} />}

@@ -110,9 +110,9 @@ console.log('modify-drivermodify-driver',dsoId);
       case "DELETE_VENDOR":
         return setShowModal(true);
       case "EDIT":
-        return navigate("/upyog-ui/employee/vendor/registry/modify-driver/" + dsoId);
+        return navigate("/upyog-ui/employee/fsm/registry/modify-driver/" + dsoId);
       case "HOME":
-        return navigate("/upyog-ui/employee/vendor/search-vendor?selectedTabs=DRIVER");
+        return navigate("/upyog-ui/employee/fsm/registry?selectedTabs=DRIVER");
       default:
         break;
     }
@@ -156,8 +156,7 @@ console.log('modify-drivermodify-driver',dsoId);
         queryClient.invalidateQueries("DSO_SEARCH");
 
         setTimeout(() => {
-          closeToast();
-          navigate(`/upyog-ui/employee/vendor/search-vendor?selectedTabs=DRIVER`);
+          closeToast, navigate(`/upyog-ui/employee/fsm/registry`);
         }, 5000);
       },
     });
@@ -309,33 +308,33 @@ console.log('modify-drivermodify-driver',dsoId);
     <React.Fragment>
       {!isLoading ? (
         <React.Fragment>
-          <Header className="vnd-driver-details-header">{t("ES_FSM_REGISTRY_DRIVER_DETAILS")}</Header>
+          <Header className="mb-md">{t("ES_FSM_REGISTRY_DRIVER_DETAILS")}</Header>
           <div style={!isMobile ? { marginLeft: "-15px" } : {}}>
-            <Card className="vnd-driver-details-card">
+            <Card style={{ position: "relative" }}>
               {driverData?.[0]?.employeeResponse?.map((detail, index) => (
                 <React.Fragment key={index}>
-                  {index > 0 && <CardSectionHeader className="vnd-driver-details-header-2">{t(detail.title)}</CardSectionHeader>}
+                  {index > 0 && <CardSectionHeader className="mb-md mt-xl">{t(detail.title)}</CardSectionHeader>}
                   <StatusTable>
                     {detail?.values?.map((value, index) =>
                       value?.type === "custom" ? (
                         <>
                           <div className={`${index === detail?.values?.length - 1 ? "row last" : "row"} border-none`}>
                             <h2>{t(value.title)}</h2>
-                            <div className="value vnd-driver-details-flex-container">
+                            <div className="value text-primary-main flex">
                               {t(value.value) || "N/A"}
                               {value.value === "ES_FSM_REGISTRY_DETAILS_ADD_VENDOR" && (
                                 <span onClick={() => onActionSelect("ADD_VENDOR")}>
-                                  <AddIcon className="" fill="#a82227" styles={{ cursor: "pointer", marginLeft: "20px", height: "24px" }} />
+                                  <AddIcon className="" fill="var(--primary-main)" styles={{ cursor: "pointer", marginLeft: "20px", height: "24px" }} />
                                 </span>
                               )}
                               {value.value != "ES_FSM_REGISTRY_DETAILS_ADD_VENDOR" && (
                                 <span onClick={() => onActionSelect("EDIT_VENDOR")}>
-                                  <EditIcon className="vnd-driver-details-clickable" />
+                                  <EditIcon className="cursor-pointer" style={{ marginLeft: "20px" }} />
                                 </span>
                               )}
                               {value.value != "ES_FSM_REGISTRY_DETAILS_ADD_VENDOR" && (
                                 <span onClick={() => onActionSelect("DELETE_VENDOR")}>
-                                  <DeleteIcon className="delete vnd-driver-details-clickable" fill="#a82227" />
+                                  <DeleteIcon className="delete cursor-pointer" fill="var(--primary-main)" style={{ marginLeft: "20px" }} />
                                 </span>
                               )}
                             </div>
@@ -370,7 +369,7 @@ console.log('modify-drivermodify-driver',dsoId);
               {selectedAction === "DELETE" || selectedAction === "DELETE_VENDOR" ? (
                 renderModalContent()
               ) : (
-                <Card className="vnd-driver-details-card-2">{renderModalContent()}</Card>
+                <Card style={{ boxShadow: "none" }}>{renderModalContent()}</Card>
               )}
             </Modal>
           )}
@@ -381,7 +380,7 @@ console.log('modify-drivermodify-driver',dsoId);
               onClose={closeToast}
             />
           )}
-          <ActionBar className="vnd-driver-details-wrapper">
+          <ActionBar style={{ zIndex: "19" }}>
             {displayMenu ? <Menu localeKeyPrefix={"ES_FSM_REGISTRY_ACTION"} options={["EDIT", "DELETE"]} t={t} onSelect={onActionSelect} /> : null}
             <SubmitBar label={t("ES_COMMON_TAKE_ACTION")} onSubmit={() => setDisplayMenu(!displayMenu)} />
           </ActionBar>

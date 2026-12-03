@@ -82,7 +82,7 @@ const EmployeeApp = ({ path, url, userType }) => {
   return (
     <React.Fragment>
       <div className="ground-container">
-        <p className={`breadcrumb ${mobileView ? "breadcrumb-margin-mobile" : ""}`}>
+        <p className="breadcrumb" style={{ marginLeft: mobileView ? "2vw" : "revert" }}>
           <BILLSBreadCrumbs location={location} />
         </p>
         <Routes>

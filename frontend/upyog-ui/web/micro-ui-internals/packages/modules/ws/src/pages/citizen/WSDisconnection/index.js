@@ -27,13 +27,13 @@ const WSDisconnection = () => {
         const Component = typeof component === "string" ? Digit.ComponentRegistryService.getComponent(component) : component;
         return (
           <Route
-            path={routeObj.route}
+            path={`${basePath}/${routeObj.route}`}
             key={index}
             element={<Component config={{ texts, inputs, key, isSkipEnabled }} t={t} userType={"citizen"} />}
           />
         );
       })}
-      <Route path="*" element={<Navigate to={config.indexRoute} replace />} />
+      <Route path="*" element={<Navigate to={`${basePath}/${config.indexRoute}`} replace />} />
     </Routes>
   );
 };

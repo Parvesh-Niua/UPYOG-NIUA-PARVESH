@@ -38,9 +38,9 @@ function ADSDocument({ value = {}, Code, index,showFileName= false }) {
         <div>
           {documents?.map((document, index) => {
           let documentLink = pdfDownloadLink(data.pdfFiles, document.fileStoreId);
-          return <a target="_" href={documentLink} key={document?.fileStoreId || index} className="ads-document-link-row-center-flex">
+          return <a target="_" href={documentLink} key={document?.fileStoreId || index} className="ads-auto-56">
               {/* Text first */}
-              <p className="ads-document-link-bold">
+              <p className="ads-auto-57">
                 {t("ADS_" + Code?.split('.').slice(0, 4).join('_'))}
               </p>
       

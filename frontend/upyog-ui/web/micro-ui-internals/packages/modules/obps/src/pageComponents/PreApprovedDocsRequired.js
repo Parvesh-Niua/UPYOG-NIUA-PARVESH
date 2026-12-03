@@ -30,52 +30,52 @@ const PreApprovedDocsRequired = ({ onSelect, onSkip, config }) => {
       <div className={isopenlink? "OpenlinkContainer":""}>
       <Card>
         <CardHeader>{t(`PRE_APPROVED_PLAN_FOR_VACANT_LAND`)}</CardHeader>
-        <CardText className="obps-docs-required-card">{t(`PRE_APPROVE_DESCRIPTION`)}</CardText>
+        <CardText className="text-text-primary text-md font-regular" style={{ marginTop: "12px", lineHeight: "24px" }}>{t(`PRE_APPROVE_DESCRIPTION`)}</CardText>
         {isLoading ?
           <Loader /> :
           <Fragment>
-          <div className="obps-docs-required-bottom-spacing">{t("BPAPAP_PLOT_DIMENSIONS_HEADER")}</div>
+          <div className="mb-sm font-bold">{t("BPAPAP_PLOT_DIMENSIONS_HEADER")}</div>
             {data?.PreApprovedDisclaimer?.Disclaimer?.[0]?.plotDimensions?.map((dimensions, index) => (
                 
                 <div key={`dimension-${index}`}>
                 
-                <div className="obps-docs-required-bottom-spacing">
-                    <div className="obps-docs-required-flex-container">
-                    <div className="obps-pre-approved-docs-required-wrapper">&nbsp;</div>
+                <div className="mb-sm font-bold">
+                    <div className="flex">
+                    <div style={{ minWidth: "20px" }}>&nbsp;</div>
                     <div>{t(dimensions?.code)}</div>
                     </div>
                 </div>
                 {dimensions?.info && (
-                    <div className="obps-docs-required-bottom-spacing-2">
-                    <div className="obps-docs-required-flex-container">
-                        <div className="obps-pre-approved-docs-required-wrapper"></div>
-                        <div className="obps-pre-approved-docs-required-text-style">{t(dimensions.info)}</div>
+                    <div className="mb-md">
+                    <div className="flex">
+                        <div style={{ minWidth: "20px" }}></div>
+                        <div className="text-text-secondary text-md">{t(dimensions.info)}</div>
                     </div>
                     </div>
                 )}
                 </div>
             ))}
-            <div className="obps-docs-required-bottom-spacing">{t("BPAPAP_REQUIRED_DOCUMENTS")}</div>
+            <div className="mb-sm font-bold">{t("BPAPAP_REQUIRED_DOCUMENTS")}</div>
             {data?.PreApprovedDisclaimer?.Disclaimer?.[0]?.docTypes?.map((doc, index) => (
                 <div key={`doctype-${index}`}>
-                <div className="obps-docs-required-bottom-spacing">
-                    <div className="obps-docs-required-flex-container">
-                    <div className="obps-pre-approved-docs-required-wrapper">{`${index + 1}.`}&nbsp;</div>
+                <div className="mb-sm font-bold">
+                    <div className="flex">
+                    <div style={{ minWidth: "20px" }}>{`${index + 1}.`}&nbsp;</div>
                     <div>{t(`BPAPAP_HEADER_${doc?.code.replace('.', '_')}`)}</div>
                     </div>
                 </div>
                 {doc?.info && (
-                    <div className="obps-docs-required-bottom-spacing-2">
-                    <div className="obps-docs-required-flex-container">
-                        <div className="obps-pre-approved-docs-required-wrapper"></div>
-                        <div className="obps-pre-approved-docs-required-text-style">{t(doc.info.replace('.', '_'))}</div>
+                    <div className="mb-md">
+                    <div className="flex">
+                        <div style={{ minWidth: "20px" }}></div>
+                        <div className="text-text-secondary text-md">{t(doc.info.replace('.', '_'))}</div>
                     </div>
                     </div>
                 )}
                 </div>
             ))}
-            <div className="obps-building-plan-scrutiny-top-spacing-2">{t("BPAPAP_SUBMISSION_REQUIREMENTS")}</div>
-            <div className="obps-pre-approved-docs-required-top-spacing">{t("BPAPAP_ACKNOWLEDGEMENT_STATEMENT")}</div>
+            <div style={{marginTop:"10px", marginBottom:"10px"}}>{t("BPAPAP_SUBMISSION_REQUIREMENTS")}</div>
+            <div style={{marginTop:"5px", marginBottom:"10px"}}>{t("BPAPAP_ACKNOWLEDGEMENT_STATEMENT")}</div>
             </Fragment>
 
         }

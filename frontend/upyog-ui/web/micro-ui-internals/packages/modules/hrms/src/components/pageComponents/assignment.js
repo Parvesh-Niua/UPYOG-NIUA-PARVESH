@@ -119,7 +119,7 @@ const Assignments = ({ t, config, onSelect, userType, formData }) => {
           currentassignemtDate={currentassignemtDate}
         />
       ))}
-      <label onClick={handleAddUnit} className="link-label hrms-assignment-wrapper">
+      <label onClick={handleAddUnit} className="link-label" style={{ width: "12rem" }}>
         {t("HR_ADD_ASSIGNMENT")}
       </label>
     </div>
@@ -181,16 +181,16 @@ function Assignment({
     assignments;
   };
   return (
-    <div key={index + 1} className="hrms-assignment-bottom-spacing">
-      <div className="hrms-assignment-top-spacing">
+    <div key={index + 1} className="mb-md">
+      <div className="p-md mt-sm border border-solid border-grey-bg">
         <LabelFieldPair>
-          <div className="label-field-pair hrms-search-fullwidth">
-            <h2 className="card-label card-label-smaller hrms-assignment-header">
+          <div className="label-field-pair" style={{ width: "100%" }}>
+            <h2 className="card-label card-label-smaller text-text-secondary">
               {t("HR_ASSIGNMENT")} {index + 1}
             </h2>
           </div>
           {assignments.length > 1 && !assignment?.id && !assignment?.isCurrentAssignment ? (
-            <div onClick={() => handleRemoveUnit(assignment)} className="hrms-assignment-clickable">
+            <div onClick={() => handleRemoveUnit(assignment)} className="mb-md" style={{ padding: "5px", cursor: "pointer", textAlign: "right" }}>
               X
             </div>
           ) : null}
@@ -237,7 +237,7 @@ function Assignment({
         </LabelFieldPair>
 
         <LabelFieldPair>
-          <CardLabel className="card-label-smaller hrms-banner-card">
+          <CardLabel className="card-label-smaller" style={{ color: "white" }}>
             .
           </CardLabel>
           <div className="field">

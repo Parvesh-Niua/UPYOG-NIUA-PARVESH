@@ -6,11 +6,11 @@ function Document({ docs = [] }) {
   const { t } = useTranslation();
 
   return (
-    <div className="obps-obpsdocuments-top-spacing">
+    <div style={{ marginTop: "19px" }}>
       <React.Fragment>
-        <div className="obps-document-details-flex-container">
+        <div className="flex" style={{ flexWrap: "wrap" }}>
           {docs.length > 0 ? (
-            <div className="obps-obpsdocuments-flex-row">
+            <div className="flex justify-start" style={{ flexWrap: "wrap" }}>
               {docs?.map((document, index) => {
                 let documentLink = document?.fileURL;
                 return (
@@ -18,13 +18,13 @@ function Document({ docs = [] }) {
                     target="_blank"
                     rel="noreferrer"
                     href={documentLink}
-                    className="obps-obpsdocuments-spacing"
+                    style={{ minWidth: "80px", marginRight: "10px", maxWidth: "100px", height: "auto" }}
                     key={index}
                   >
-                    <div className="obps-document-details-flex-row-2">
+                    <div className="flex justify-center">
                       <PDFSvg />
                     </div>
-                    <p className="obps-obpsdocuments-centered">{`${t(document?.documentType)}`}</p>
+                    <p className="text-text-secondary mt-sm text-center">{`${t(document?.documentType)}`}</p>
                   </a>
                 );
               })}
@@ -65,7 +65,7 @@ const OBPSDocumentsHolder = ({ documents = [] }) => {
             <CardSectionHeader>{`${t(category)}`}</CardSectionHeader>
             <StatusTable>
               <Document key={index} docs={consolidatedDocObject[category]} />
-              <hr className="obps-obpsdocuments-holder-top-spacing" />
+              <hr style={{ color: "#cccccc", backgroundColor: "#cccccc", height: "2px", marginTop: "20px", marginBottom: "20px" }} />
             </StatusTable>
           </div>
         </div>

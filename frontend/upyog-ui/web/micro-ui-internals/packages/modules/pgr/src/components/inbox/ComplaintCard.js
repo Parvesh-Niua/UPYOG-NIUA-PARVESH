@@ -31,11 +31,11 @@ export const ComplaintCard = ({ data, onFilterChange, onSearch, serviceRequestId
   let result;
   if (data && data?.length === 0) {
     result = (
-      <Card className="pgr-desktop-inbox-card">
+      <Card style={{ marginTop: 20 }}>
         {t(LOCALE.NO_COMPLAINTS_EMPLOYEE)
           .split("\\n")
           .map((text, index) => (
-            <p key={index} className="pgr-desktop-inbox-centered">
+            <p key={index} className="text-center">
               {text}
             </p>
           ))}
@@ -45,11 +45,11 @@ export const ComplaintCard = ({ data, onFilterChange, onSearch, serviceRequestId
     result = <DetailsCard data={data} serviceRequestIdKey={serviceRequestIdKey} linkPrefix={"/upyog-ui/employee/pgr/complaint/details/"} />;
   } else {
     result = (
-      <Card className="pgr-desktop-inbox-card">
+      <Card style={{ marginTop: 20 }}>
         {t(LOCALE.ERROR_LOADING_RESULTS)
           .split("\\n")
           .map((text, index) => (
-            <p key={index} className="pgr-desktop-inbox-centered">
+            <p key={index} className="text-center">
               {text}
             </p>
           ))}

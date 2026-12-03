@@ -12,7 +12,7 @@ const InboxLinks = ({ parentRoute, businessService, allLinks, headerText }) => {
   }, []);
 
   const GetLogo = () => (
-    <div className="header obps-application-links-wrapper">
+    <div className="header justify-start">
       <span className="logo">
       <OBPSIconSolidBg />
       </span>{" "}

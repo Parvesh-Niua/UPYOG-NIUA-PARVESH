@@ -134,7 +134,7 @@ const Document = ({ t, config, onSelect, formData, setDocumentUploaded }) => {
         error={!uploadedFiles[index]}
       />
 
-      <div className="pgrai-document-flex-row">
+      <div className="flex items-center">
         {uploadedFiles[index] && index === files.length - 1 && (
           <button 
             style={styles.addButton} 

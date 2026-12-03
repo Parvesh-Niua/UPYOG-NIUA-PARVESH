@@ -132,22 +132,20 @@ const OwnerForm = (_props) => {
         }
     }, [formValue]);
 
-    const errorKeys = Object.keys(errors || {}).join(",");
-
     useEffect(() => {
         if (Object.keys(errors).length && !_.isEqual(formState.errors[config.key]?.type || {}, errors))
             setError(config.key, { type: errors });
         else if (!Object.keys(errors).length && formState.errors[config.key]) clearErrors(config.key);
-    }, [errors, errorKeys, formState.errors[config.key]]);
+    }, [errors]);
 
     const errorStyle = { width: "70%", marginLeft: "30%", fontSize: "12px", marginTop: "-21px" };
 
     return (
         <React.Fragment>
-            <div className="assetv2-asset-assign-bottom-spacing">
-                <div className="assetv2-asset-assign-top-spacing">
+            <div className="mb-md">
+                <div className="p-md mt-sm border border-solid border-grey-bg">
                     {allAssets?.length > 2 ? (
-                        <div className="assetv2-asset-assign-clickable">
+                        <div className="mb-md cursor-pointer text-right" style={{ padding: "5px" }}>
                             X
                         </div>
                     ) : null}
@@ -175,7 +173,7 @@ const OwnerForm = (_props) => {
                                     required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                                     validate: { pattern: (val) => (/^[a-zA-Z\s]*$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG")) },
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         value={props.value}
                                         autoFocus={focusIndex.index === assigndetails?.key && focusIndex.type === "assignedUser"}
@@ -192,7 +190,7 @@ const OwnerForm = (_props) => {
                             />
                         </div>
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.assignedUser ? errors?.assignedUser?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.assignedUser ? errors?.assignedUser?.message : ""}</CardLabelError>
                     <LabelFieldPair>
                         <CardLabel className="card-label-smaller">{t("AST_EMP_CODE")}</CardLabel>
                         <div className="field">
@@ -207,7 +205,7 @@ const OwnerForm = (_props) => {
                                             /^[a-zA-Z0-9\s\-/]+$/.test(val) || t("ERR_DEFAULT_INPUT_FIELD_MSG")
                                     },
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         value={props.value}
                                         // disable={isEditScreen}
@@ -225,7 +223,7 @@ const OwnerForm = (_props) => {
                             />
                         </div>
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
 
                     <LabelFieldPair>
                         <CardLabel className="card-label-smaller">{t("AST_DESIGNATION")}</CardLabel>
@@ -234,7 +232,7 @@ const OwnerForm = (_props) => {
                             control={control}
                             name={"designation"}
                             defaultValue={assigndetails?.designation}
-                            render={({ field: props }) => (
+                            render={(props) => (
                                 <Dropdown
                                     className="form-field"
                                     selected={props.value}
@@ -248,7 +246,7 @@ const OwnerForm = (_props) => {
                         />
                     </LabelFieldPair>
 
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.designation ? errors?.designation?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.designation ? errors?.designation?.message : ""}</CardLabelError>
 
                     <LabelFieldPair>
                         <CardLabel className="card-label-smaller">{t("AST_ALLOCATED_DEPARTMENT")}</CardLabel>
@@ -257,7 +255,7 @@ const OwnerForm = (_props) => {
                             name={"allocatedDepartment"}
                             defaultValue={assigndetails?.allocatedDepartment}
 
-                            render={({ field: props }) => (
+                            render={(props) => (
                                 <Dropdown
                                     className="form-field"
                                     selected={props.value}
@@ -270,7 +268,7 @@ const OwnerForm = (_props) => {
                             )}
                         />
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.allocatedDepartment ? errors?.allocatedDepartment?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.allocatedDepartment ? errors?.allocatedDepartment?.message : ""}</CardLabelError>
 
                     <LabelFieldPair>
                         <CardLabel className="card-label-smaller">{t("AST_TRANSFER_DATE")}</CardLabel>
@@ -283,7 +281,7 @@ const OwnerForm = (_props) => {
                                     required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                                     validDate: (val) => (/^\d{4}-\d{2}-\d{2}$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG")),
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         type="date"
                                         value={props.value}
@@ -296,7 +294,7 @@ const OwnerForm = (_props) => {
                             />
                         </div>
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.transferDate ? errors?.transferDate?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
 
 
 

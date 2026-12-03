@@ -44,7 +44,7 @@ const DesktopInbox = ({ tableConfig, filterComponent, ...props }) => {
             <div className="tooltip">
               {" "}
               {GetCell(`${row.original?.user?.roles.length}`)}
-              <span className="tooltiptext hrms-desktop-inbox-wrapper">
+              <span className="tooltiptext" style={{whiteSpace: "nowrap"}}>
                 {row.original?.user?.roles.map((ele, index) => (
                   <span>
                     {`${index + 1}. ` + t(`ACCESSCONTROL_ROLES_ROLES_${ele.code}`)} <br />{" "}
@@ -97,12 +97,12 @@ const DesktopInbox = ({ tableConfig, filterComponent, ...props }) => {
     result = <Loader />;
   } else if (data?.length === 0) {
     result = (
-      <Card className="hrms-application-card-card">
+      <Card style={{ marginTop: 20 }}>
         {/* TODO Change localization key */}
         {t("COMMON_TABLE_NO_RECORD_FOUND")
           .split("\\n")
           .map((text, index) => (
-            <p key={index} className="hrms-application-card-centered">
+            <p key={index} className="text-center">
               {text}
             </p>
           ))}
@@ -167,7 +167,7 @@ const DesktopInbox = ({ tableConfig, filterComponent, ...props }) => {
           </div>
         </div>
       )}
-      <div className="hrms-inbox-filter-wrapper">
+      <div style={{ flex: 1 }}>
         <SearchApplication
           defaultSearchParams={props.defaultSearchParams}
           onSearch={props.onSearch}
@@ -177,7 +177,7 @@ const DesktopInbox = ({ tableConfig, filterComponent, ...props }) => {
           isInboxPage={!props?.isSearch}
           searchParams={props.searchParams}
         />
-        <div className={`result ${!props?.isSearch ? "inbox-result--with-margin" : "inbox-result--no-margin"}`}>
+        <div className="result" style={{ marginLeft: !props?.isSearch ? "24px" : "", flex: 1 }}>
           {result}
         </div>
       </div>

@@ -19,9 +19,7 @@ const SelectRating = ({ parentRoute }) => {
   function log(data) {
     if (complaintDetails && data.rating > 0 ) {
       complaintDetails.service.rating = data.rating;
-      complaintDetails.service.additionalDetail = Array.isArray(data.CS_FEEDBACK_WHAT_WAS_GOOD)
-        ? data.CS_FEEDBACK_WHAT_WAS_GOOD.join(",")
-        : data.CS_FEEDBACK_WHAT_WAS_GOOD || "";
+      complaintDetails.service.additionalDetail = data.CS_FEEDBACK_WHAT_WAS_GOOD.join(",");
       complaintDetails.workflow = {
         action: "RATE",
         comments: data.comments,

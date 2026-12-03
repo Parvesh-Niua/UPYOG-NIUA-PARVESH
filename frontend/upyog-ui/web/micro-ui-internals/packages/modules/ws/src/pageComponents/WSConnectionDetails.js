@@ -219,21 +219,21 @@ const ConnectionDetails = _props => {
   const isEmployee = window.location.href.includes("/employee");
   const titleStyle = isMobile ? {
     marginBottom: "40px",
-    color: "#505A5F",
+    color: "var(--text-secondary)",
     fontWeight: "700",
     fontSize: "16px"
   } : {
     marginTop: "-40px",
     marginBottom: "40px",
-    color: "#505A5F",
+    color: "var(--text-secondary)",
     fontWeight: "700",
     fontSize: "16px"
   };
   return <div>
       {/* {window.location.href.includes("/ws/new") ?  <div style={titleStyle}>{t("WS_CONNECTION_DETAILS_HEADER_SUB_TEXT_LABEL")}</div> : null} */}
-      <div className="ws-connection-details-item">
-        <CardLabel className="ws-connection-details-link-bold">{`${t("WS_APPLY_FOR")}`}<span className="check-page-link-button"> *</span></CardLabel>
-        <div className="ws-connection-details-flex">
+      <div className="ws-auto-43">
+        <CardLabel className="ws-auto-44">{`${t("WS_APPLY_FOR")}`}<span className="check-page-link-button"> *</span></CardLabel>
+        <div className="ws-auto-45">
           <Controller
             control={control}
             name="water"
@@ -252,7 +252,7 @@ const ConnectionDetails = _props => {
                   }
                 }}
                 checked={connectionDetail?.water}
-                className="ws-connection-details-item-2"
+                className="ws-auto-46"
                 onBlur={field.onBlur}
               />
             )}
@@ -276,7 +276,7 @@ const ConnectionDetails = _props => {
                   }
                 }}
                 checked={connectionDetail?.sewerage}
-               className="ws-connection-details-item-2"
+               className="ws-auto-47"
                 onBlur={field.onBlur}
               />
             )}

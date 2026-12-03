@@ -17,7 +17,7 @@ import {
 } from "@nudmcdgnpm/digit-ui-react-components";
 
 
-const ReportSearchApplication = ({ onSubmit, isLoading, data, tableData, isTableDataLoading, Count, searchData, reportName, onStateChange, onClearAll }) => {
+const ReportSearchApplication = ({ onSubmit, isLoading, data, tableData, isTableDataLoading, Count, searchData, reportName }) => {
     const { t } = useTranslation()
     const { register, control, handleSubmit, setValue, getValues, reset, formState } = useForm({
         defaultValues: {
@@ -36,7 +36,7 @@ const ReportSearchApplication = ({ onSubmit, isLoading, data, tableData, isTable
     // }, [formState])
 
 
-    const searchFormFieldsComponentProps = { formState, Controller, register, control, setValue, t, reset, data, onStateChange, onClearAll };
+    const searchFormFieldsComponentProps = { formState, Controller, register, control, t, reset, data };
     // Deep clone to avoid mutating props and ensure fresh data for manipulation
     const rowData = tableData?.reportData ? JSON.parse(JSON.stringify(tableData.reportData)) : [];
     if(rowData?.[0]?.[0]!=1){
@@ -210,12 +210,12 @@ const ReportSearchApplication = ({ onSubmit, isLoading, data, tableData, isTable
                     </PopUp>
                 ) : null}
                 {!isTableDataLoading && tableData?.display ? (
-                    <Card className="rpt-report-search-application-card">
+                    <Card style={{ marginTop: 20 }}>
                         {
                             t(tableData?.display)
                                 .split("\\n")
                                 .map((text, index) => (
-                                    <p key={index} className="rpt-report-search-application-centered">
+                                    <p key={index} className="text-center">
                                         {text}
                                     </p>
                                 ))
@@ -244,20 +244,20 @@ const ReportSearchApplication = ({ onSubmit, isLoading, data, tableData, isTable
                 </SearchForm>}
 
             {!isTableDataLoading && tableData?.display ? (
-                <Card className="rpt-report-search-application-card">
+                <Card style={{ marginTop: 20 }}>
                     {
                         t(tableData?.display)
                             .split("\\n")
                             .map((text, index) => (
-                                <p key={index} className="rpt-report-search-application-centered">
+                                <p key={index} className="text-center">
                                     {text}
                                 </p>
                             ))
                     }
                 </Card>
             ) : !isTableDataLoading ? (
-            <div className="rpt-report-search-application-flex-container">
-                <div className="rpt-report-search-application-bottom-spacing">
+            <div className="flex" style={{ flexDirection: "column" }}>
+                <div style={{ alignSelf: "flex-end", marginBottom: "5px" }}>
                     <MultiLink
                         className="multilinkWrapper"
                         onHeadClick={() => setIsDisplayDownloadMenu(!isDisplayDownloadMenu)}
@@ -268,7 +268,7 @@ const ReportSearchApplication = ({ onSubmit, isLoading, data, tableData, isTable
                         reportStyles={{"position":"relative"}}
                     />
                 </div>
-            <div className="report-scroll-container rpt-report-search-application-fullwidth">
+            <div className="report-scroll-container block" style={{ overflowX: "auto", width: "100%" }}>
                 <Table
                 tableRef={tableRef}
                 t={t}

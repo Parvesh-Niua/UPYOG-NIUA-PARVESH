@@ -14,7 +14,7 @@ const Arrow_Upward = ({ style }) => (
 export function ArrowUpwardElement(marginRight, marginLeft) {
   return (
     <Arrow_Upward
-      className="arrow-icon-svg" style={marginRight || marginLeft ? { marginRight: marginRight || "0px", marginLeft: marginLeft || "0px" } : undefined}
+      className="inline-block" style={{ verticalAlign: "baseline", marginRight: !marginRight ? "0px" : marginRight, marginLeft: !marginLeft ? "0px" : marginLeft }}
     />
   );
 };

@@ -17,8 +17,6 @@ const TopBarSideBar = ({
   showLanguageChange,
   linkData,
   islinkDataLoading,
-  toggleSidebarWidth,
-  isSidebarCollapsed
 }) => {
   const [isSidebarOpen, toggleSidebar] = useState(false);
   const [isSideBarScroll, setSideBarScrollTop] = useState(false);
@@ -36,12 +34,7 @@ const TopBarSideBar = ({
     setShowDialog(false);
   }
   const userProfile = () => {
-    const isCitizen =
-      CITIZEN ||
-      userDetails?.info?.type === "CITIZEN" ||
-      Digit.UserService.getType?.() === "citizen" ||
-      window.location.pathname.includes("/citizen");
-    navigate(isCitizen ? "/upyog-ui/citizen/user/profile" : "/upyog-ui/employee/user/profile");
+    navigate("/upyog-ui/employee/user/profile");
   };
   const userOptions = [
     { name: t("EDIT_PROFILE"), icon: <EditPencilIcon className="icon" />, func: userProfile },
@@ -65,13 +58,11 @@ const TopBarSideBar = ({
         handleUserDropdownSelection={handleUserDropdownSelection}
         logoUrl={logoUrl}
         showLanguageChange={showLanguageChange}
-        toggleSidebarWidth={toggleSidebarWidth}
-        isSidebarCollapsed={isSidebarCollapsed}
       />
       {showDialog && (
         <LogoutDialog onSelect={handleOnSubmit} onCancel={handleOnCancel} onDismiss={handleOnCancel}></LogoutDialog>
       )}
-      {false && (
+      {showSidebar && (
         <SideBar
           t={t}
           CITIZEN={CITIZEN}

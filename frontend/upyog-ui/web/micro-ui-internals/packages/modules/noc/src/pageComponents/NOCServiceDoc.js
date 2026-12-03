@@ -13,11 +13,6 @@ const NOCServiceDoc = ({ t, config, onSelect, userType, formData }) => {
   sessionStorage.removeItem("docReqScreenByBack");
   const stateId = Digit.ULBService.getStateId();
 
-  React.useEffect(() => {
-    Digit.SessionStorage.del("NOC_CREATE_APPLICATION");
-    Digit.SessionStorage.del("NOC_SUCCESSFUL_APPLICATION");
-  }, []);
-
   const { isLoading, data: docs } = Digit.Hooks.useCustomMDMS(
     stateId,
     "FireNoc",
@@ -32,13 +27,13 @@ const NOCServiceDoc = ({ t, config, onSelect, userType, formData }) => {
   return (
     <React.Fragment>
       <Card>
-        <CardHeader>{t("NOC_REQ_DOCS_HEADER")}</CardHeader>
+        <CardHeader>{t("NOC_REQ_DOCS_HEADER", "Required Documents-Fire NOC")}</CardHeader>
         <div>
-          <CardText className="astericColor">{t("NOC_PDF_AND_JPG_BOTH_FORMAT_ACCEPTED_IN_DOCUMENT_UPLOAD")}</CardText>
+          <CardText style={{ color: "red" }}>{t("NOC_PDF_AND_JPG_BOTH_FORMAT_ACCEPTED_IN_DOCUMENT_UPLOAD", "PDF, JPG, PNG formats are accepted")}</CardText>
 
           {isLoading && <Loader />}
           {Array.isArray(docs)
-            ? docs.map(({ code, dropdownData, description, options }, index) => (
+            ? docs.map(({ code, dropdownData, description }, index) => (
                 <div key={index}>
                   <CardSubHeader>
                     {index + 1}. {t(stringReplaceAll(code, ".", "_"))}
@@ -49,11 +44,6 @@ const NOCServiceDoc = ({ t, config, onSelect, userType, formData }) => {
                   {dropdownData && dropdownData.map((dropdownItem, dropdownIndex) => (
                     <CardText className="primaryColor" key={dropdownIndex}>
                       {`${dropdownIndex + 1}`}. {t(stringReplaceAll(dropdownItem?.code, ".", "_"))}
-                    </CardText>
-                  ))}
-                  {options && options.map((option, optionIndex) => (
-                    <CardText className="primaryColor" key={optionIndex}>
-                      {`${optionIndex + 1}`}. {t(stringReplaceAll(option?.code, ".", "_"))}
                     </CardText>
                   ))}
                 </div>

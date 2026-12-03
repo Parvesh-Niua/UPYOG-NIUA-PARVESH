@@ -8,17 +8,17 @@ function PropertyFloors({ floors }) {
   return (
     <React.Fragment>
       {floors.map((floor) => (
-        <div key={t(floor?.title)} className="tmpl-documents-preview-top-spacing">
-          <CardSubHeader className="tmpl-property-floors-header">{t(floor?.title)}</CardSubHeader>
+        <div key={t(floor?.title)} style={{ marginTop: "19px" }}>
+          <CardSubHeader className="mb-sm text-text-secondary text-2xl">{t(floor?.title)}</CardSubHeader>
           {floor?.values?.map((value, index) => {
             return (
               <React.Fragment key={index}>
-                <CardSectionHeader className={index !== 0 ? "card-section-header-spacing-top" : "card-section-header-spacing"}>
+                <CardSectionHeader className="mb-md text-text-secondary text-md" style={{ marginTop: index !== 0 ? "16px" : "revert" }}>
                   {t(value.title)}
                 </CardSectionHeader>
-                <StatusTable className="tmpl-property-floors-table-cell">
+                <StatusTable className="p-sm" style={{ position: "relative" }}>
                   <div
-                    className="tmpl-property-floors-top-spacing"
+                    className="border border-solid border-border p-md mt-sm rounded-sm bg-grey-light" style={{ maxWidth: "100%" }}
                   >
                   {value?.values?.map((value, index) => {
                     if (value.map === true && value.value !== "N/A") {

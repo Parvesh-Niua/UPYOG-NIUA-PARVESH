@@ -76,8 +76,8 @@ const WFApplicationTimeline = (props) => {
 
   return (
     <Fragment>
-      <CardSectionHeader className="pgrai-wfapplication-timeline-header">
-        <CardSubHeader className="pgrai-wfapplication-timeline-header-2">{t("PGR_AI_GRIEVANCE_TIMELINE")}</CardSubHeader>
+      <CardSectionHeader className="mb-md mt-xl">
+        <CardSubHeader className="text-2xl">{t("PGR_AI_GRIEVANCE_TIMELINE")}</CardSubHeader>
       </CardSectionHeader>
 
       {timelineData.length === 1 ? (

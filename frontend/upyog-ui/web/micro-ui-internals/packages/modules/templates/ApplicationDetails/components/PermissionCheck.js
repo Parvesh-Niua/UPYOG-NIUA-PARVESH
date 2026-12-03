@@ -54,7 +54,7 @@ const PermissionCheck = ({ permissions, t }) => {
 
   return (
     <div>
-      <CardSubHeader className="tmpl-application-details-content-header">{t("BPA_PERMIT_CONDITIONS")}</CardSubHeader>
+      <CardSubHeader className="mb-md text-2xl">{t("BPA_PERMIT_CONDITIONS")}</CardSubHeader>
       {approvalChecks?.map((permission, index) => (
         <CheckBox
           key={index}
@@ -81,15 +81,16 @@ const PermissionCheck = ({ permissions, t }) => {
               <div>
                 <span>
                   <Close 
-                  className={`close-btn-floating ${isMobile ? "margin-right-5" : "margin-right-35"}`} />
+                  style={{ float: "right", position: "relative", bottom: "32px", marginTop: "-22px", marginRight: isMobile ? "5%" : "35%" }} />
                 </span>
               </div>
             }
+            style={{}}
             onClick={(e) => handleRemove(index)}
           />}
         </div>
       ))}
-      <LinkButton className={`permission-add-btn ${isMobile ? "max-w-fit" : "max-w-10"}`} label={t(`BPA_ADD_MORE`)} onClick={handleAdd} />
+      <LinkButton className="text-primary-main" style={{ maxWidth: isMobile ? "fit-content" : "10%", /* float: "right", marginTop: "-50px", */ marginRight: "3%" }} label={t(`BPA_ADD_MORE`)} onClick={handleAdd} />
     </div>
   )
 }

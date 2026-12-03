@@ -54,7 +54,7 @@ export const configSVApproverApplication = ({ t, action, selectFile, uploadedFil
                   setUploadedFile(null);
                 }}
                 message={isUploading ? (
-                  <div className="tmpl-application-details-content-flex-row">
+                  <div className="flex items-center" style={{ gap: '8px' }}>
                     <LoadingSpinner />
                     <span>Uploading...</span>
                   </div>

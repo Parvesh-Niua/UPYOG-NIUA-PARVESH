@@ -26,6 +26,7 @@ import useCommonMDMSV2 from "./useMDMSV2";
 import useCustomMDMS from "./useCustomMDMS";
 import useCustomMDMSV2 from "./useCustomMDMSV2";
 import useCustomAPIHook from "./useCustomAPIHook";
+import useThemeConfig from "./useThemeConfig";
 import useInboxGeneral from "./useInboxGeneral/useInboxGeneral";
 import useApplicationStatusGeneral from "./useStatusGeneral";
 import useModuleTenants from "./useModuleTenants";
@@ -37,7 +38,7 @@ import useCreateEvent from "./events/useCreateEvent";
 import useUpdateEvent from "./events/useUpdateEvent";
 import useNewInboxGeneral from "./useInboxGeneral/useNewInbox";
 import useDynamicData from "./useDynamicData";
-import useCitizenAggregate from "./useCitizenAggregate";
+
 
 import useCreate from "./pgrAi/useCreate";
 import useSearchPGRAI from "./pgrAi/useSearchPGRAI";
@@ -379,8 +380,6 @@ import useGCApplicationDetail from "./gc/useGCApplicationDetail";
 import useTenantsGC from "./gc/useTenants";
 import useGCDocumentSearch from "./gc/useGCDocumentSearch";
 import useGCApplicationAction from "./gc/useGCApplicationAction";
-import useFireNocDetails from "./noc/useFireNocDetails";
-import useFireNocApplicationAction from "./noc/useFireNocApplicationAction";
 
 const pgr = {
   useComplaintDetails,
@@ -607,8 +606,6 @@ const noc = {
   useNOCSearchApplication,
   useFireNOCSearch,
   useFireNOCAPI,
-  useFireNocDetails,
-  useFireNocApplicationAction
 };
 
 const challangeneration = {
@@ -857,7 +854,7 @@ const Hooks = {
   ndc,
   useCustomNavigate,
   useModuleBasePath,
-  useCitizenAggregate
+  useThemeConfig
 };
 
 

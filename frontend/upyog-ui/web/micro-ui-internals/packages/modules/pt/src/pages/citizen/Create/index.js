@@ -288,7 +288,7 @@ config.indexRoute = "info";
       actionSaveLabel={"Proceed"}
       actionSaveOnSubmit={setModal}
       formId="modal-action"
-    >  <div className="pt-index-full-width">
+    >  <div className="pt-auto-105">
     <Card>
         <CardHeader>Property Details</CardHeader>
      

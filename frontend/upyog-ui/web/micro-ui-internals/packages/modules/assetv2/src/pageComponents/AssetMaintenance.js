@@ -167,13 +167,11 @@ const OwnerForm = (_props) => {
         }
     }, [formValue]);
 
-    const errorKeys = Object.keys(errors || {}).join(",");
-
     useEffect(() => {
         if (Object.keys(errors).length && !_.isEqual(formState.errors[config.key]?.type || {}, errors))
             setError(config.key, { type: errors });
         else if (!Object.keys(errors).length && formState.errors[config.key]) clearErrors(config.key);
-    }, [errors, errorKeys, formState.errors[config.key]]);
+    }, [errors]);
 
     const errorStyle = { width: "70%", marginLeft: "30%", fontSize: "12px", marginTop: "-21px" };
 
@@ -291,7 +289,7 @@ const OwnerForm = (_props) => {
     const Tooltip = ({ message, children }) => {
         return (
             <div
-                className="assetv2-asset-dispose-wrapper"
+                className="inline-block" style={{ position: "relative" }}
                 onMouseEnter={(e) => {
                     const tooltip = e.currentTarget.querySelector(".tooltiptext");
                     tooltip.style.visibility = "visible";
@@ -304,9 +302,7 @@ const OwnerForm = (_props) => {
                 }}
             >
                 {children}
-                <span
-                    className="tooltiptext assetv2-asset-dispose-centered"
-                >
+                <span className="tooltiptext">
                     {message}
                 </span>
             </div>
@@ -314,10 +310,10 @@ const OwnerForm = (_props) => {
     };
     return (
         <React.Fragment>
-            <div className="assetv2-asset-assign-bottom-spacing">
-                <div className="assetv2-asset-assign-top-spacing">
+            <div className="mb-md">
+                <div className="p-md mt-sm border border-solid border-grey-bg">
                     {allAssets?.length > 2 ? (
-                        <div className="assetv2-asset-assign-clickable">
+                        <div className="mb-md cursor-pointer text-right" style={{ padding: "5px" }}>
                             X
                         </div>
                     ) : null}
@@ -336,11 +332,14 @@ const OwnerForm = (_props) => {
                                 name={"applicationNo"}
                                 defaultValue={maintenanceDetails?.applicationNo}
 
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         value={`${t(checkForNA(applicationDetails?.applicationData?.applicationData?.id))}`}
                                         readOnly // Makes the input field readonly
-                                        className="assetv2-asset-maintenance-wrapper"
+                                        style={{
+                                            border: "none",  // Removes the border
+                                            backgroundColor: "transparent",  // Optional: makes the background transparent
+                                        }}
                                     />
                                 )}
                             />
@@ -354,11 +353,14 @@ const OwnerForm = (_props) => {
                                 name={"applicationNo"}
                                 defaultValue={maintenanceDetails?.applicationNo}
 
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         value={`${t(checkForNA(applicationDetails?.applicationData?.applicationData?.applicationNo))}`}
                                         readOnly // Makes the input field readonly
-                                        className="assetv2-asset-maintenance-wrapper"
+                                        style={{
+                                            border: "none",  // Removes the border
+                                            backgroundColor: "transparent",  // Optional: makes the background transparent
+                                        }}
                                     />
                                 )}
                             />
@@ -384,11 +386,14 @@ const OwnerForm = (_props) => {
                                 name={"applicationNo"}
                                 defaultValue={maintenanceDetails?.applicationNo}
 
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         value={`${t(checkForNA(applicationDetails?.applicationData?.applicationData?.assetName))}`}
                                         readOnly // Makes the input field readonly
-                                        className="assetv2-asset-maintenance-wrapper"
+                                        style={{
+                                            border: "none",  // Removes the border
+                                            backgroundColor: "transparent",  // Optional: makes the background transparent
+                                        }}
                                     />
                                 )}
                             />
@@ -402,11 +407,14 @@ const OwnerForm = (_props) => {
                                 name={"applicationNo"}
                                 defaultValue={maintenanceDetails?.applicationNo}
 
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         value={`${t(checkForNA(applicationDetails?.applicationData?.applicationData?.assetParentCategory))}`}
                                         readOnly // Makes the input field readonly
-                                        className="assetv2-asset-maintenance-wrapper"
+                                        style={{
+                                            border: "none",  // Removes the border
+                                            backgroundColor: "transparent",  // Optional: makes the background transparent
+                                        }}
                                     />
                                 )}
                             />
@@ -426,21 +434,24 @@ const OwnerForm = (_props) => {
                                 name={"applicationNo"}
                                 defaultValue={maintenanceDetails?.applicationNo}
 
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         value={`${t(checkForNA(applicationDetails?.applicationData?.applicationData?.lifeOfAsset))}`}
                                         readOnly // Makes the input field readonly
-                                        className="assetv2-asset-maintenance-wrapper"
+                                        style={{
+                                            border: "none",  // Removes the border
+                                            backgroundColor: "transparent",  // Optional: makes the background transparent
+                                        }}
                                     />
                                 )}
                             />
                         </div>
                     </LabelFieldPair>
                     <LabelFieldPair>
-                        <CardLabel className="card-label-smaller assetv2-asset-all-details-flex-row">
-                            {t("AST_MAINTENANCE_OPTIONS")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-                            <Tooltip className="tooltip-wrapper assetv2-asset-maintenance-wrapper-2" message={t("TOOLTIP_AST_MAINTENANCE_OPTIONS")}>
-                                <InfoBannerIcon className="assetv2-asset-maintenance-clickable" />
+                        <CardLabel className="card-label-smaller flex items-center" style={{ gap: "8px" }}>
+                            {t("AST_MAINTENANCE_OPTIONS")} <span style={{ color: "red" }}>*</span>
+                            <Tooltip className="tooltip-wrapper" message={t("TOOLTIP_AST_MAINTENANCE_OPTIONS")} style={{ maxWidth: "300px" }}>
+                                <InfoBannerIcon className="cursor-pointer text-md" style={{ verticalAlign: "middle" }} />
                             </Tooltip>
                         </CardLabel>
                         <div className="field">
@@ -472,7 +483,7 @@ const OwnerForm = (_props) => {
                                                 required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                                                 validate: { pattern: (val) => (/^[a-zA-Z\s]*$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG")) },
                                             }}
-                                            render={({ field: props }) => (
+                                            render={(props) => (
                                                 <TextInput
                                                     value={props.value}
                                                     autoFocus={focusIndex.index === maintenanceDetails?.key && focusIndex.type === "assetWarrantyDescription"}
@@ -489,10 +500,10 @@ const OwnerForm = (_props) => {
                                         />
                                     </div>
                                 </LabelFieldPair>
-                                <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.assetWarrantyDescription ? errors?.assetWarrantyDescription?.message : ""}</CardLabelError> */}
+                                <CardLabelError style={errorStyle}>{localFormState.touched.assetWarrantyDescription ? errors?.assetWarrantyDescription?.message : ""}</CardLabelError> */}
 
                                 <LabelFieldPair>
-                                    <CardLabel className="card-label-smaller">{t("AST_WARRANTY_DESCRIPTION")} <span className="assetv2-asset-all-details-required-asterisk">*</span></CardLabel>
+                                    <CardLabel className="card-label-smaller">{t("AST_WARRANTY_DESCRIPTION")} <span style={{ color: "red" }}>*</span></CardLabel>
                                     <div className="field">
                                         <Controller
                                             control={control}
@@ -502,7 +513,7 @@ const OwnerForm = (_props) => {
                                                 required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                                                 validate: { pattern: (val) => (/^[a-zA-Z\s]*$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG")) },
                                             }}
-                                            render={({ field: props }) => (
+                                            render={(props) => (
                                                 <TextArea
                                                     type={"textarea"}
                                                     value={props.value}
@@ -520,7 +531,7 @@ const OwnerForm = (_props) => {
                                         />
                                     </div>
                                 </LabelFieldPair>
-                                <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.assetWarrantyDescription ? errors?.assignedUser?.assetWarrantyDescription : ""}</CardLabelError>
+                                <CardLabelError style={errorStyle}>{localFormState.touched.assetWarrantyDescription ? errors?.assignedUser?.assetWarrantyDescription : ""}</CardLabelError>
                             </div>
                         )}
                     {warrantyExp.code === "IN_AMC" &&
@@ -540,7 +551,7 @@ const OwnerForm = (_props) => {
                                                         /^[a-zA-Z0-9\s\-/]+$/.test(val) || t("ERR_DEFAULT_INPUT_FIELD_MSG")
                                                 },
                                             }}
-                                            render={({ field: props }) => (
+                                            render={(props) => (
                                                 <TextInput
                                                     value={props.value}
                                                     // disable={isEditScreen}
@@ -558,10 +569,10 @@ const OwnerForm = (_props) => {
                                         />
                                     </div>
                                 </LabelFieldPair>
-                                <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.amcDetails ? errors?.amcDetails?.message : ""}</CardLabelError> */}
+                                <CardLabelError style={errorStyle}>{localFormState.touched.amcDetails ? errors?.amcDetails?.message : ""}</CardLabelError> */}
 
                                 <LabelFieldPair>
-                                    <CardLabel className="card-label-smaller">{t("AST_AMC_DETAILS")} <span className="assetv2-asset-all-details-required-asterisk">*</span> </CardLabel>
+                                    <CardLabel className="card-label-smaller">{t("AST_AMC_DETAILS")} <span style={{ color: "red" }}>*</span> </CardLabel>
                                     <div className="field">
                                         <Controller
                                             control={control}
@@ -571,7 +582,7 @@ const OwnerForm = (_props) => {
                                                 required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                                                 validate: { pattern: (val) => (/^[a-zA-Z\s]*$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG")) },
                                             }}
-                                            render={({ field: props }) => (
+                                            render={(props) => (
                                                 <TextArea
                                                     type={"textarea"}
                                                     value={props.value}
@@ -589,23 +600,23 @@ const OwnerForm = (_props) => {
                                         />
                                     </div>
                                 </LabelFieldPair>
-                                <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.amcDetails ? errors?.assignedUser?.amcDetails : ""}</CardLabelError>
+                                <CardLabelError style={errorStyle}>{localFormState.touched.amcDetails ? errors?.assignedUser?.amcDetails : ""}</CardLabelError>
 
                             </div>
                         )}
 
                     <LabelFieldPair>
-                        <CardLabel className="card-label-smaller assetv2-asset-all-details-flex-row">
-                            {t("AST_MAINTENANCE_TYPE")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                        <CardLabel className="card-label-smaller flex items-center" style={{ gap: "8px" }}>
+                            {t("AST_MAINTENANCE_TYPE")} <span style={{ color: "red" }}>*</span>
                             {/* <Tooltip message={t("TOOLTIP_AST_MAINTENANCE_TYPE")}>
-                                <InfoBannerIcon className="custom-style" />
+                                <InfoBannerIcon className="cursor-pointer" style={{ verticalAlign: "middle" }} />
                             </Tooltip> */}
                         </CardLabel>
                         <Controller
                             control={control}
                             name={"maintenanceType"}
                             defaultValue={maintenanceDetails?.maintenanceType}
-                            render={({ field: props }) => (
+                            render={(props) => (
                                 <Dropdown
                                     className="form-field"
                                     selected={props.value}
@@ -620,7 +631,7 @@ const OwnerForm = (_props) => {
                     </LabelFieldPair>
                     <LabelFieldPair>
                         <CardLabel className="card-label-smaller">
-                            {t("AST_MAINTENANCE_DATE")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                            {t("AST_MAINTENANCE_DATE")} <span style={{ color: "red" }}>*</span>
                         </CardLabel>
                         <div className="field">
                             <Controller
@@ -636,7 +647,7 @@ const OwnerForm = (_props) => {
                                     //   return selectedDate >= today ? true : t("ERR_DATE_MUST_BE_TODAY_OR_FUTURE");
                                     // },
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         type="date"
                                         value={props.value}
@@ -650,10 +661,10 @@ const OwnerForm = (_props) => {
                         </div>
                     </LabelFieldPair>
                     <LabelFieldPair>
-                        <CardLabel className="card-label-smaller assetv2-asset-all-details-flex-row">
-                            {t("AST_MAINTENANCE_CYCLE")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                        <CardLabel className="card-label-smaller flex items-center" style={{ gap: "8px" }}>
+                            {t("AST_MAINTENANCE_CYCLE")} <span style={{ color: "red" }}>*</span>
                             <Tooltip message={t("TOOLTIP_AST_MAINTENANCE_CYCLE")}>
-                                <InfoBannerIcon className="assetv2-asset-dispose-clickable" />
+                                <InfoBannerIcon className="cursor-pointer" style={{ verticalAlign: "middle" }} />
                             </Tooltip>
                         </CardLabel>
 
@@ -661,16 +672,16 @@ const OwnerForm = (_props) => {
                             control={control}
                             name={"maintenanceCycle"}
                             defaultValue={maintenanceDetails?.maintenanceCycle}
-                            render={({ field: props }) => (
+                            render={(props) => (
                                 <Dropdown
                                     className="form-field"
                                     selected={props.value}
                                     select={(value) => {
                                         props.onChange(value);
-                                        const date = getValues("assetMaintenanceDate");
+                                        const date = control.getValues("assetMaintenanceDate");
                                         if (date) {
                                             const nextDate = calculateNextDate(date, value);
-                                            setValue("assetNextMaintenanceDate", nextDate);
+                                            control.setValue("assetNextMaintenanceDate", nextDate);
                                         }
                                     }}
                                     onBlur={props.onBlur}
@@ -682,12 +693,12 @@ const OwnerForm = (_props) => {
                         />
                     </LabelFieldPair>
 
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.maintenanceCycle ? errors?.maintenanceCycle?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.maintenanceCycle ? errors?.maintenanceCycle?.message : ""}</CardLabelError>
                     <LabelFieldPair>
-                        <CardLabel className="card-label-smaller assetv2-asset-all-details-flex-row">
-                                {t("AST_NEXT_MAINTENANCE_DATE")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                        <CardLabel className="card-label-smaller flex items-center" style={{ gap: "8px" }}>
+                                {t("AST_NEXT_MAINTENANCE_DATE")} <span style={{ color: "red" }}>*</span>
                             <Tooltip message={t("TOOLTIP_AST_NEXT_MAINTENANCE_DATE")}>
-                               <InfoBannerIcon className="assetv2-asset-dispose-clickable" />
+                               <InfoBannerIcon className="cursor-pointer" style={{ verticalAlign: "middle" }} />
                             </Tooltip>
                         </CardLabel>
                         <div className="field">
@@ -704,7 +715,7 @@ const OwnerForm = (_props) => {
                                         return selectedDate >= today ? true : t("ERR_DATE_MUST_BE_TODAY_OR_FUTURE");
                                     },
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         type="date"
                                         value={props.value}
@@ -718,10 +729,10 @@ const OwnerForm = (_props) => {
                         </div>
                     </LabelFieldPair>
                     <LabelFieldPair>
-                        <CardLabel className="card-label-smaller assetv2-asset-all-details-flex-row">
-                            {t("AST_PAYMENT_TYPE")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                        <CardLabel className="card-label-smaller flex items-center" style={{ gap: "8px" }}>
+                            {t("AST_PAYMENT_TYPE")} <span style={{ color: "red" }}>*</span>
                             <Tooltip message={t("TOOLTIP_AST_PAYMENT_TYPE")}>
-                                <InfoBannerIcon className="assetv2-asset-dispose-clickable" />
+                                <InfoBannerIcon className="cursor-pointer" style={{ verticalAlign: "middle" }} />
                             </Tooltip>
                         </CardLabel>
                         <Controller
@@ -729,7 +740,7 @@ const OwnerForm = (_props) => {
                             name={"paymentType"}
                             defaultValue={maintenanceDetails?.paymentType}
 
-                            render={({ field: props }) => (
+                            render={(props) => (
                                 <Dropdown
                                     className="form-field"
                                     selected={props.value}
@@ -742,13 +753,13 @@ const OwnerForm = (_props) => {
                             )}
                         />
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.paymentType ? errors?.paymentType?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.paymentType ? errors?.paymentType?.message : ""}</CardLabelError>
 
                     {/* <LabelFieldPair>
-                        <CardLabel className="card-label-smaller" className="custom-style">
+                        <CardLabel className="card-label-smaller flex items-center" style={{ gap: "8px" }}>
                             {t("AST_COST_MAINTENANCE_OVERHEAD")}
                             <Tooltip message={t("TOOLTIP_AST_COST_MAINTENANCE_OVERHEAD")}>
-                                <InfoBannerIcon className="custom-style" />
+                                <InfoBannerIcon className="cursor-pointer" style={{ verticalAlign: "middle" }} />
                             </Tooltip>
                         </CardLabel>
                         <div className="field">
@@ -763,7 +774,7 @@ const OwnerForm = (_props) => {
                                             /^[a-zA-Z0-9\s\-/]+$/.test(val) || t("ERR_DEFAULT_INPUT_FIELD_MSG")
                                     },
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         value={props.value}
                                         // disable={isEditScreen}
@@ -781,10 +792,10 @@ const OwnerForm = (_props) => {
                             />
                         </div>
                     </LabelFieldPair> */}
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.amcDetails ? errors?.amcDetails?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.amcDetails ? errors?.amcDetails?.message : ""}</CardLabelError>
 
                     <LabelFieldPair>
-                        <CardLabel className="card-label-smaller">{t("AST_MAINTENANCE_DESCRIPTION")} <span className="assetv2-asset-all-details-required-asterisk">*</span> </CardLabel>
+                        <CardLabel className="card-label-smaller">{t("AST_MAINTENANCE_DESCRIPTION")} <span style={{ color: "red" }}>*</span> </CardLabel>
                         <div className="field">
                             <Controller
                                 control={control}
@@ -794,7 +805,7 @@ const OwnerForm = (_props) => {
                                     required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                                     validate: { pattern: (val) => (/^[a-zA-Z\s]*$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG")) },
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextArea
                                         type={"textarea"}
                                         value={props.value}
@@ -812,9 +823,9 @@ const OwnerForm = (_props) => {
                             />
                         </div>
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.description ? errors?.assignedUser?.description : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.description ? errors?.assignedUser?.description : ""}</CardLabelError>
                     <LabelFieldPair>
-                        <CardLabel className="card-label-smaller">{t("AST_VENDOR")} <span className="assetv2-asset-all-details-required-asterisk">*</span> </CardLabel>
+                        <CardLabel className="card-label-smaller">{t("AST_VENDOR")} <span style={{ color: "red" }}>*</span> </CardLabel>
                         <div className="field">
                             <Controller
                                 control={control}
@@ -827,7 +838,7 @@ const OwnerForm = (_props) => {
                                             /^[a-zA-Z0-9\s\-/]+$/.test(val) || t("ERR_DEFAULT_INPUT_FIELD_MSG")
                                     },
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         value={props.value}
                                         // disable={isEditScreen}
@@ -845,10 +856,10 @@ const OwnerForm = (_props) => {
                             />
                         </div>
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.vendor ? errors?.vendor?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.vendor ? errors?.vendor?.message : ""}</CardLabelError>
 
                     <LabelFieldPair>
-                        <CardLabel className="card-label-smaller">{t("AST_PARTS_TO_BE_ADDED")} <span className="assetv2-asset-all-details-required-asterisk">*</span></CardLabel>
+                        <CardLabel className="card-label-smaller">{t("AST_PARTS_TO_BE_ADDED")} <span style={{ color: "red" }}>*</span></CardLabel>
                         <div className="field">
                             <Controller
                                 control={control}
@@ -858,7 +869,7 @@ const OwnerForm = (_props) => {
                                     required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                                     validate: { pattern: (val) => (/^[a-zA-Z\s]*$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG")) },
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextArea
                                         type={"textarea"}
                                         value={props.value}
@@ -876,15 +887,15 @@ const OwnerForm = (_props) => {
                             />
                         </div>
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.partsAddedOrReplaced ? errors?.assignedUser?.partsAddedOrReplaced : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.partsAddedOrReplaced ? errors?.assignedUser?.partsAddedOrReplaced : ""}</CardLabelError>
 
                     <LabelFieldPair>
-                        <CardLabel className="card-label-smaller">{t("AST_SUPPORTING_DOCUMENTS")} <span className="assetv2-asset-all-details-required-asterisk">*</span> </CardLabel>
+                        <CardLabel className="card-label-smaller">{t("AST_SUPPORTING_DOCUMENTS")} <span style={{ color: "red" }}>*</span> </CardLabel>
                         <div className="field">
                             <Controller
                                 control={control}
                                 name={"supportingDocument"}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <UploadFile
                                         id={"supportingDocument"}
                                         onUpload={(e) => handleFileUpload(e, setSupportingDocumentFile)}
@@ -903,12 +914,12 @@ const OwnerForm = (_props) => {
                     </LabelFieldPair>
 
                     <LabelFieldPair>
-                        <CardLabel className="card-label-smaller">{t("AST_PRE_CONDITION_DOC")} <span className="assetv2-asset-all-details-required-asterisk">*</span> </CardLabel>
-                        <div className="field assetv2-asset-dispose-top-spacing-2">
+                        <CardLabel className="card-label-smaller">{t("AST_PRE_CONDITION_DOC")} <span style={{ color: "red" }}>*</span> </CardLabel>
+                        <div className="field" style={{ marginTop: "15px" }}>
                             <Controller
                                 control={control}
                                 name={"preCondition"}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <UploadFile
                                         id={"preCondition"}
                                         onUpload={(file) => handleFileUpload(file, setPreConditionFile)}
@@ -926,7 +937,7 @@ const OwnerForm = (_props) => {
                         </div>
                     </LabelFieldPair>
                     <LabelFieldPair>
-                        <CardLabel className="card-label-smaller">{t("AST_PRE_CONDITION_DESCRIPTION")} <span className="assetv2-asset-all-details-required-asterisk">*</span> </CardLabel>
+                        <CardLabel className="card-label-smaller">{t("AST_PRE_CONDITION_DESCRIPTION")} <span style={{ color: "red" }}>*</span> </CardLabel>
                         <div className="field">
                             <Controller
                                 control={control}
@@ -936,7 +947,7 @@ const OwnerForm = (_props) => {
                                     required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                                     validate: { pattern: (val) => (/^[a-zA-Z\s]*$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG")) },
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextArea
                                         type={"textarea"}
                                         value={props.value}
@@ -954,17 +965,17 @@ const OwnerForm = (_props) => {
                             />
                         </div>
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.preConditionRemarks ? errors?.assignedUser?.preConditionRemarks : ""}</CardLabelError>
-                    <div className="assetv2-asset-maintenance-container-padding">
+                    <CardLabelError style={errorStyle}>{localFormState.touched.preConditionRemarks ? errors?.assignedUser?.preConditionRemarks : ""}</CardLabelError>
+                    <div className="rounded-md" style={{ backgroundColor: "#f1f3f4", padding: "20px" }}>
 
 
                         <LabelFieldPair>
-                            <CardLabel className="card-label-smaller">{t("AST_POST_CONDITION_DOC")} <span className="assetv2-asset-all-details-required-asterisk">*</span></CardLabel>
+                            <CardLabel className="card-label-smaller">{t("AST_POST_CONDITION_DOC")} <span style={{ color: "red" }}>*</span></CardLabel>
                             <div className="field">
                                 <Controller
                                     control={control}
                                     name={"postCondition"}
-                                    render={({ field: props }) => (
+                                    render={(props) => (
                                         <UploadFile
                                             id={"postCondition"}
                                             onUpload={(file) => handleFileUpload(file, setPostConditionFile)}
@@ -982,7 +993,7 @@ const OwnerForm = (_props) => {
                             </div>
                         </LabelFieldPair>
                         <LabelFieldPair>
-                            <CardLabel className="card-label-smaller">{t("AST_POST_CONDITION_DESCRIPTION")} <span className="assetv2-asset-all-details-required-asterisk">*</span> </CardLabel>
+                            <CardLabel className="card-label-smaller">{t("AST_POST_CONDITION_DESCRIPTION")} <span style={{ color: "red" }}>*</span> </CardLabel>
                             <div className="field">
                                 <Controller
                                     control={control}
@@ -992,7 +1003,7 @@ const OwnerForm = (_props) => {
                                         required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                                         validate: { pattern: (val) => (/^[a-zA-Z\s]*$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG")) },
                                     }}
-                                    render={({ field: props }) => (
+                                    render={(props) => (
                                         <TextArea
                                             type={"textarea"}
                                             value={props.value}
@@ -1010,12 +1021,12 @@ const OwnerForm = (_props) => {
                                 />
                             </div>
                         </LabelFieldPair>
-                        <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.postConditionRemarks ? errors?.assignedUser?.postConditionRemarks : ""}</CardLabelError>
+                        <CardLabelError style={errorStyle}>{localFormState.touched.postConditionRemarks ? errors?.assignedUser?.postConditionRemarks : ""}</CardLabelError>
                         <LabelFieldPair>
-                            <CardLabel className="card-label-smaller assetv2-asset-all-details-flex-row">
-                                {t("AST_IS_LIFE_OF__ASSET_AFFECTED")} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+                            <CardLabel className="card-label-smaller flex items-center" style={{ gap: "8px" }}>
+                                {t("AST_IS_LIFE_OF__ASSET_AFFECTED")} <span style={{ color: "red" }}>*</span>
                                 {/* <Tooltip message={t("TOOLTIP_AST_IS_LIFE_OF__ASSET_AFFECTED")}>
-                                <InfoBannerIcon className="custom-style" />
+                                <InfoBannerIcon className="cursor-pointer" style={{ verticalAlign: "middle" }} />
                             </Tooltip> */}
                             </CardLabel>
                             <div className="field">
@@ -1037,12 +1048,12 @@ const OwnerForm = (_props) => {
                             (
                                 <div>
                                     <LabelFieldPair>
-                                        <CardLabel className="card-label-smaller">{t("AST_MAINTENANCE_INCREASED_NO_OF_YEAR")} <span className="assetv2-asset-all-details-required-asterisk">*</span></CardLabel>
+                                        <CardLabel className="card-label-smaller">{t("AST_MAINTENANCE_INCREASED_NO_OF_YEAR")} <span style={{ color: "red" }}>*</span></CardLabel>
                                         <Controller
                                             control={control}
                                             name={"assetMaintenanceIncreasedYear"}
                                             defaultValue={maintenanceDetails?.assetMaintenanceIncreasedYear || null}
-                                            render={({ field: props }) => (
+                                            render={(props) => (
                                                 <Dropdown
                                                     className="form-field"
                                                     selected={props.value}
@@ -1055,7 +1066,7 @@ const OwnerForm = (_props) => {
                                             )}
                                         />
                                     </LabelFieldPair>
-                                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.assetMaintenanceIncreasedYear ? errors?.assetMaintenanceIncreasedYear?.message : ""}</CardLabelError>
+                                    <CardLabelError style={errorStyle}>{localFormState.touched.assetMaintenanceIncreasedYear ? errors?.assetMaintenanceIncreasedYear?.message : ""}</CardLabelError>
                                 </div>
                             )}
                     </div>

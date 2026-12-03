@@ -90,7 +90,7 @@ const DesktopInbox = ({ isLoading, data, t, onSearch, parentRoute, title, iconNa
           <Filter onFilterChange={onFilterChange} searchParams={searchParams} />
         </div>
       </div>
-      <div className="eng-desktop-inbox-wrapper">
+      <div style={{ flex: 1 }}>
         <Search
           t={t}
           onSearch={onSearch}
@@ -99,7 +99,7 @@ const DesktopInbox = ({ isLoading, data, t, onSearch, parentRoute, title, iconNa
           isInboxPage={true}
           searchParams={searchParams}
         />
-        <div className="result eng-desktop-inbox-spacing">
+        <div className="result" style={{ marginLeft: "24px", flex: 1 }}>
           {result}
         </div>
       </div>

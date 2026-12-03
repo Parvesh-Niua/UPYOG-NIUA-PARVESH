@@ -51,10 +51,10 @@ const ApplicationDetail = () => {
 
   return (
     <div className={"employee-main-application-details"}>
-        <div  className={`${"employee-application-details"} obps-index-wrapper-8`}>
+        <div  className={"employee-application-details"} style={{height:"auto !important", maxHeight:"none !important"}}>
         <Header>{t("CS_TITLE_APPLICATION_DETAILS")}</Header>
         <div>
-        <div className="obps-index-wrapper-9">
+        <div style={{zIndex: "10",  position: "relative"}}>
         {applicationDetails?.payments?.length > 0 && 
         <MultiLink
           className="multilinkWrapper"
@@ -66,7 +66,7 @@ const ApplicationDetail = () => {
         />}
         </div>
         {workflowDetails?.data?.timeline?.length>0 && (
-        <LinkButton label={t("VIEW_TIMELINE")} className="obps-index-action-btn" onClick={handleViewTimeline}></LinkButton>
+        <LinkButton label={t("VIEW_TIMELINE")} className="text-primary-main" onClick={handleViewTimeline}></LinkButton>
         )}
         </div>
         </div>

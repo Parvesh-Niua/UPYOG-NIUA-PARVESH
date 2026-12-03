@@ -131,7 +131,7 @@ const Jurisdictions = ({ t, config, onSelect, userType, formData }) => {
           handleRemoveUnit={handleRemoveUnit}
         />
       ))}
-      <label onClick={handleAddUnit} className="link-label hrms-assignment-wrapper">
+      <label onClick={handleAddUnit} className="link-label" style={{ width: "12rem" }}>
         {t("HR_ADD_JURISDICTION")}
       </label>
     </div>
@@ -212,18 +212,18 @@ function Jurisdiction({
 
   };
   return (
-    <div key={jurisdiction?.keys} className="hrms-assignment-bottom-spacing">
-      <div className="hrms-assignment-top-spacing">
+    <div key={jurisdiction?.keys} className="mb-md">
+      <div className="p-md mt-sm border border-solid border-grey-bg">
         <LabelFieldPair>
-          <div className="label-field-pair hrms-search-fullwidth">
-            <h2 className="card-label card-label-smaller hrms-assignment-header">
+          <div className="label-field-pair" style={{ width: "100%" }}>
+            <h2 className="card-label card-label-smaller text-text-secondary">
               {t("HR_JURISDICTION")} {index + 1}
             </h2>
           </div>
           {jurisdictions.length > 1 ? (
             <div
               onClick={() => handleRemoveUnit(jurisdiction)}
-              className="hrms-assignment-clickable"
+              className="mb-md" style={{ padding: "5px", cursor: "pointer", textAlign: "right" }}
             >
               X
             </div>

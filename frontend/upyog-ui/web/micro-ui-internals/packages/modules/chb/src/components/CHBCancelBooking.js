@@ -77,22 +77,22 @@ const CHBCancelBooking = ({ t, closeModal, actionCancelLabel, actionCancelOnSubm
             isDisabled={!agree}
             formId="modal-action"
         >
-            <Card className="chb-booking-popup-card">
+            <Card style={{ boxShadow: "none" }}>
                 <form onSubmit={handleSubmit(onSubmit)}>
                 {isOnline && (
-                    <div className="chb-chbcancel-booking-bottom-spacing">
-                        <p className="chb-chbcancel-booking-bottom-spacing-2">
+                    <div style={{ marginBottom: "20px" }}>
+                        <p className="text-text-secondary text-md" style={{ marginBottom: "12px", lineHeight: "1.5" }}>
                             {t("CHB_ONLINE_PAYMENT_CANCEL_MSG", "Refund will be initiated to your account since the payment was done online. Cancellation charges may apply as per policy.")}
                         </p>
-                        <div className="chb-chbcancel-booking-bottom-spacing-3">
-                            <label className="chb-chbcancel-booking-bottom-spacing-4">
+                        <div className="mb-md">
+                            <label className="mb-sm text-md font-bold block">
                                 {t("CHB_CANCEL_REASON_LABEL", "Why do you want to cancel?")} <span className="check-page-link-button">*</span>
                             </label>
                             <TextArea
                                 name="cancelReason"
                                 inputRef={register({ required: true })}
                                 placeholder={t("CHB_CANCEL_REASON_PLACEHOLDER", "Enter reason for cancellation")}
-                                className="chb-chbcancel-booking-fullwidth"
+                                style={{ width: "100%", minHeight: "80px" }}
                             />
                         </div>
                     </div>
@@ -100,7 +100,7 @@ const CHBCancelBooking = ({ t, closeModal, actionCancelLabel, actionCancelOnSubm
                 <CheckBox
                     label={t("CHB_CONFIRM_CANCEL_BOOKING")}
                     onChange={setdeclarationhandler}
-                    className="chb-chbcancel-booking-wrapper"
+                    style={{ height: "auto" }}
                     />
                 </form>
             </Card>

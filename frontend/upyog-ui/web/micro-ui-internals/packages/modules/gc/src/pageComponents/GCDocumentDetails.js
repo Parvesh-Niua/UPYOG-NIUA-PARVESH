@@ -198,13 +198,14 @@ function GCSelectDocument({
     }, [file]);
 
     return (
-        <div className="gc-gcdocument-details-bottom-spacing">
+        <div className="mb-lg">
             {doc?.hasDropdown ? (
                 <LabelFieldPair>
                     <CardLabel className="card-label-smaller">{t("GC_" + (doc?.code.replaceAll(".", "_")))} {doc?.required ? <span className="check-page-link-button">*</span> : null}</CardLabel>
                     <Dropdown
-                        className={`form-field ${user?.type === "EMPLOYEE" ? "field-width--employee-50" : "field-width--full"}`}
+                        className="form-field"
                         selected={selectedDocument}
+                        style={{ width: user?.type === "EMPLOYEE" ? "50%" : "100%" }}
                         placeholder={"Select " + t("GC_" + (doc?.code.replaceAll(".", "_")))}
                         option={dropDownData}
                         select={handleGCSelectDocument}
@@ -227,7 +228,7 @@ function GCSelectDocument({
                         }}
                         id={id}
                         message={isUploading ? (
-                            <div className="gc-gcdocument-details-flex-row">
+                            <div className="flex items-center" style={{ gap: '8px' }}>
                                 <LoadingSpinner />
                                 <span>Uploading...</span>
                             </div>

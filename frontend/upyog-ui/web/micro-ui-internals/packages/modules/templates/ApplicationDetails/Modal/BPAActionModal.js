@@ -5,7 +5,7 @@ import { configBPAApproverApplication } from "../config";
 import * as predefinedConfig from "../config";
 
 const Heading = (props) => {
-  return <h1 className="heading-m BPAheading-m tmpl-bpaaction-modal-header">{props.label}</h1>;
+  return <h1 style={{marginLeft:"22px"}} className="heading-m BPAheading-m">{props.label}</h1>;
 };
 
 const Close = () => (
@@ -84,47 +84,29 @@ const ActionModal = ({ t, action, tenantId, state, id, closeModal, submitAction,
   const getInspectionDocs = (docs) => {
     let refinedDocs = [];
     docs && docs.map((doc,ind) => {
-      let docType = doc.documentType || "";
-      let formattedType = docType;
-      if (formattedType.includes(".")) {
-        const parts = formattedType.split(".");
-        if (parts.length === 2) {
-          formattedType = `${parts[0]}.${parts[1]}.${parts[1]}`;
-        }
-      } else if (formattedType.includes("_")) {
-        const parts = formattedType.split("_");
-        if (parts.length === 2) {
-          formattedType = `${parts[0]}.${parts[1]}.${parts[1]}`;
-        } else if (parts.length >= 3) {
-          formattedType = `${parts[0]}.${parts[1]}.${parts[2]}`;
-        }
-      }
       refinedDocs.push({
-        "documentType": formattedType,
-        "fileStoreId": doc.fileStoreId,
-        "fileStore": doc.fileStoreId,
-        "fileName": doc.fileName || "",
+        "documentType":(doc.documentType+"_"+doc.documentType.split("_")[1]).replaceAll("_","."),
+        "fileStoreId":doc.fileStoreId,
+        "fileStore":doc.fileStoreId,
+        "fileName":"",
         "dropDownValues": {
-          "value": formattedType,
-        }
-      });
-    });
+          "value": (doc.documentType+"_"+doc.documentType.split("_")[1]).replaceAll("_","."),
+      }
+      })
+    })
     return refinedDocs;
   }
 
   const getQuestion = (data) => {
-    if (Array.isArray(data?.questions) && data.questions.length > 0 && !data.questionLength) {
-      return data.questions;
-    }
     let refinedQues = [];
     var i;
     for(i=0; i<data?.questionLength; i++)
     {
       refinedQues.push({
         "remarks": data[`Remarks_${i}`],
-        "question": data?.questionList?.[i]?.question || data?.questionList?.[i],
+        "question": data?.questionList[i].question,
         "value": data?.[`question_${i}`]?.code,
-      });
+      })
     }
     return refinedQues;
   }
@@ -133,30 +115,22 @@ const ActionModal = ({ t, action, tenantId, state, id, closeModal, submitAction,
     let formdata = [], inspectionOb = [];
     
     if (data?.additionalDetails?.fieldinspection_pending?.length > 0) {
-      inspectionOb = data?.additionalDetails?.fieldinspection_pending;
+      inspectionOb = data?.additionalDetails?.fieldinspection_pending
     }
 
     if(data.status == "FIELDINSPECTION_INPROGRESS") {
-      try {
-        formdata = JSON.parse(sessionStorage.getItem("INSPECTION_DATA"));
-      } catch (e) {
-        formdata = [];
-      }
-      let currentFI = [];
+      formdata = JSON.parse(sessionStorage.getItem("INSPECTION_DATA"));
       formdata?.length > 0 && formdata.map((ob,ind) => {
-        currentFI.push({
-          docs: getInspectionDocs(ob.Documents || ob.docs),
+        inspectionOb.push({
+          docs: getInspectionDocs(ob.Documents),
           date: ob.InspectionDate,
           questions: getQuestion(ob),
           time: ob?.InspectionTime,
-        });
-      });
-      currentFI = currentFI.filter((ob) => ob.docs && ob.docs.length > 0);
-      if (currentFI.length > 0) {
-        inspectionOb = currentFI;
-      }
+        })
+      })
+      inspectionOb = inspectionOb.filter((ob) => ob.docs && ob.docs.length>0);
     } else {
-      sessionStorage.removeItem("INSPECTION_DATA");
+      sessionStorage.removeItem("INSPECTION_DATA")
     }
   
     let fieldinspection_pending = [ ...inspectionOb];
@@ -164,18 +138,13 @@ const ActionModal = ({ t, action, tenantId, state, id, closeModal, submitAction,
   }
 
   const getDocuments = (applicationData) => {
-    let documentsformdata = null;
-    try {
-      documentsformdata = JSON.parse(sessionStorage.getItem("BPA_DOCUMENTS"));
-    } catch (e) {}
+    let documentsformdata = JSON.parse(sessionStorage.getItem("BPA_DOCUMENTS"));
     let documentList = [];
-    if (Array.isArray(documentsformdata)) {
-      documentsformdata.map(doc => {
-        if(doc?.uploadedDocuments?.[0]?.values?.length > 0) documentList = [...documentList, ...doc?.uploadedDocuments?.[0]?.values];
-        if(doc?.newUploadedDocs?.length > 0) documentList = [...documentList, ...doc?.newUploadedDocs];
-      });
-    }
-    return documentList.length > 0 ? documentList : applicationData?.documents || [];
+    documentsformdata.map(doc => {
+      if(doc?.uploadedDocuments?.[0]?.values?.length > 0) documentList = [...documentList, ...doc?.uploadedDocuments?.[0]?.values];
+      if(doc?.newUploadedDocs?.length > 0) documentList = [...documentList, ...doc?.newUploadedDocs]
+    });
+    return documentList;
   }
 
   const getPendingApprovals = () => {

@@ -85,7 +85,7 @@ const TLCaption = ({ data, comments }) => {
       {comments?.map( e => 
         <div className="TLComments">
           <h3>{t("WF_COMMON_COMMENTS")}</h3>
-          <p className="pgrai-wfcaption-wrapper">{e}</p>
+          <p style={{overflowX:"scroll"}}>{e}</p>
         </div>
       )}
     </div>
@@ -436,7 +436,7 @@ export const ComplaintDetails = (props) => {
       {comment ? <div>{comment?.map( e => 
         <div className="TLComments">
           <h3>{t("WF_COMMON_COMMENTS")}</h3>
-          <p className="pgrai-wfcaption-wrapper">{e}</p>
+          <p style={{overflowX:"scroll"}}>{e}</p>
         </div>
       )}</div> : null}
       {checkpoint.status !== "COMPLAINT_FILED" && thumbnailsToShow?.thumbs?.length > 0 ? <div className="TLComments">
@@ -451,11 +451,11 @@ export const ComplaintDetails = (props) => {
   return (
     <React.Fragment>
       <Card>
-        <div className="pgrai-complaint-details-flex-row">
+        <div className="flex justify-between items-center">
         <CardSubHeader>{t(`CS_HEADER_COMPLAINT_SUMMARY`)}</CardSubHeader>
-        <LinkButton label={t("VIEW_TIMELINE")} className="pgrai-complaint-details-action-btn" onClick={handleViewTimeline}></LinkButton>
+        <LinkButton label={t("VIEW_TIMELINE")} className="text-primary-main" style={{ marginLeft:'auto' }} onClick={handleViewTimeline}></LinkButton>
         </div>
-        {/* <CardLabel className="custom-style">{t(`CS_COMPLAINT_DETAILS_COMPLAINT_DETAILS`)}</CardLabel> */}
+        {/* <CardLabel className="font-bold">{t(`CS_COMPLAINT_DETAILS_COMPLAINT_DETAILS`)}</CardLabel> */}
         {isLoading ? (
           <Loader />
         ) : (

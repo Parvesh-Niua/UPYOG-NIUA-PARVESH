@@ -344,7 +344,7 @@ const GCSpecifications = ({ t, config, onSelect, formData, renewApplication }) =
                     {isAdditional && (
                         <>
                             <CardLabel>{t("GC_CALCULATION_TYPE")}</CardLabel>
-                            <div className="gc-gcspecifications-flex-container">
+                            <div className="mb-md flex" style={{ gap: "16px" }}>
                                 <CheckBox
                                     label={t("GC_FIXED")}
                                     checked={isbulkgeneration}

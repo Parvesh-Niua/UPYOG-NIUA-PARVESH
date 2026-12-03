@@ -115,10 +115,10 @@ const TreePruningRequestDetails = ({ t, config, onSelect, userType, formData }) 
         <CardLabel>
           {t("UPLOAD_THE_SITE_PHOTOGRAPH")} <span className="check-page-link-button">*</span>
         </CardLabel>
-        <div className="margin-bottom-16" style={inputStyles}>
+        <div className="mb-md" style={{ ...inputStyles }}>
           <UploadFile id="supportingDocument" onUpload={e => handleFileUpload(e, setSupportingDocumentFile)} onDelete={() => {
           setSupportingDocumentFile(null);
-        }} message={isUploading ? <div className="wt-tree-pruning-request-details-row-center-flex">
+        }} message={isUploading ? <div className="wt-auto-30">
                 <LoadingSpinner />
                 <span>Uploading...</span>
               </div> : supportingDocumentFile ? "1 File Uploaded" : "No File Uploaded"} textStyles={{

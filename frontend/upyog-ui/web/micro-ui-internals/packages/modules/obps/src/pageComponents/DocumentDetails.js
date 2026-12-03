@@ -69,7 +69,7 @@ const DocumentDetails = ({ t, config, onSelect, userType, formData, setError: se
                 >
                     {bpaTaxDocuments?.map((document, index) => {
                         return (
-                            <div className="obps-document-details-bottom-spacing">
+                            <div className="bg-grey-light border border-solid border-border p-sm rounded-sm" style={{ maxWidth:"600px", minWidth: "280px", marginBottom:"15px", paddingTop:"15px" }}>
                             <SelectDocument
                                 key={index}
                                 document={document}
@@ -258,7 +258,7 @@ const SelectDocument = React.memo(function MyComponent({
     },[formData])
 
     return (
-        <div /* className="custom-style" */>
+        <div /* className="mb-lg" */>
            <CardLabel>
                 {doc?.required ? (
                     <React.Fragment>
@@ -287,7 +287,7 @@ const SelectDocument = React.memo(function MyComponent({
                 allowedMaxSizeInMB={5}
                 acceptFiles= "image/*, .pdf, .png, .jpeg, .jpg"
             /> 
-            <div className="obps-document-details-top-spacing-2">{t("CS_FILE_SIZE_RESTRICTIONS")}</div>
+            <div className="text-xs" style={{ marginTop:"10px" }}>{t("CS_FILE_SIZE_RESTRICTIONS")}</div>
         {doc?.uploadedDocuments?.length && <DocumentsPreview isSendBackFlow={true} documents={doc?.uploadedDocuments} />}
         </div>
     );

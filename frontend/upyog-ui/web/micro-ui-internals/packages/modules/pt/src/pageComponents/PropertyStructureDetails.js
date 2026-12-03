@@ -190,9 +190,9 @@ const PropertyStructureDetails = ({
     <FormStep config={(config.texts.header = getheader(), config)} onSelect={goNext} onSkip={onSkip} t={t} isDisabled={!fields.structureType || !fields.ageOfProperty}>
         
           <div key={`unique`}>
-            <div className="pt-property-structure-details-mt-sm">
+            <div className="pt-auto-73">
               {/* <LinkButton
-                label={<DeleteIcon fill={!(fields.length === 1) ? "#494848" : "#FAFAFA"} />}
+                label={<DeleteIcon fill={!(fields.length === 1) ? "#494848" : "var(--grey-light)"} />}
                 onClick={(e) => handleRemove(index)}
                /> */}
               {formData?.PropertyType?.code === "VACANT" ? <div>

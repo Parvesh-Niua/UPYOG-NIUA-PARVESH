@@ -31,23 +31,23 @@ const StakeholderDocsRequired = ({ onSelect, onSkip, config }) => {
       {/* <div style={isopenlink?{marginTop:"60px", width:isCitizenUrl?"100%":"70%", marginLeft:"auto",marginRight:"auto"}:{}}> */}
       <Card>
         <CardHeader>{t(`BPA_NEW_BUILDING_HEADER`)}</CardHeader>
-        {/* <CitizenInfoLabel className="custom-style" textStyle={{color:"#0B0C0C"}} text={t(`BPA_DOCS_REQUIRED_TIME`)} showInfo={false} /> */}
-        <CardText className="obps-docs-required-card">{t(`BPA_NEW_BUILDING_PERMIT_DESCRIPTION`)}</CardText>
+        {/* <CitizenInfoLabel className="text-center" style={{ margin:"0px" }} textStyle={{color:"var(--text-primary)"}} text={t(`BPA_DOCS_REQUIRED_TIME`)} showInfo={false} /> */}
+        <CardText className="text-text-primary text-md font-regular" style={{ marginTop: "12px", lineHeight: "24px" }}>{t(`BPA_NEW_BUILDING_PERMIT_DESCRIPTION`)}</CardText>
         {isLoading ?
           <Loader /> :
           <Fragment>
             {data?.StakeholderRegistraition?.TradeTypetoRoleMapping?.[0]?.docTypes?.map((doc, index) => (
               <div>
-                <div className="obps-docs-required-bottom-spacing" key={index}>
-                  <div className="obps-docs-required-flex-container">
-                    <div className="obps-pre-approved-docs-required-wrapper">{`${index + 1}.`}&nbsp;</div>
+                <div className="mb-sm font-bold" key={index}>
+                  <div className="flex">
+                    <div style={{ minWidth: "20px" }}>{`${index + 1}.`}&nbsp;</div>
                     <div>{` ${t(`BPAREG_HEADER_${doc?.code.replace('.', '_')}`)}`}</div>
                   </div>
                 </div>
-                <div className="obps-docs-required-bottom-spacing-2">
-                  <div className="obps-docs-required-flex-container">
-                    <div className="obps-pre-approved-docs-required-wrapper"></div>
-                    {doc?.info ? <div className="obps-pre-approved-docs-required-text-style">{`${t(doc?.info.replace('.', '_'))}`}</div> : null}
+                <div className="mb-md">
+                  <div className="flex">
+                    <div style={{ minWidth: "20px" }}></div>
+                    {doc?.info ? <div className="text-text-secondary text-md">{`${t(doc?.info.replace('.', '_'))}`}</div> : null}
                   </div>
                 </div>
               </div>

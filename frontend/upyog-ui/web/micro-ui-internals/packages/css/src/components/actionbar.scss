@@ -1,97 +1,59 @@
 .action-bar-wrap {
-  box-shadow: 0 -4px 16px rgba(32, 24, 44, 0.08) !important;
-  position: fixed !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  height: 64px !important;
-  background: #ffffff !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  padding: 0 24px !important;
-  box-sizing: border-box !important;
-  z-index: 999 !important;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.16);
+  max-width: 480px;
+  z-index: 100;
 
-  .submit-bar,
-  .submit-bar-disabled,
-  button[type="submit"] {
-    height: 42px !important;
-    min-width: 160px !important;
-    width: auto !important;
-    border-radius: 8px !important;
-    font-size: 14px !important;
-    font-weight: 600 !important;
-    padding: 0 24px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border: none !important;
-    cursor: pointer !important;
-    transition: all 0.2s ease !important;
+  @apply left-0 bottom-0 w-full bg-white py-sm px-sm fixed text-right;
 
-    header {
-      font-size: 14px !important;
-      font-weight: 600 !important;
-      color: #ffffff !important;
-      line-height: normal !important;
-      height: auto !important;
-    }
+  div {
+    @apply w-full;
   }
-
-  .submit-bar {
-    background: linear-gradient(90deg, #6A4A91 0%, #3E285F 100%) !important;
-    color: #ffffff !important;
-    box-shadow: 0 4px 12px rgba(106, 74, 145, 0.3) !important;
-
-    &:hover {
-      box-shadow: 0 6px 18px rgba(106, 74, 145, 0.4) !important;
-      transform: translateY(-1px);
+  .menu-wrap {
+    @apply absolute bg-white text-left mb-xs z-30 cursor-pointer;
+    bottom: 45px;
+    box-shadow: 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12), 0 5px 5px -3px rgba(0, 0, 0, 0.2);
+    width: calc(100% - var(--spacing-md));
+    right: var(--spacing-sm);
+  
+    div {
+      @apply h-12 pl-sm py-md text-body-l text-text-primary;
+  
+      &:hover {
+        @apply bg-grey-mid w-full;
+      }
     }
-  }
-
-  .submit-bar-disabled {
-    background: #94a3b8 !important;
-    opacity: 0.6 !important;
-    cursor: not-allowed !important;
-    box-shadow: none !important;
-    transform: none !important;
   }
 }
 
 @screen dt {
   .action-bar-wrap {
-    left: 240px !important;
-    width: calc(100vw - 240px) !important;
-    padding: 0 36px !important;
-    transition: left 0.3s ease, width 0.3s ease !important;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.16);
+    left: 0;
+    max-width: none;
+    z-index: 999;
+
+    @apply fixed bottom-0 bg-white py-sm pr-lg text-right;
+
+    div {
+      width: calc(100% - var(--spacing-md));
+    }
 
     .menu-wrap {
       bottom: 45px;
       top: unset;
-      box-shadow: 0 10px 30px rgba(32, 24, 44, 0.12);
-      border-radius: 8px;
-      border: 1px solid #e2d9f3;
+      box-shadow: 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12), 0 5px 5px -3px rgba(0, 0, 0, 0.2);
       @apply absolute h-auto bg-white text-left mb-xs z-30;
       width: 240px;
-      right: 24px;
+      right: var(--spacing-lg);
   
       div {
         @apply h-12 pl-sm py-md text-body-l text-text-primary;
   
         &:hover {
-          background: #faf8fd;
-          color: #6A4A91;
+          @apply bg-grey-mid w-full;
         }
       }
     }
-  }
-
-  .SideBarStatic--collapsed ~ .main .action-bar-wrap,
-  .navbar-expanded ~ .employee-app-wrapper .action-bar-wrap {
-    left: 80px !important;
-    width: calc(100vw - 80px) !important;
   }
 }
 
@@ -102,7 +64,7 @@
   }
   .menu-wrap {
     @apply absolute bg-white text-left mb-xs z-30 cursor-pointer;
-    box-shadow: rgba(0, 0, 0, 0.14) 0 8px 10px 1px, rgba(0, 0, 0, 0.12) 0 3px 14px 2px, rgba(0, 0, 0, 0.2) 0 5px 5px -3px;
+    box-shadow: 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12), 0 5px 5px -3px rgba(0, 0, 0, 0.2);
     width: 160px;
     right: 60px;
   
@@ -116,7 +78,7 @@
   }
 
   .search-add {
-    padding: 12px 16px;
+    padding: 12px var(--spacing-md);
     color: rgb(244, 119, 56);
     display: flex;
     cursor: pointer;

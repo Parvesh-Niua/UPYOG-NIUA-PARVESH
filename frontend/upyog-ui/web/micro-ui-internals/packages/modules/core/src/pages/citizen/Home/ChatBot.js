@@ -99,10 +99,10 @@ function ChatBot() {
 
 
   return (
-    <div className="chatbot-root">
+    <div style={{ textAlign: "start" }}>
       {!isOpen && (
         <button
-          className="chatbot-toggle-btn"
+          className="text-md cursor-pointer flex items-center justify-center" style={{ position: "fixed", bottom: "30px", right: "20px", padding: "10px", backgroundColor: "#162f6a", color: "white", border: "none", borderRadius: "50%", width: "60px", height: "60px", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)" }}
           onClick={toggleChatbot}
         >
           <svg xmlns="
@@ -113,12 +113,15 @@ function ChatBot() {
         </button>
       )}
       {isOpen && (
-        <div className="chatbot-window">
-          <div className="chatbot-header">
+        <div
+          className="bg-white rounded-md flex" style={{ position: "fixed", bottom: "20px", right: "20px", width: "400px", maxHeight: "400px", height: "500px", boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)", flexDirection: "column", overflow: "hidden" }}
+        >
+          <div
+            className="flex justify-between items-center" style={{ backgroundColor: "#162f6a", color: "white", padding: "10px" }}
+          >
             <span>Connect With Us</span>
             <button
-              onClick={handleChatbotClose}
-              className="chatbot-close-btn"
+              onClick={handleChatbotClose} className="cursor-pointer" style={{ background: "none", border: "none", color: "white" }}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -135,14 +138,30 @@ function ChatBot() {
               </svg>
             </button>
           </div>
-          <div className="chatbot-body">
+          <div
+            style={{
+              flex: 1,
+              padding: "10px",
+              overflowY: "auto",
+              backgroundColor: "#f1f1f1",
+            }}
+          >
             {messages.map((message, index) => (
               <div
-                key={index}
-                className={`chatbot-msg-row ${message.sender === "user" ? "chatbot-msg-row--user" : "chatbot-msg-row--bot"}`}
+                key={index} className="flex" style={{ justifyContent:
+                    message.sender === "user" ? "flex-end" : "flex-start", marginBottom: "10px" }}
               >
                 <div
-                  className={`chatbot-bubble ${message.sender === "user" ? "chatbot-bubble--user" : "chatbot-bubble--bot"}`}
+                  style={{
+                    maxWidth: "70%",
+                    padding: "10px",
+                    borderRadius: "10px",
+                    backgroundColor:
+                      message.sender === "user" ? "#162f6a" : "#e4e6eb",
+                    color: message.sender === "user" ? "white" : "black",
+                    whiteSpace: "pre-wrap",
+                    wordWrap: "break-word",
+                  }}
                 >
                   <div
                     dangerouslySetInnerHTML={{
@@ -157,8 +176,19 @@ function ChatBot() {
             - Uses CSS modules for styling
             - Appears in same style as bot messages for consistency */}
             {isLoading && (
-              <div className="chatbot-msg-row chatbot-msg-row--bot">
-                <div className="chatbot-bubble chatbot-bubble--bot">
+              <div className="flex justify-start" style={{ marginBottom: "10px" }}>
+                <div
+                  style={{
+                    maxWidth: "70%",
+                    padding: "10px",
+                    borderRadius: "10px",
+                    backgroundColor: "#e4e6eb",
+                    color: "black",
+                  }}
+                >{/**
+                Each span tag represents one of the three animated dots (...) in the loading indicator. 
+                We use three separate spans because each dot needs to animate independently to 
+                create that nice wave-like motion effect. */}
                   <div className="typing_indicator">
                     <span></span>
                     <span></span>
@@ -173,7 +203,9 @@ function ChatBot() {
             - Placed at bottom of message container */}
             <div ref={messagesEndRef} />
           </div>
-          <div className="chatbot-footer">
+          <div
+            className="flex" style={{ padding: "10px", borderTop: "1px solid #ddd" }}
+          >
             <input
               type="text"
               value={input}
@@ -184,11 +216,16 @@ function ChatBot() {
                 }
               }}
               placeholder="Type your message..."
-              className="chatbot-input"
+              style={{
+                flex: 1,
+                padding: "10px",
+                borderRadius: "20px",
+                border: "1px solid #ddd",
+                outline: "none",
+              }}
             />
             <button
-              onClick={handleMessageSend}
-              className="chatbot-send-btn"
+              onClick={handleMessageSend} className="cursor-pointer flex items-center justify-center" style={{ marginLeft: "10px", padding: "15px", backgroundColor: "#162f6a", color: "white", border: "none", borderRadius: "50%" }}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

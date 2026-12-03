@@ -155,12 +155,12 @@ const GeoLocationWithDigipin = ({
           value={value}
           placeholder="Select Location"
           onChange={handleInputChange}
-          className="location-input wt-tree-pruning-request-details-input-flex-1"
+          className="location-input wt-auto-28"
         />
 
         {/* Location icon button — triggers GPS fetch on click */}
         <div
-          className="butt-icon wt-tree-pruning-request-details-icon-action"
+          className="butt-icon wt-auto-29"
           onClick={fetchCurrentLocation}
         >
           <LocationIcon className="fill-path-primary-main" />

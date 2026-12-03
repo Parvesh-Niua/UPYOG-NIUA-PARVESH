@@ -48,11 +48,11 @@ const DownloadBillInbox = () => {
       return <Loader />;
     } else {
       return data?.[0]?.display ? (
-        <Card className="bills-application-citizen-card-card">
+        <Card style={{ marginTop: 20 }}>
           {t(data?.[0]?.display)
             .split("\\n")
             .map((text, index) => (
-              <p key={index} className="bills-application-citizen-card-centered">
+              <p key={index} className="text-center">
                 {text}
               </p>
             ))}

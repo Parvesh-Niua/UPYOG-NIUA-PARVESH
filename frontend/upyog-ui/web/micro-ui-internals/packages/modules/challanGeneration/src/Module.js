@@ -50,11 +50,11 @@ export const ChallanGenerationModule = ({ stateCode, userType, tenants }) => {
 export const ChallanReducers = getRootReducer;
 
 const componentsToRegister = {
-  ChallanConsumerDetails: ConsumerDetails,
-  ChallanServiceDetails: ServiceDetails,
+  ConsumerDetails,
+  ServiceDetails,
   ChallanGenerationCard,
   ChallanGenerationModule,
-  ChallanGenerationEmployeeChallan: EmployeeChallan,
+  MCollectEmployeeChallan: EmployeeChallan,
   SearchReceipt,
   SearchChallan,
   MCOLLECT_INBOX_FILTER: (props) => <InboxFilter {...props} />,

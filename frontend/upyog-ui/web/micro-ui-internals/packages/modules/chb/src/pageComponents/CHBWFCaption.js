@@ -47,7 +47,7 @@ const CHBWFCaption = ({ data,OpenImage }) => {
       {data?.wfComment ? <div>{data?.wfComment?.map( e => 
       <div className="TLComments">
         <h3>{t("WF_COMMON_COMMENTS")}</h3>
-        <p className="chb-chbwfcaption-wrapper">{e}</p>
+        <p style={{overflowX:"scroll"}}>{e}</p>
       </div>
       )}</div> : null}
       {data?.thumbnailsToShow?.thumbs?.length > 0 ? <div className="TLComments">

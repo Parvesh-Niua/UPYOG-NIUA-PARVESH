@@ -100,7 +100,7 @@ export const ApplicationTimeline = (props) => {
     switch (nextAction?.action) {
       case "PAY":
         return (
-          <div className="fsm-application-timeline-top-spacing">
+          <div className="mt-lg">
             <Link
               to={{
                 pathname: `/upyog-ui/citizen/payment/my-bills/FSM.TRIP_CHARGES/${props.id}/`,
@@ -114,7 +114,7 @@ export const ApplicationTimeline = (props) => {
         );
       case "SUBMIT_FEEDBACK":
         return (
-          <div className="fsm-application-timeline-top-spacing">
+          <div className="mt-lg">
             <Link to={`${APPLICATION_PATH}/citizen/fsm/rate/${props.id}`}>
               <SubmitBar label={t("CS_APPLICATION_DETAILS_RATE")} />
             </Link>
@@ -147,7 +147,7 @@ export const ApplicationTimeline = (props) => {
       {!isLoading && (
         <Fragment>
           {data?.timeline?.length > 0 && (
-            <CardSectionHeader className="fsm-application-timeline-header">
+            <CardSectionHeader className="mb-md mt-xl">
               {t("CS_APPLICATION_DETAILS_APPLICATION_TIMELINE")}
             </CardSectionHeader>
           )}

@@ -25,7 +25,7 @@ const Status = ({ onAssignmentChange, searchParams, businessServices, statusMap,
 
   return userRoleStates?.filter((e) => !e.isTerminateState).length ? (
     <div className="status-container">
-      <div className="filter-label ptr-new-inbox-filter-text-style">
+      <div className="filter-label font-regular">
         {t("ES_INBOX_STATUS")}
       </div>
       {userRoleStates

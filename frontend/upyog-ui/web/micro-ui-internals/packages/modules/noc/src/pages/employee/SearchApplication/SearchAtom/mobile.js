@@ -102,11 +102,11 @@ const SearchApplicationMobileView = ({ SearchFormFieldsComponent, propsMobileInb
             </PopUp>
         ) : null}
         {data?.[0]?.display ? (
-            <Card className="noc-fire-noc-desktop-inbox-card">
+            <Card style={{ marginTop: 20 }}>
             {t(data?.[0]?.display)
                 .split("\\n")
                 .map((text, index) => (
-                <p key={index} className="noc-fire-noc-desktop-inbox-centered">
+                <p key={index} className="text-center">
                     {text}
                 </p>
                 ))}

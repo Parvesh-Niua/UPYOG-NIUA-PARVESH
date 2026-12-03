@@ -151,14 +151,14 @@ const TLAcknowledgement = ({ data, onSuccess, onUpdateSuccess }) => {
           label={
             <div className="response-download-button">
               <span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#a82227">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="var(--primary-main)">
                   <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
                 </svg>
               </span>
               <span className="download-button">{t("TL_DOWNLOAD_ACK_FORM")}</span>
             </div>
           }
-          //className="custom-style"
+          //style={{ width: "100px" }}
           onClick={handleDownloadPdf}
         />)}
       {mutation2?.data?.Licenses[0]?.status === "PENDINGPAYMENT" && <Link to={{

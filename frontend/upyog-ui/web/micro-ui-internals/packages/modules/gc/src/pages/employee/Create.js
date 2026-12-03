@@ -160,10 +160,10 @@ const CreateApplication = () => {
 
   return (
     <React.Fragment>
-      <div className="gc-create-bottom-spacing">
+      <div style={{ marginLeft: "15px", marginBottom: "20px" }}>
         <Timeline config={config} />
       </div>
-      <div className="gc-create-container-padding">
+      <div style={{ padding: "0 15px" }}>
         <Routes>
           {config.map((routeObj, index) => {
             const { component, texts, inputs, key, additionaFields } = routeObj;

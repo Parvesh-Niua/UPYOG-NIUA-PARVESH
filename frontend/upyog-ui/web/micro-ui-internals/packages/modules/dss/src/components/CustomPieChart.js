@@ -5,7 +5,7 @@ import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from "recha
 import FilterContext from "./FilterContext";
 import NoData from "./NoData";
 // ["#048BD0", "#FBC02D", "#8E29BF","#EA8A3B","#0BABDE","#6E8459"]
-const COLORS = ["#048BD0", "#FBC02D", "#8E29BF", "#EA8A3B", "#0BABDE", "#6E8459", "#D4351C", "#0CF7E4", "#F80BF4", "#22F80B"];
+const COLORS = ["#048BD0", "#FBC02D", "#8E29BF", "#EA8A3B", "#0BABDE", "#6E8459", "var(--error)", "#0CF7E4", "#F80BF4", "#22F80B"];
 const mobileView = innerWidth <= 640;
 
 const CustomPieChart = ({ dataKey = "value", data, setChartDenomination, moduleCode }) => {
@@ -56,7 +56,7 @@ const CustomPieChart = ({ dataKey = "value", data, setChartDenomination, moduleC
   }, [chartData])
 
   const renderLegend = (value) => (
-    <span className="dss-custom-area-chart-text-style">{t(`COMMON_MASTERS_${value && Digit.Utils.locale.getTransformedLocale(value)}`)}</span>
+    <span className="text-text-secondary text-sm">{t(`COMMON_MASTERS_${value && Digit.Utils.locale.getTransformedLocale(value)}`)}</span>
   );
 
   const renderCustomLabel = (args) => {
@@ -71,7 +71,7 @@ const CustomPieChart = ({ dataKey = "value", data, setChartDenomination, moduleC
           cy={cy}
           percent={percent}
           name={name}
-          fill="#505A5F"
+          fill="var(--text-secondary)"
           alignmentBaseline="middle"
           className="recharts-pie-label-text"
           fontSize="14px"
@@ -91,7 +91,7 @@ const CustomPieChart = ({ dataKey = "value", data, setChartDenomination, moduleC
         cy={cy}
         percent={percent}
         name={name}
-        fill="#505A5F"
+        fill="var(--text-secondary)"
         alignmentBaseline="middle"
         className="recharts-pie-label-text"
         fontSize="14px"
@@ -105,7 +105,13 @@ const CustomPieChart = ({ dataKey = "value", data, setChartDenomination, moduleC
   const renderTooltip = ({ payload, label }) => {
     return (
       <div
-        className="dss-custom-area-chart-container-padding"
+        style={{
+          margin: "0px",
+          padding: "10px",
+          backgroundColor: "rgb(255, 255, 255)",
+          border: "1px solid rgb(204, 204, 204)",
+          whiteSpace: "nowrap",
+        }}
       >
         <p className="recharts-tooltip-label">{`${t(
           `COMMON_MASTERS_${payload?.[0]?.name && Digit.Utils.locale.getTransformedLocale(payload?.[0]?.name)}`
@@ -153,11 +159,11 @@ const CustomPieChart = ({ dataKey = "value", data, setChartDenomination, moduleC
   }, [id]);
   const CustomLegend=({payload, totalValue})=>{
     return (
-      <div className="dss-custom-pie-chart-flex-container">
+      <div className="flex" style={{ flexWrap:"wrap" }}>
         {payload.map((entry, index)=>(
-          <div key={`legend-${index}`} className="dss-custom-pie-chart-flex-row">
-            <div style={entry?.color ? { backgroundColor: entry.color } : undefined} className="dss-pie-legend-box"/>
-            <span className="dss-custom-pie-chart-spacing">
+          <div key={`legend-${index}`} className="flex items-center" style={{ marginBottom: "5px", width:"50%" }}>
+            <div style={{width: 10, height:10, backgroundColor: entry.color, marginRight: 5}}/>
+            <span style={{fontSize: 14, color: '#505ASF', marginRight: 10}}>
               {`${entry.value}:${(entry?.payload?.percent  * 100).toFixed(1)}% (${Digit.Utils.dss.formatter(entry?.payload?.value, entry?.payload?.payload?.symbol, value?.denomination, true, t)} )`}
             </span>
             </div>
@@ -171,17 +177,17 @@ const CustomPieChart = ({ dataKey = "value", data, setChartDenomination, moduleC
   return (
     <Fragment>
       {id === "deathByCategory" && ( //|| id === "nssNumberOfDeathsByCategory") && (
-        <span className={`${"dss-pie-subheader"} dss-custom-pie-chart-wrapper`}>
+        <span className={"dss-pie-subheader"} style={{ position: "sticky", left: 0 }}>
           {t("DSS_CMN_PIE_INFO")}
         </span>
       )}
       {isPieClicked && (
         <div>
-          <div className="tag-container dss-custom-pie-chart-bottom-spacing">
-            <span className="dss-custom-pie-chart-top-spacing">{t("DSS_FILTERS_APPLIED")}: </span>
+          <div className="tag-container" style={{ marginBottom: "unset" }}>
+            <span style={{ marginTop: "20px" }}>{t("DSS_FILTERS_APPLIED")}: </span>
             <RemoveableTag key={id} text={`${t("COMMON_MASTERS_" + Digit.Utils.locale.getTransformedLocale(pieSelected))}`} onClick={removeFilter} />
           </div>
-          {/* <div className="tag-container" className="custom-style">
+          {/* <div className="tag-container" style={{marginBottom:"unset"}}>
             <span >{t("DSS_FILTERS_APPLIED")}: </span>
             <RemoveableTag extraStyles={{tagStyles:{ marginTop: "unset" }}} key={id} text={`${t("COMMON_MASTERS_" + Digit.Utils.locale.getTransformedLocale(pieSelected))}`} onClick={removeFilter} />
           </div> */}
@@ -197,7 +203,7 @@ const CustomPieChart = ({ dataKey = "value", data, setChartDenomination, moduleC
               dataKey={dataKey}
               cx="50%"
               cy="50%"
-              className={response?.responseData?.drillDownChartId !== "none" ? "cursor-pointer" : "cursor-default"}
+              style={{ cursor: response?.responseData?.drillDownChartId !== "none" ? "pointer" : "default" }}
               innerRadius={checkChartID(id) && !mobileView ? 90 : 70} ///Charts in rows(which contains 2 charts) are little bigger in size than charts in rows(which contains 3 charts) charts
               outerRadius={checkChartID(id) && !mobileView ? 110 : 90}
               margin={{ top: isPieClicked ? 0 : 5 }}
@@ -220,7 +226,7 @@ const CustomPieChart = ({ dataKey = "value", data, setChartDenomination, moduleC
       )}
       {isPieClicked && (
         <div
-          className="dss-custom-pie-chart-centered"
+          className="text-center" style={{ marginTop: "-4%", position: "absolute", width: "30%" }}
         >
           {t(Digit.Utils.locale.getTransformedLocale(`${response?.responseData?.data?.[0]?.headerName}_${pieSelected}`))}
         </div>

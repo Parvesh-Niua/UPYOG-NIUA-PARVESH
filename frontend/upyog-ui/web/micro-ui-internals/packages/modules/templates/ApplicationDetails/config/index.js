@@ -17,7 +17,6 @@ import { configCHBApproverApplication } from "./CHBApproverApplication";
 import { configEWApproverApplication } from "./EWApproverApplication";
 import { configSVApproverApplication } from "./SVApproverApplication";
 import { configGCApproverApplication } from "./GCApproverApplication";
-import { configFireNocApproverApplication } from "./FireNocApproverApplication";
 
 
 
@@ -41,6 +40,5 @@ export {
   configEWApproverApplication,
   configSVApproverApplication,
   configGCApproverApplication,
-  configFireNocApproverApplication
 
 };

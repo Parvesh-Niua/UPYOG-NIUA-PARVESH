@@ -199,12 +199,12 @@ const DateRange = ({ values, onFilterChange, t }) => {
           <Calender className="cursorPointer" onClick={() => setIsModalOpen((prevState) => !prevState)} />
         </div>
         {isModalOpen && (
-          <div className="options-card dss-custom-date-range-wrapper">
+          <div className="options-card" style={{ overflow: "visible", width: "unset", maxWidth: "unset" }}>
             <DateRangePicker
               className="pickerShadow"
               focusedRange={focusedRange}
               ranges={[selectionRange]}
-              rangeColors={["#9E9E9E"]}
+              rangeColors={["var(--grey-dark)"]}
               onChange={handleSelect}
               onRangeFocusChange={setFocusedRange}
               retainEndDateOnFirstSelection={true}

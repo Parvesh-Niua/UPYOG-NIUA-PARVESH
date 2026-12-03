@@ -175,8 +175,8 @@ const OwnerForm = (_props) => {
 console.log('Comming From API:- ', comingDataFromAPI?.additionalDetails);
     return (
         <React.Fragment>
-            <div className="assetv2-asset-assign-bottom-spacing">
-                <div className="assetv2-asset-assign-top-spacing">
+            <div className="mb-md">
+                <div className="p-md mt-sm border border-solid border-grey-bg">
 
                     <React.Fragment>
                         {

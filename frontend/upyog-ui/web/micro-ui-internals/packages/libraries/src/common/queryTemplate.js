@@ -18,7 +18,7 @@ export const queryTemplate = ({
   const safeQueryFn = async (...args) => {
     const result = await queryFn(...args);
 
-    if (result === undefined || result === null) {
+    if (result === undefined) {
       throw new Error("Query function returned undefined.");
     }
 

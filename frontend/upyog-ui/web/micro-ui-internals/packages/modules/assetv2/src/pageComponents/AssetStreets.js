@@ -159,7 +159,7 @@ const setData=(config,data)=>{
             name="street"
             onChange={selectStreet}
             value={street}
-            className="assetv2-asset-streets-wrapper"
+            style={{width:"50%"}}
             errorStyle={true}
             autoFocus={focusIndex?.index == 1}
           />
@@ -171,7 +171,7 @@ const setData=(config,data)=>{
             optionKey="i18nKey"
             name="doorNo"
             onChange={selectDoorNo}
-            className="assetv2-asset-streets-wrapper"
+            style={{width:"50%"}}
             value={doorNo}
             errorStyle={false}
             autoFocus={focusIndex?.index == 1}
@@ -186,7 +186,7 @@ const setData=(config,data)=>{
             name="addressLine1"
             onChange={selectAddressLine1}
             value={addressLine1}
-            className="assetv2-asset-streets-wrapper"
+            style={{width:"50%"}}
             errorStyle={true}
             autoFocus={focusIndex?.index == 1}
           />
@@ -198,7 +198,7 @@ const setData=(config,data)=>{
             optionKey="i18nKey"
             name="addressLine2"
             onChange={selectAddressLine2}
-            className="assetv2-asset-streets-wrapper"
+            style={{width:"50%"}}
             value={addressLine2}
             errorStyle={false}
             autoFocus={focusIndex?.index == 1}
@@ -213,7 +213,7 @@ const setData=(config,data)=>{
             name="landmark"
             onChange={selectLandmark}
             value={landmark}
-            className="assetv2-asset-streets-wrapper"
+            style={{width:"50%"}}
             errorStyle={true}
             autoFocus={focusIndex?.index == 1}
           />
@@ -226,7 +226,7 @@ const setData=(config,data)=>{
               optionKey="i18nKey"
               name="latitude"
               onChange={selectLatitude}
-              className="assetv2-asset-streets-wrapper"
+              style={{ width: "50%" }}
               value={latitude}
               errorStyle={false}
               autoFocus={focusIndex?.index == 1}
@@ -239,7 +239,7 @@ const setData=(config,data)=>{
               name="longitude"
               onChange={selectLongitude}
               value={longitude}
-              className="assetv2-asset-streets-wrapper"
+              style={{ width: "50%" }}
               errorStyle={true}
               autoFocus={focusIndex?.index == 1}
             />

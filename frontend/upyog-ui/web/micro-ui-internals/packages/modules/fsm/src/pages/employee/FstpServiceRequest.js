@@ -165,7 +165,7 @@ const FstpServiceRequest = () => {
           onSort={handleSort}
           sortParams={sortParams}
         />
-        <span className="link fsm-fstp-service-request-spacing">
+        <span className="link" style={{ margin: "8px" }}>
           <Link
             to={{
               pathname: "/upyog-ui/employee/fsm/fstp/new-vehicle-entry/",
@@ -201,7 +201,7 @@ const FstpServiceRequest = () => {
           isPaginationRequired={false}
           searchParams={filterParam}
         />
-        <span className="link fsm-fstp-service-request-container-padding">
+        <span className="link" style={{ margin: "294px", padding: "2px" }}>
           <Link
             to={{
               pathname: "/upyog-ui/employee/fsm/fstp/new-vehicle-entry/",

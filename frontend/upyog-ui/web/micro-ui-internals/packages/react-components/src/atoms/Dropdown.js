@@ -77,7 +77,7 @@ const TextField = (props) => {
       autoFocus={props.autoFocus}
       placeholder={props.placeholder}
       autoComplete={"off"}
-      style={props.style}
+      style={{...props.style, zIndex: "auto"}}
     />
   );
 };
@@ -163,7 +163,7 @@ const Dropdown = (props) => {
   return (
     <div
       className={`${user_type === "employee" ? "employee-select-wrap" : "select-wrap"} ${props?.className ? props?.className : ""}`}
-      style={props?.style}
+      style={{ ...props.style }}
     >
       {hasCustomSelector && (
         <div className={props.showArrow ? "cp flex-right column-gap-5" : "cp"} onClick={dropdownSwitch}>
@@ -213,7 +213,7 @@ const Dropdown = (props) => {
           <div
             id="jk-dropdown-unique"
             className={`${hasCustomSelector ? "margin-top-10 display: table" : ""} options-card`}
-            style={props?.optionCardStyles}
+            style={{ ...props.optionCardStyles }}
             ref={optionRef}
           >
             {filteredOption &&
@@ -248,7 +248,8 @@ const Dropdown = (props) => {
           </div>
         ) : (
           <div
-            className="options-card options-card--scrollable" style={props?.optionCardStyles}
+            className="options-card"
+            style={{ ...props.optionCardStyles, overflow: "scroll", maxHeight: "350px" }}
             id="jk-dropdown-unique"
             ref={optionRef}
           >

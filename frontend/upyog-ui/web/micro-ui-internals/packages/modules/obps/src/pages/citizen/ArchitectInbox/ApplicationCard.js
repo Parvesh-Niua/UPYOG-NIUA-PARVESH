@@ -43,11 +43,11 @@ const ApplicationCard = ({
   }
   if (data?.length === 0) {
     result = (
-      <Card className="obps-index-card">
+      <Card style={{ marginTop: 20 }}>
         {t("BPA_NO_APPLICATION_PRESENT")
           .split("\\n")
           .map((text, index) => (
-            <p key={index} className="obps-index-centered">
+            <p key={index} className="text-center">
               {text}
             </p>
           ))}
@@ -117,7 +117,7 @@ const ApplicationCard = ({
           )}
           {type === "SORT" && (
             <div className="popup-module w-fullwidth">
-              {<SortBy type="mobile" sortParams={sortParams} onClose={handlePopupClose} onSort={onSort} />}
+              {<SortBy type="mobile" sortParams={sortParams} onClose={handlePopupClose} type="mobile" onSort={onSort} />}
             </div>
           )}
         </PopUp>

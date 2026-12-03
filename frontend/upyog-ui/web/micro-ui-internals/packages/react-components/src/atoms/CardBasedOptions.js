@@ -12,15 +12,15 @@ const Option = ({ name, Icon, onClick, className }) => {
 const CardBasedOptions = ({ header, sideOption, options, styles = {}, style={} }) => {
   return (
     <div className="CardBasedOptions" style={style}>
-       <div className="employeeCustomCard rc-card-based-options-fullwidth">
-            <h2 className="rc-card-based-options-header">{header}</h2>
+       <div className="employeeCustomCard flex font-bold" style={{ width: "100%", height: "80%", position: "relative", fontSize:"1.2rem" }}>
+            <h2 style={{width:"70%",padding:"20px",height:"fit-content",color:"white"}}>{header}</h2>
             {/* <p onClick={sideOption.onClick}></p> */}
             <button type="button" className="inboxButton" onClick={sideOption.onClick}>
             {sideOption.name}
                       </button>
             <div className="employee-card-banner">
-          <div className="body rc-card-based-options-container-padding">
-          <div className="mainContent citizenAllServiceGrid rc-card-based-options-flex-container">
+          <div className="body" style={{ margin: "0px", padding: "0px",height:"100%" }}>
+          <div className="mainContent citizenAllServiceGrid flex">
             {options.map( (props, index) => 
                 <Option key={index} {...props} />
             )}

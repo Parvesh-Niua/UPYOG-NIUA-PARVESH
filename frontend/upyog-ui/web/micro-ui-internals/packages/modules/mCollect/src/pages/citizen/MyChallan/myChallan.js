@@ -69,10 +69,10 @@ const MyChallanResult = ({ template, header, actionButtonLabel }) => {
   if (result?.isLoading) return <Loader />;
 
   return (
-    <div className="mc-my-challan-top-spacing">
+    <div className="mt-md">
       <div >
         {header && (
-          <Header className="mc-my-challan-header">
+          <Header style={{ marginLeft: "8px" }}>
             {t(header)} ({searchResults?.length})
           </Header>
         )}
@@ -81,7 +81,7 @@ const MyChallanResult = ({ template, header, actionButtonLabel }) => {
         </div>
       </div>
 
-      <div className="mc-my-challan-top-spacing-2">
+      <div className="mt-md" style={{ marginLeft: "16px", marginBottom: "46px" }}>
         <p>{t("UC_NOT_ABLE_TO_FIND_BILL_MSG")} </p>
         <p className="link">
           <Link to="/upyog-ui/citizen/mcollect/search">{t("UC_CLICK_HERE_TO_SEARCH_LINK")}</Link>

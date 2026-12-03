@@ -36,7 +36,6 @@ const InboxComposer = ({
   onSortFormReset,
   formState: inboxFormState,
   className,
-  isMobile: isMobileFromProps,
 }) => {
   const { t } = useTranslation();
 
@@ -98,7 +97,7 @@ const InboxComposer = ({
     }
   }, [inboxFormState, resetSearchForm, resetFilterForm]);
 
-  const isMobile = isMobileFromProps !== undefined ? isMobileFromProps : window.Digit.Utils.browser.isMobile();
+  const isMobile = window.Digit.Utils.browser.isMobile();
 
   if (isMobile) {
     const CurrentMobileModalComponent = useCallback(
@@ -172,20 +171,15 @@ const InboxComposer = ({
 
   const isEnabledCommonModules =
     window.location.href.includes("/obps/") ||
-    window.location.href.includes("/noc/") ||
-    window.location.href.includes("/ws/water/inbox") ||
-    window.location.href.includes("/ws/sewerage/inbox") ||
-    window.location.href.includes("/water/inbox") ||
-    window.location.href.includes("/sewerage/inbox");
+    window.location.href.includes("/noc/");
 
-  const isEnabledWSCommonModules =
+  const isEnabledWSCommonModules = window.location.href.includes("/ws/water/inbox") || window.location.href.includes("/ws/sewerage/inbox") ||
     window.location.href.includes("/ws/water/bill-amendment/inbox") ||
-    window.location.href.includes("/ws/sewerage/bill-amendment/inbox") ||
-    window.location.href.includes("/bill-amend/inbox");
+    window.location.href.includes("/ws/sewerage/bill-amendment/inbox");
 
   if (isEnabledCommonModules) {
     return (
-      <div className={`inbox-container ${className || ""}`}>
+      <div className="inbox-container">
         <div className="filters-container">
           <InboxLinks {...PropsForInboxLinks} />
           <div>
@@ -197,10 +191,7 @@ const InboxComposer = ({
             </FilterForm>
           </div>
         </div>
-        <div
-          className="inbox-content-wrapper pt-desktop-inbox-flex-1"
-          style={propsForInboxTable?.tableStyle ? { flex: 1, minWidth: 0, ...propsForInboxTable?.tableStyle } : { flex: 1, minWidth: 0 }}
-        >
+        <div style={propsForInboxTable?.tableStyle ? { flex: 1, ...propsForInboxTable?.tableStyle } : { flex: 1 }}>
           <SearchForm onSubmit={onSearchFormSubmit} handleSubmit={handleSearchFormSubmit} id="search-form" className="rm-mb form-field-flex-one">
             <SearchFormFields
               registerRef={registerSearchFormField}
@@ -209,14 +200,14 @@ const InboxComposer = ({
               searchFieldComponents={
                 <div style={window.location.href.includes("/citizen/obps") ? { display: "flex" } : {}}>
                   <SubmitBar label={t("ES_COMMON_SEARCH")} submit form="search-form" className="submit-bar-search" />
-                  <p onClick={onResetSearchForm} className="clear-search rc-index-spacing">
+                  <p onClick={onResetSearchForm} className="clear-search text-primary-main" style={{ paddingTop: "9px" }}>
                     {t(`ES_COMMON_CLEAR_SEARCH`)}
                   </p>
                 </div>
               }
             />
           </SearchForm>
-          <div className="result pt-desktop-inbox-result pt-desktop-inbox-result-inbox rc-index-spacing-2">
+          <div className="result" style={{ marginLeft: "24px", flex: 1 }}>
             {isInboxLoading ? (
               <Loader />
             ) : (

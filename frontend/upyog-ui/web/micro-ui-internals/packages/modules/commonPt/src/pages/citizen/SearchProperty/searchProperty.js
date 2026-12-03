@@ -9,7 +9,7 @@ const description = {
   description: "PT_SEARCH_OR_DESC",
   descriptionStyles: {
     fontWeight: "300",
-    color: "#505A5F",
+    color: "var(--text-secondary)",
     marginTop: "0px",
     textAlign: "center",
     marginBottom: "20px",
@@ -78,6 +78,7 @@ const SearchProperty = ({ config: propsConfig, onSelect, redirectToUrl }) => {
         el.style.position = "static";
         el.style.padding = "8px 0";
         el.style.boxShadow = "none";
+        el.style.marginBottom = "16px";
         el.style.textAlign = "left";
         el.style.zIndex = "0";
       } else {
@@ -114,30 +115,23 @@ const SearchProperty = ({ config: propsConfig, onSelect, redirectToUrl }) => {
                 { code: 1, name: t('PT_SEARCH_DOOR_NO') },
               ],
             },
-            component: (props, customProps) => {
-              const selectedOption =
-                customProps?.options?.find((opt) => String(opt.code) === String(action)) ||
-                (props.value?.code !== undefined ? customProps?.options?.find((opt) => String(opt.code) === String(props.value.code)) : null) ||
-                customProps?.options?.[0];
-              return (
-                <RadioButtons
-                  {...customProps}
-                  name={props.name || "addParam"}
-                  selectedOption={selectedOption}
-                  onSelect={(d) => {
-                    props.onChange && props.onChange(d);
-                    props?.setValue("city", {});
-                    props?.setValue("locality", {});
-                    props?.setValue("mobileNumber", "");
-                    props?.setValue("propertyIds", "");
-                    props?.setValue("doorNumber", "");
-                    props?.setValue("oldPropertyId", "");
-                    props?.setValue("name", "");
-                    navigate(`${location.pathname}?action=${d.code}`, { replace: true });
-                  }}
-                />
-              );
-            },
+            component: (props, customProps) => (
+              <RadioButtons
+                {...customProps}
+                selectedOption={props.value}
+                onSelect={(d) => {
+                  props.onChange(d);
+                  props?.setValue("city", {});
+                  props?.setValue("locality", {});
+                  props?.setValue("mobileNumber", "");
+                  props?.setValue("propertyIds", "");
+                  props?.setValue("doorNumber", "");
+                  props?.setValue("oldPropertyId", "");
+                  props?.setValue("name", "");
+                  navigate(`${location.pathname}?action=${d.code}`, { replace: true });
+                }}
+              />
+            ),
           },
         },
         {
@@ -185,11 +179,11 @@ const SearchProperty = ({ config: propsConfig, onSelect, redirectToUrl }) => {
         {
           label: "",
           labelChildren: (
-            <div className="tooltip" /* className="custom-style" */>
-              <div className="cmnpt-search-property-flex-container">
+            <div className="tooltip" /* style={{position:"relative"}} */>
+              <div className="flex" style={{ /* alignItems: "center", */ gap: "0 4px" }}>
                 <h2>{t(property.label)}</h2>
-                <InfoBannerIcon fill="#0b0c0c" />
-                <span className="tooltiptext cmnpt-search-property-spacing">
+                <InfoBannerIcon fill="var(--text-primary)" />
+                <span className="tooltiptext" style={{ position: "absolute", width: "72%", marginLeft: "50%", fontSize: "medium" }}>
                   {t(property.description) + " " + "PG-PT-xxxx-xxxxxx"}
                 </span>
               </div>
@@ -234,30 +228,23 @@ const SearchProperty = ({ config: propsConfig, onSelect, redirectToUrl }) => {
                 { code: 1, name: t('PT_SEARCH_DOOR_NO') },
               ],
             },
-            component: (props, customProps) => {
-              const selectedOption =
-                customProps?.options?.find((opt) => String(opt.code) === String(action)) ||
-                (props.value?.code !== undefined ? customProps?.options?.find((opt) => String(opt.code) === String(props.value.code)) : null) ||
-                customProps?.options?.[1];
-              return (
-                <RadioButtons
-                  {...customProps}
-                  name={props.name || "addParam"}
-                  selectedOption={selectedOption}
-                  onSelect={(d) => {
-                    props.onChange && props.onChange(d);
-                    props?.setValue("city", {});
-                    props?.setValue("locality", {});
-                    props?.setValue("mobileNumber", "");
-                    props?.setValue("propertyIds", "");
-                    props?.setValue("doorNumber", "");
-                    props?.setValue("oldPropertyId", "");
-                    props?.setValue("name", "");
-                    navigate(`${location.pathname}?action=${d.code}`, { replace: true });
-                  }}
-                />
-              );
-            },
+            component: (props, customProps) => (
+              <RadioButtons
+                {...customProps}
+                selectedOption={props.value}
+                onSelect={(d) => {
+                  props.onChange(d);
+                  props?.setValue("city", {});
+                  props?.setValue("locality", {});
+                  props?.setValue("mobileNumber", "");
+                  props?.setValue("propertyIds", "");
+                  props?.setValue("doorNumber", "");
+                  props?.setValue("oldPropertyId", "");
+                  props?.setValue("name", "");
+                  navigate(`${location.pathname}?action=${d.code}`, { replace: true });
+                }}
+              />
+            ),
           },
         },
         {
@@ -538,7 +525,7 @@ const SearchProperty = ({ config: propsConfig, onSelect, redirectToUrl }) => {
   }
 
   return (
-    <div className="cmnpt-search-property-top-spacing">
+    <div className="mt-md mb-md bg-white" style={{ maxWidth: "960px" }}>
       <FormComposer
         onSubmit={onPropertySearch}
         noBoxShadow
@@ -551,7 +538,7 @@ const SearchProperty = ({ config: propsConfig, onSelect, redirectToUrl }) => {
         onFormValueChange={onFormValueChange}
         cardStyle={{ marginBottom: "0", maxWidth: "960px" }}
       ></FormComposer>
-      <div className="cmnpt-search-property-flex-container-2">
+      <div className="flex">
 
         {window.location.href.includes("/obps/bpa/") ? <span className="link" style={isMobile ? { display: "flex", justifyContent: "center", paddingBottom: "16px" } : { display: "flex", justifyContent: "left", paddingBottom: "16px", marginLeft: "45px" }}>
           <Link to={"/upyog-ui/citizen/obps/bpa/building_plan_scrutiny/new_construction/location"}>{t("CORE_COMMON_SKIP_CONTINUE")}</Link>

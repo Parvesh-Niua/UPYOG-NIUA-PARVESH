@@ -195,8 +195,25 @@ const GCProtertyLocDetails = ({ t, config, onSelect, formData, renewApplication 
         t={t}
         isDisabled={!pincode || !city || !streetName || !houseNo || !landmark || (!(pathname.includes("revised") || pathname.includes("renew")) && !locality) || !addressline1}
       >
-        <div className="gc-wrapper">
-
+        <div>
+          <style>
+            {`
+        .select-wrap .options-card {
+        width: 100% !important;
+        -webkit-box-shadow: 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12), 0 5px 5px -3px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12), 0 5px 5px -3px rgba(0, 0, 0, 0.2);
+        position: absolute;
+        z-index: 20;
+        margin-top: 4px;
+        --bg-opacity: 1;
+        background-color: #fff;
+        background-color: rgba(255, 255, 255, var(--bg-opacity));
+        overflow: scroll;
+        max-height: 250px; 
+        min-height:50px;
+         } `
+            }
+          </style>
           <CardLabel>{`${t("GC_PROPERTY_NO")}`}</CardLabel>
           <div className="field-container">
             <TextInput
@@ -216,7 +233,7 @@ const GCProtertyLocDetails = ({ t, config, onSelect, formData, renewApplication 
                 title: t("GC_PROPERTY_ID_ERROR_MESSAGE"),
               })}
             />
-            <div className={`input-search-icon-badge ${user.type === "EMPLOYEE" ? "right-52-pct" : "right-95-px"}`} onClick={handleSearchClick}> <SearchIcon /> </div>
+            <div className="cursor-pointer" style={{ position: "relative", zIndex: "100", right: user.type === "EMPLOYEE" ? "52%" : "95px", marginTop: "-14px", marginRight: "-20px" }} onClick={handleSearchClick}> <SearchIcon /> </div>
           </div>
           <CardLabel>{`${t("GC_HOUSE_NO")}`} <span className="check-page-link-button">*</span></CardLabel>
           <TextInput
@@ -229,7 +246,7 @@ const GCProtertyLocDetails = ({ t, config, onSelect, formData, renewApplication 
             value={houseNo}
             placeholder="Enter House No"
             onChange={setApplicantHouseNo}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{ width: user.type === "EMPLOYEE" ? "50%" : "86%" }}
             ValidationRequired={true}
             validation={{
               isRequired: true,
@@ -249,7 +266,7 @@ const GCProtertyLocDetails = ({ t, config, onSelect, formData, renewApplication 
             value={houseName}
             placeholder={"Enter House Name"}
             onChange={sethouseName}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{ width: user.type === "EMPLOYEE" ? "50%" : "86%" }}
             ValidationRequired={false}
           />
 
@@ -263,7 +280,7 @@ const GCProtertyLocDetails = ({ t, config, onSelect, formData, renewApplication 
             value={streetName}
             placeholder={"Enter Street Name"}
             onChange={setApplicantStreetName}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{ width: user.type === "EMPLOYEE" ? "50%" : "86%" }}
             ValidationRequired={true}
             {...(validation = {
               pattern: "^[a-zA-Z0-9 ,\\-]+$",
@@ -282,7 +299,7 @@ const GCProtertyLocDetails = ({ t, config, onSelect, formData, renewApplication 
             value={addressline1}
             placeholder={"Enter Address"}
             onChange={setaddressline1}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{ width: user.type === "EMPLOYEE" ? "50%" : "86%" }}
             ValidationRequired={true}
             {...(validation = {
               isRequired: false,
@@ -303,7 +320,7 @@ const GCProtertyLocDetails = ({ t, config, onSelect, formData, renewApplication 
             value={addressline2}
             placeholder={"Enter Address"}
             onChange={setaddressline2}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{ width: user.type === "EMPLOYEE" ? "50%" : "86%" }}
             ValidationRequired={true}
             {...(validation = {
               isRequired: false,
@@ -322,7 +339,7 @@ const GCProtertyLocDetails = ({ t, config, onSelect, formData, renewApplication 
             value={landmark}
             placeholder={"Enter Landmark"}
             onChange={setApplicantLandmark}
-            className="gc-gcproperty-loc-details-wrapper"
+            style={{ width: "50%" }}
             ValidationRequired={true}
             {...(validation = {
               isRequired: true,
@@ -379,7 +396,7 @@ const GCProtertyLocDetails = ({ t, config, onSelect, formData, renewApplication 
             value={pincode}
             onChange={setAddressPincode}
             placeholder="Enter Pincode"
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{ width: user.type === "EMPLOYEE" ? "50%" : "86%" }}
             ValidationRequired={true}
             validation={{
               isRequired: true,

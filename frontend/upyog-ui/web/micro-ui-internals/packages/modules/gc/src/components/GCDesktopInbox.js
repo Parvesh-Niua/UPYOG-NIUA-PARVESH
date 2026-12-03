@@ -46,11 +46,11 @@ const GCDesktopInbox = ({ tableConfig, filterComponent, ...props }) => {
     result =
       (EmptyInboxComp && <EmptyInboxComp data={data} />) || // Pass data to custom empty component
       (data?.length === 0 || (useNewInboxAPI && data?.[0].dataEmpty) ? (
-        <Card className="gc-gcdesktop-inbox-card">
+        <Card style={{ marginTop: 20 }}>
           {t("CS_MYAPPLICATIONS_NO_APPLICATION")
             .split("\\n")
             .map((text, index) => (
-              <p key={index} className="gc-gcdesktop-inbox-centered">
+              <p key={index} className="text-center">
                 {text}
               </p>
             ))}
@@ -106,7 +106,7 @@ const GCDesktopInbox = ({ tableConfig, filterComponent, ...props }) => {
           </div>
         </div>
       )}
-      <div className="gc-gcdesktop-inbox-wrapper">
+      <div style={{ flex: 1 }}>
         <SearchApplication
           defaultSearchParams={props.defaultSearchParams}
           onSearch={(d) => {
@@ -119,7 +119,7 @@ const GCDesktopInbox = ({ tableConfig, filterComponent, ...props }) => {
           searchParams={props.searchParams}
           clearSearch={() => setClearSearchCalled(true)}
         />
-        <div className={`result ${!props?.isSearch ? "inbox-result--with-margin" : "inbox-result--no-margin"}`}>
+        <div className="result" style={{ marginLeft: !props?.isSearch ? "24px" : "", flex: 1 }}>
           {result}
         </div>
       </div>

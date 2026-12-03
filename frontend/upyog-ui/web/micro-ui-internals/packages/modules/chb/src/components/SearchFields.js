@@ -87,7 +87,7 @@ const SearchFields = ({register, control, reset, tenantId, t, formState, setShow
                 </SearchField>
                 <SearchField className="submit">
                     <SubmitBar label={t("ES_COMMON_SEARCH")} submit />
-                    <p className="chb-search-application-top-spacing"
+                    <p style={{marginTop:"10px"}}
                      onClick={() => {
                         reset({ 
                             applicationNumber: "", 

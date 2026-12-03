@@ -206,14 +206,13 @@ export const useApplicationsForBusinessServiceSearch = ({ tenantId, businessServ
     _key = "est"
   }
   if (window.location.href.includes("noc") || window.location.href.includes("firenoc")) {
-    _key = "firenoc";
+    _key = "noc";
   }
   if (window.location.href.includes("garbage-service")) {
     _key = "gc"
   } 
   /* key from application ie being used as consumer code in bill */
-  const refs = refObj(tenantId, filters);
-  const { searchFn, key, label } = refs[_key] || refs["mcollect"];
+  const { searchFn, key, label } = refObj(tenantId, filters)[_key];
   const applications = queryTemplate({ queryKey: ["applicationsForBillDetails", { tenantId, businessService, filters, searchFn }], queryFn: searchFn, config });
 
   return { ...applications, key, label };

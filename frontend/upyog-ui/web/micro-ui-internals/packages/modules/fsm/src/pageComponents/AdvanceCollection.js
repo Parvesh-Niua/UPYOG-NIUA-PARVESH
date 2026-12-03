@@ -154,14 +154,14 @@ const AdvanceCollection = ({ t, config, onSelect, formData, userType, FSMTextFie
                   />
                   {currentValue > TotalAmount && (
                     <CardLabelError
-                      className="fsm-advance-collection-fullwidth"
+                      className="text-sm" style={{ width: "100%", marginTop: "-15px", marginBottom: "0px" }}
                     >
                       {t("FSM_ADVANCE_AMOUNT_MAX")}
                     </CardLabelError>
                   )}
                   {currentValue < AdvanceAmount && (
                     <CardLabelError
-                      className="fsm-advance-collection-fullwidth"
+                      className="text-sm" style={{ width: "100%", marginTop: "-15px", marginBottom: "0px" }}
                     >
                       {t("FSM_ADVANCE_AMOUNT_MIN")}
                     </CardLabelError>
@@ -171,7 +171,7 @@ const AdvanceCollection = ({ t, config, onSelect, formData, userType, FSMTextFie
                     applicationData?.advanceAmount > 0 &&
                     Number(currentValue) === 0 && (
                       <CardLabelError
-                        className="fsm-advance-collection-fullwidth"
+                        className="text-sm" style={{ width: "100%", marginTop: "-15px", marginBottom: "0px" }}
                       >
                         {t("FSM_ADVANCE_AMOUNT_NOT_ZERO")}
                       </CardLabelError>

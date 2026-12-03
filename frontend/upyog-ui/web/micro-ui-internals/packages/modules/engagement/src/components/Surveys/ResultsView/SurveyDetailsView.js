@@ -17,7 +17,7 @@ const SurveyDetailsView = ({surveyTitle,surveyDesc,t,surveyId}) => {
       <div className="surveydetailsform-wrapper">
         <span className="surveyformfield">
             <label>{`${t("LABEL_FOR_ULB")} * :`}</label>
-            <div className="eng-survey-details-view-grid-container">
+            <div style={{ display: "grid", gridAutoFlow: "row" }}>
                     <Dropdown
                     allowMultiselect={true}
                     optionKey={"i18nKey"}
@@ -35,10 +35,10 @@ const SurveyDetailsView = ({surveyTitle,surveyDesc,t,surveyId}) => {
             </div>  
         {/* <button
           type={"button"}
-          className="custom-style"
+          className="bg-white" style={{ border: "2px solid #a82227", padding: "8px 8px", width:"200px", marginLeft:"50px", marginTop:"-45px" }}
           onClick={() => history.push(`/upyog-ui/employee/engagement/surveys/inbox/details/${surveyId}`)}
         >
-          <header className="custom-style">{t("SURVEY_QUESTIONS")}</header>
+          <header className="text-primary-main">{t("SURVEY_QUESTIONS")}</header>
         </button> */}
         <LinkLabel  onClick={() => navigate(`/upyog-ui/employee/engagement/surveys/inbox/details/${surveyTitle}`)}>
         {t("VIEW_SURVEY_QUESTIONS")}

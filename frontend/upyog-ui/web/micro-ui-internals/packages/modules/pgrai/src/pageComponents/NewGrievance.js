@@ -268,7 +268,7 @@ const NewGrievance = ({ t, config, onSelect, userType, formData }) => {
               name="name"
               placeholder={t("PGR_AI_NAME")}
               value={name}
-              className="width-45" style={styles.textInputStyle}
+              style={{ width: "45%", ...styles.textInputStyle }}
               onChange={(e) => setName(e.target.value)}
             />
           </>
@@ -287,7 +287,7 @@ const NewGrievance = ({ t, config, onSelect, userType, formData }) => {
               name="phoneNumber"
               placeholder={t("PGR_AI_PHONE_NUMBER")}
               value={phoneNumber}
-              className="width-45" style={styles.textInputStyle}
+              style={{ width: "45%", ...styles.textInputStyle }}
               onChange={handlePhoneNumberChange}
             />
           </>
@@ -295,10 +295,10 @@ const NewGrievance = ({ t, config, onSelect, userType, formData }) => {
         <CardLabel style={styles.cardLabelStyle}>
           {`${t("PGR_AI_INPUT_GRIEVANCE")}`} <span style={styles.requiredAsterisk}>*</span>
         </CardLabel>
-        <div className={`pgrai-err-msg ${user.type === "EMPLOYEE" ? "field-width-emp45-cit75--emp" : "field-width-emp45-cit75"}`}>
+        <div className="mb-sm text-sm" style={{ color: "#902434", fontStyle: "italic", width: user.type === "EMPLOYEE" ? "45%" : "75%" }}>
           {t("START_TYPING_TO_GET_SUGGESTIONS")}
         </div>
-        <div className="pgrai-new-grievance-wrapper">
+        <div style={{ position: "relative" }}>
           <TextArea
             t={t}
             type="text"
@@ -306,7 +306,7 @@ const NewGrievance = ({ t, config, onSelect, userType, formData }) => {
             name="grievance"
             value={grievanceText}
             placeholder={t("PGR_AI_GRIEVANCE_PLACEHOLDER")}
-            className={user.type === "EMPLOYEE" ? "width-45" : "width-44"} style={styles.textInputStyle}
+            style={{ width: user.type === "EMPLOYEE" ? "45%" : "44%", ...styles.textInputStyle }}
             onChange={(e) => {
               const newValue = e.target.value;
               setGrievanceText(newValue);
@@ -321,7 +321,7 @@ const NewGrievance = ({ t, config, onSelect, userType, formData }) => {
           />
 
           {showSuggestions && suggestions.length > 0 && (
-            <div className="width-45" style={styles.suggestionContainer}>
+            <div style={{ ...styles.suggestionContainer, width: "45%" }}>
               {suggestions.map((suggestion, index) => (
                 <div
                   key={suggestion.id || index}
@@ -358,7 +358,10 @@ const NewGrievance = ({ t, config, onSelect, userType, formData }) => {
             }
           }}
           optionKey="name"
-          className={user.type === "EMPLOYEE" ? "field-width-emp45-cit75--emp" : "field-width-emp45-cit75"} style={styles.textInputStyle}
+          style={{
+            width: user.type === "EMPLOYEE" ? "45%" : "75%",
+            ...styles.textInputStyle
+          }}
           placeholder={t("PGR_AI_GRIEVANCE_TYPE_PLACEHOLDER")}
           disable={isLoading || menuPaths.length === 0}
         />
@@ -385,7 +388,10 @@ const NewGrievance = ({ t, config, onSelect, userType, formData }) => {
             }
           }}
           optionKey="name"
-          className={user.type === "EMPLOYEE" ? "field-width-emp45-cit75--emp" : "field-width-emp45-cit75"} style={styles.textInputStyle}
+          style={{
+            width: user.type === "EMPLOYEE" ? "45%" : "75%",
+            ...styles.textInputStyle
+          }}
           placeholder={t("PGR_AI_GRIEVANCE_SUB_TYPE_PLACEHOLDER")}
           disable={isLoading || !grievanceType}
         />
@@ -401,7 +407,7 @@ const NewGrievance = ({ t, config, onSelect, userType, formData }) => {
             value={location}
             placeholder={t("PGR_AI_GRIEVANCE_LOCATION_PLACEHOLDER")}
             onChange={handleLocationChange}
-            className={`padding-right-30 ${user.type === "EMPLOYEE" ? "width-45" : "width-75"}`} style={styles.textInputStyle}
+            style={{ paddingRight: "30px", width: user.type === "EMPLOYEE" ? "45%" : "75%", ...styles.textInputStyle }}
           />
           {/* Icon for fetching the user's current location. 
       Clicking this triggers the handleFetchLocation function. */}
@@ -429,7 +435,7 @@ const NewGrievance = ({ t, config, onSelect, userType, formData }) => {
           <AddressPopup t={t} isOpen={showAddressPopup} onClose={() => setShowAddressPopup(false)} onSubmit={handleAddressSubmit} />
 
         )}
-        <LabelFieldPair className="pgrai-new-grievance-top-spacing">
+        <LabelFieldPair className="mt-md">
           <CardLabel style={styles.cardLabelStyle}>{`${t("PGR_AI_LANDMARK")}`} <span style={styles.requiredAsterisk}>*</span></CardLabel>
         </LabelFieldPair>
         <TextInput
@@ -437,7 +443,10 @@ const NewGrievance = ({ t, config, onSelect, userType, formData }) => {
           type="text"
           name="landmark"
           placeholder={t("PGR_AI_LANDMARK_PLACEHOLDER")}
-          className={user.type === "EMPLOYEE" ? "field-width-emp45-cit75--emp" : "field-width-emp45-cit75"} style={styles.textInputStyle}
+          style={{
+            width: user.type === "EMPLOYEE" ? "45%" : "75%",
+            ...styles.textInputStyle
+          }}
           value={addressDetails.landmark || ""}
           onChange={(e) => setAddressDetails({ ...addressDetails, landmark: e.target.value })}
           disabled={isLoading}
@@ -448,7 +457,7 @@ const NewGrievance = ({ t, config, onSelect, userType, formData }) => {
        <div>
             <CardLabel style={styles.cardLabelStyle}>{`${t("PGR_AI_ADDRESS")}`}</CardLabel>
             <div className="field">
-              <TextInput t={t} value={address} readOnly className={user.type === "EMPLOYEE" ? "width-45" : "width-75"} style={Object.assign({}, styles.readOnlyInput, styles.textInputStyle)} />
+              <TextInput t={t} value={address}readOnly style={{ ...styles.readOnlyInput,width: user.type === "EMPLOYEE" ? "45%" : "75%",   ...styles.textInputStyle  }} />
             </div>
           </div>
         )}

@@ -57,8 +57,8 @@ const RenewPopup = ({ t, closeModal, onSubmit, application }) => {
             hideSubmit={true}
             formId="modal-action"
         >
-            <Card className="assetv2-renew-popup-card">
-            <div className="assetv2-renew-popup-flex-row">
+            <Card style={{ boxShadow: "none" }}>
+            <div className="flex justify-center items-center" style={{ gap: '20px', flexDirection: 'column' }}>
                 {<SubmitBar label={t("SV_YES_PROCEED_WITH_APPLICATION")} onSubmit={proceedWithApplication} />}
                 {<SubmitBar label={t("SV_NO_PROCEED_PAYEMNT")} onSubmit={onRedirectedToCheckPage} />}
             </div>

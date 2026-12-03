@@ -93,7 +93,9 @@ const CitizenInbox = ({ tableConfig, filterComponent, ...props }) => {
           <div>
             <span className="link">
               <Link
-                to={`/upyog-ui/citizen/payment/my-bills/${row.original?.["businessService"]}/${row.original?.["consumerCode"]}/tenantId=${row.original?.["tenantId"]}?workflow=mcollect`}
+                to={{
+                  pathname: `/upyog-ui/citizen/payment/my-bills/${row.original?.["businessService"]}/${row.original?.["consumerCode"]}/tenantId=${row.original?.["tenantId"]}?workflow=mcollect`,
+                }}
               >
                 {t(`${"ABG_PAY"}`)}
               </Link>
@@ -106,7 +108,9 @@ const CitizenInbox = ({ tableConfig, filterComponent, ...props }) => {
           <div>
             <span className="link">
               <Link
-                to={`/upyog-ui/citizen/payment/my-bills/${row.original?.["businessService"]}/${row.original?.["consumerCode"]}/tenantId=${row.original?.["tenantId"]}?workflow=mcollect`}
+                to={{
+                  pathname: `/upyog-ui/citizen/payment/my-bills/${row.original?.["businessService"]}/${row.original?.["consumerCode"]}/tenantId=${row.original?.["tenantId"]}?workflow=mcollect`,
+                }}
               >
                 {t(`${"ABG_GENERATE_NEW_BILL"}`)}
               </Link>
@@ -127,11 +131,11 @@ const CitizenInbox = ({ tableConfig, filterComponent, ...props }) => {
     result = <Loader />;
   } else if (data?.length === 0) {
     result = (
-      <Card className="bills-application-citizen-card-card">
+      <Card style={{ marginTop: 20 }}>
         {t("CS_MYAPPLICATIONS_NO_APPLICATION")
           .split("\\n")
           .map((text, index) => (
-            <p key={index} className="bills-application-citizen-card-centered">
+            <p key={index} className="text-center">
               {text}
             </p>
           ))}
@@ -184,7 +188,7 @@ const CitizenInbox = ({ tableConfig, filterComponent, ...props }) => {
           </div>
         </div>
       )}
-      <div className="bills-search-citizen-action-btn">
+      <div style={{ flex: 1 }}>
         <SearchCitizen
           defaultSearchParams={props.defaultSearchParams}
           onSearch={props.onSearch}
@@ -194,7 +198,7 @@ const CitizenInbox = ({ tableConfig, filterComponent, ...props }) => {
           isInboxPage={!props?.isSearch}
           searchParams={props.searchParams}
         />
-        <div className={`result ${!props?.isSearch ? "inbox-result--with-margin" : "inbox-result--no-margin"}`}>
+        <div className="result" style={{ marginLeft: !props?.isSearch ? "24px" : "", flex: 1 }}>
           {result}
         </div>
       </div>

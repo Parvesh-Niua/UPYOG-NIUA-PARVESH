@@ -81,11 +81,11 @@ export const ApplicationCard = ({
    */
   if (!data || data?.length === 0) {
     result = (
-      <Card className="ew-ewdesktop-inbox-card">
+      <Card style={{ marginTop: 20 }}>
         {t("CS_MYAPPLICATIONS_NO_APPLICATION")
           .split("\\n")
           .map((text, index) => (
-            <p key={index} className="ew-ewdesktop-inbox-centered">
+            <p key={index} className="text-center">
               {text}
             </p>
           ))}

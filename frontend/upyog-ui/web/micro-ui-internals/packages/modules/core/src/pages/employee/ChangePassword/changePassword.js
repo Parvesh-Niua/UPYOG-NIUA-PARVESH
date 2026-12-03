@@ -1,11 +1,14 @@
 import {
-  FormComposer, Toast
+  BackButton, CardSubHeader, CardText, FormComposer, Toast
 } from "@nudmcdgnpm/digit-ui-react-components";
 import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
+
+import Background from "../../../components/Background";
+import Header from "../../../components/Header";
 import SelectOtp from "../../citizen/Login/SelectOtp";
 
-const ChangePasswordComponent = ({ layout, config: propsConfig, t }) => {
+const ChangePasswordComponent = ({ config: propsConfig, t }) => {
   const [user, setUser] = useState(null);
   const { mobile_number: mobileNumber, tenantId } = Digit.Hooks.useQueryParams();
   const navigate = Digit.Hooks.useCustomNavigate();
@@ -13,7 +16,8 @@ const ChangePasswordComponent = ({ layout, config: propsConfig, t }) => {
   const [isOtpValid, setIsOtpValid] = useState(true);
   const [showToast, setShowToast] = useState(null);
   const getUserType = () => Digit.UserService.getType();
-  const { isEmployeeV2 = false} = layout?.loginUI
+  let sourceUrl = "https://s3.ap-south-1.amazonaws.com/egov-qa-assets";
+  const pdfUrl = "https://pg-egov-assets.s3.ap-south-1.amazonaws.com/Upyog+Code+and+Copyright+License_v1.pdf";
   
   useEffect(() => {
     if (!user) {
@@ -60,7 +64,7 @@ const ChangePasswordComponent = ({ layout, config: propsConfig, t }) => {
         type: getUserType().toUpperCase(),
       };
 
-      await Digit.UserService.changePassword(requestData, tenantId);
+      const response = await Digit.UserService.changePassword(requestData, tenantId);
       navigateToLogin();
     } catch (err) {
       setShowToast(err?.response?.data?.error?.fields?.[0]?.message || t("ES_SOMETHING_WRONG"));
@@ -85,17 +89,6 @@ const ChangePasswordComponent = ({ layout, config: propsConfig, t }) => {
           isMandatory: true,
         },
         {
-          label: "Enter OTP",
-          type: "custom",
-          populators: {
-            name: "Enter OTP",
-            component: () => (
-              <SelectOtp t={t} userType="employee" otp={otp} onOtpChange={setOtp} error={isOtpValid} onResend={onResendOTP} />
-            ),
-          },
-          isMandatory: true,
-        },
-        {
           label: t(password.label),
           type: password.type,
           populators: {
@@ -115,11 +108,11 @@ const ChangePasswordComponent = ({ layout, config: propsConfig, t }) => {
     },
   ];
 
-  const footer = showToast && <Toast error={true} label={t(showToast)} onClose={closeToast} />;
-
   return (
-    <>
-      {footer}
+    <Background>
+      <div className="employeeBackbuttonAlign">
+        <BackButton variant="white" style={{ borderBottom: "none" }} />
+      </div>
       <FormComposer
         onSubmit={onChangePassword}
         noBoxShadow
@@ -127,11 +120,51 @@ const ChangePasswordComponent = ({ layout, config: propsConfig, t }) => {
         submitInForm
         config={config}
         label={propsConfig.texts.submitButtonLabel}
-        cardClassName="loginFormStyleEmployee"
+        cardStyle={{ maxWidth: "408px", margin: "auto" }}
         className="employeeChangePassword"
       >
+        <Header />
+        <CardSubHeader className="text-center"> {propsConfig.texts.header} </CardSubHeader>
+        <CardText>
+          {`${t(`CS_LOGIN_OTP_TEXT`)} `}
+          <b>
+            {" "}
+            {`${t(`+ 91 - `)}`} {mobileNumber}
+          </b>
+        </CardText>
+        <SelectOtp t={t} userType="employee" otp={otp} onOtpChange={setOtp} error={isOtpValid} onResend={onResendOTP} />
+        {/* <div>
+          <CardLabel className="mb-sm">{t("CORE_OTP_SENT_MESSAGE")}</CardLabel>
+          <CardLabelDesc style={{ marginBottom: "0px" }}> {mobileNumber} </CardLabelDesc>
+          <CardLabelDesc className="mb-sm"> {t("CORE_EMPLOYEE_OTP_CHECK_MESSAGE")}</CardLabelDesc>
+        </div>
+        <CardLabel className="mb-sm">{t("CORE_OTP_OTP")} *</CardLabel>
+        <TextInput className="field" name={otpReference} isRequired={true} onChange={updateOtp} type={"text"} style={{ marginBottom: "10px" }} />
+        <div className="flex-right">
+          <div className="primary-label-btn" onClick={onResendOTP}>
+            {t("CORE_OTP_RESEND")}
+          </div>
+        </div> */}
       </FormComposer>
-    </>
+      {showToast && <Toast error={true} label={t(showToast)} onClose={closeToast} />}
+
+      <div className="bg-white text-center" style={{ width: '100%', position: 'fixed', bottom: 0 }}>
+        <div className="flex justify-center" style={{ color:"black" }}>
+          {/* <span className="cursor-pointer font-regular" style={{ fontSize: window.Digit.Utils.browser.isMobile()?"12px":"12px" }} onClick={() => { window.open('https://www.digit.org/', '_blank').focus();}} >Powered by DIGIT</span>
+          <span style={{ margin: "0 10px" ,fontSize: window.Digit.Utils.browser.isMobile()?"12px":"12px"}}>|</span> */}
+          <a className="cursor-pointer font-regular" style={{ fontSize: window.Digit.Utils.browser.isMobile()?"12px":"12px" }} href="#" target='_blank'>UPYOG License</a>
+
+          <span  className="upyog-copyright-footer text-xs" style={{ margin: "0 10px" }} >|</span>
+          <span  className="upyog-copyright-footer cursor-pointer font-regular" style={{ fontSize: window.Digit.Utils.browser.isMobile()?"12px":"12px" }} onClick={() => { window.open('https://niua.in/', '_blank').focus();}} >Copyright © 2022 National Institute of Urban Affairs</span>
+          
+          {/* <a className="cursor-pointer text-md font-regular" href="#" target='_blank'>UPYOG License</a> */}
+
+        </div>
+        <div className="upyog-copyright-footer-web">
+          <span className=" cursor-pointer font-regular" style={{ fontSize:  window.Digit.Utils.browser.isMobile()?"14px":"16px" }} onClick={() => { window.open('https://niua.in/', '_blank').focus();}} >Copyright © 2022 National Institute of Urban Affairs</span>
+          </div>
+      </div>
+    </Background>
   );
 };
 

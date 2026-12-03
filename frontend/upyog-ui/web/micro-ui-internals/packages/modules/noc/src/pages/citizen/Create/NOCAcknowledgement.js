@@ -180,7 +180,7 @@ const NOCAcknowledgement = ({ data, onSuccess, onUpdateSuccess, clearParams }) =
         />
         <CardText>{t("NOC_APPLICATION_FAILED_TEXT")}</CardText>
         {errorMsg && (
-          <CardText className="noc-nocacknowledgement-required-asterisk">
+          <CardText className="font-bold" style={{ color: "red", marginTop: "10px" }}>
             Error Details: {errorMsg}
           </CardText>
         )}
@@ -202,25 +202,25 @@ const NOCAcknowledgement = ({ data, onSuccess, onUpdateSuccess, clearParams }) =
       <CardText>
         {isUpdate ? t("NOC_APPLICATION_UPDATED_TEXT") : t("NOC_APPLICATION_SUCCESS_TEXT")}
       </CardText>
-      <div className="noc-nocacknowledgement-flex-container">
-        <div className="noc-fire-noc-desktop-inbox-wrapper">
-          <SubmitBar label={t("NOC_DOWNLOAD_ACK")} onSubmit={handleDownloadPdf} className="noc-search-fullwidth" />
+      <div className="flex" style={{ flexDirection: "row", gap: "20px", marginTop: "20px" }}>
+        <div style={{ flex: 1 }}>
+          <SubmitBar label={t("NOC_DOWNLOAD_ACK")} onSubmit={handleDownloadPdf} style={{ width: "100%" }} />
         </div>
         {application?.fireNOCDetails?.status === "PENDINGPAYMENT" && (
           <Link to={{
             pathname: `/upyog-ui/citizen/payment/collect/FIRENOC/${application?.fireNOCDetails?.applicationNumber || data?.applicationNumber || data?.fireNOCNumber || data?.existingApplication?.fireNOCDetails?.applicationNumber}`,
             state: { tenantId: application?.tenantId || tenantId }
-          }} className="noc-fire-noc-desktop-inbox-wrapper">
-            <SubmitBar label={t("COMMON_MAKE_PAYMENT")} className="noc-search-fullwidth" />
+          }} style={{ flex: 1 }}>
+            <SubmitBar label={t("COMMON_MAKE_PAYMENT")} style={{ width: "100%" }} />
           </Link>
         )}
       </div>
-      <div className="noc-nocacknowledgement-flex-row">
+      <div className="mt-md flex justify-end" style={{ flexDirection: "row" }}>
         <Link to="/upyog-ui/citizen">
           <LinkButton label={t("CORE_COMMON_GO_TO_HOME")} onClick={() => {
             Digit.SessionStorage.del("NOC_CREATE_APPLICATION");
             Digit.SessionStorage.del("NOC_SUCCESSFUL_APPLICATION");
-          }} className="noc-nocacknowledgement-action-btn" />
+          }} style={{ margin: 0 }} />
         </Link>
       </div>
     </Card>

@@ -68,16 +68,16 @@ const ProductList = ({ t, prlistName, setPrlistName, prlistQuantity, setPrlistQu
       Header: t("PRODUCT_QUANTITY"),
       accessor: "quantity",
       Cell: ({ row }) => (
-        <div className="ew-ewasteproduct-list-flex-row">
+        <div className="flex items-center">
           <button
-            className="ew-ewasteproduct-list-clickable"
+            className="bg-primary-main cursor-pointer text-lg" style={{ marginRight: "5px", borderRadius: "50%", paddingLeft: "11px", paddingRight: "11px", color: "white" }}
             onClick={() => handleDecrement(row.index)}
           >
             -
           </button>
           {row.original.quantity}
           <button
-            className="ew-ewasteproduct-list-clickable-2"
+            className="bg-primary-main text-lg cursor-pointer" style={{ marginLeft: "5px", borderRadius: "50%", paddingLeft: "9px", paddingRight: "9px", color: "white" }}
             onClick={() => handleIncrement(row.index)}
           >
             +
@@ -92,7 +92,7 @@ const ProductList = ({ t, prlistName, setPrlistName, prlistQuantity, setPrlistQu
       accessor: "delete",
       Cell: ({ row }) => (
         <button onClick={() => handleDelete(row.index)}>
-          <DeleteIcon className="delete ew-ewasteproduct-list-clickable-3" fill="#a82227" />
+          <DeleteIcon className="delete cursor-pointer" fill="var(--primary-main)" style={{ marginLeft: "20px" }} />
         </button>
       ),
     },
@@ -134,10 +134,10 @@ const ProductList = ({ t, prlistName, setPrlistName, prlistQuantity, setPrlistQu
           totalRecords={productRows.length}
         />
         <br />
-        <StatusTable className="ew-ewasteproduct-list-table-cell">
+        <StatusTable style={{ marginLeft: "20px" }}>
           <Row
             label={t("EWASTE_NET_PRICE")}
-            text={<div className="ew-ewasteproduct-list-spacing">{"₹ " + calculatedAmount}</div>}
+            text={<div style={{ marginLeft: "37%" }}>{"₹ " + calculatedAmount}</div>}
           />
         </StatusTable>
       </div>

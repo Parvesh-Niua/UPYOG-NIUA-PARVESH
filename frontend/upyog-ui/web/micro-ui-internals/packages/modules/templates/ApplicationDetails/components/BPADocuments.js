@@ -192,27 +192,28 @@ function SelectDocument({
     }
 
     return (
-        <div className="tmpl-bpadocuments-bottom-spacing">
-            <CardSubHeader className="tmpl-bpadocuments-header">{`${t(doc?.code)}`}</CardSubHeader>
+        <div className="mb-lg bg-grey-light rounded-sm border border-solid border-border p-sm" style={{ maxWidth: "950px", minWidth: "280px" }}>
+            <CardSubHeader className="mb-sm text-text-primary text-md" style={{ paddingBottom: "9px", lineHeight: "19px" }}>{`${t(doc?.code)}`}</CardSubHeader>
             {doc?.uploadedDocuments?.length && <DocumentsPreview documents={doc?.uploadedDocuments} svgStyles={{ width: "100px", height: "100px", viewBox: "0 0 25 25", minWidth: "100px" }} />}
             {
                 checkEnablingDocs ?
-                    <div className="tmpl-bpadocuments-top-spacing">
-                        <LabelFieldPair className="tmpl-bpadocuments-fullwidth">
-                            <CardLabel className="tmpl-bpadocuments-fullwidth-2">{doc?.required ? `${t(doc?.code)}* ` : `${t(doc?.code)}`}</CardLabel>
+                    <div style={{ marginTop: "20px" }}>
+                        <LabelFieldPair style={{width: "100%"}}>
+                            <CardLabel style={{marginTop:"-10px", width :"100%"}}>{doc?.required ? `${t(doc?.code)}* ` : `${t(doc?.code)}`}</CardLabel>
                             <Dropdown
-                                className="form-field tmpl-bpadocuments-fullwidth"
+                                className="form-field"
                                 t={t}
                                 isMandatory={false}
                                 option={doc?.dropdownData}
                                 selected={selectedDocument}
                                 optionKey="i18nKey"
                                 select={handleSelectDocument}
+                                style={{width: "100%"}}
                             />
                         </LabelFieldPair>
-                        <LabelFieldPair className="tmpl-bpadocuments-fullwidth">
-                            <CardLabel className="card-label-smaller tmpl-bpadocuments-fullwidth"></CardLabel>
-                            <div className="field tmpl-bpadocuments-fullwidth">
+                        <LabelFieldPair style={{width: "100%"}}>
+                            <CardLabel className="card-label-smaller" style={{ width :"100%"}}></CardLabel>
+                            <div className="field"  style={{width: "100%"}}>
                                 <MultiUploadWrapper
                                     module="BPA"
                                     tenantId={tenantId}

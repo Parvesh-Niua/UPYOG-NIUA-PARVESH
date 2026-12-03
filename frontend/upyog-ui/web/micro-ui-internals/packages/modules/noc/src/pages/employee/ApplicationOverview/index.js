@@ -145,24 +145,24 @@ const ApplicationOverview = () => {
       const status = `WF_${nocDataDetails?.[0]?.additionalDetails.workflowCode}_${nocDataDetails?.[0]?.applicationStatus}`;
       return (
         <Fragment>
-          <div className="noc-index-container-padding">
-            <CardSectionHeader className="noc-index-header">{`${t(`NOC_MAIN_${stringReplaceAll(nocDocumentsList?.[0]?.code, ".", "_")}_LABEL`)}`}</CardSectionHeader>
-            <StatusTable className="noc-index-table-cell">
+          <div className="border border-solid border-border bg-grey-light rounded-sm p-sm" style={{ boxSizing: "border-box", maxWidth: "950px", minWidth: "280px" }}>
+            <CardSectionHeader className="mb-md text-xl">{`${t(`NOC_MAIN_${stringReplaceAll(nocDocumentsList?.[0]?.code, ".", "_")}_LABEL`)}`}</CardSectionHeader>
+            <StatusTable style={{ position: "relative", marginTop: "19px" }}>
               <Row className="border-none" label={`${t(`NOC_${nocDataDetails?.[0]?.nocType}_APPLICATION_LABEL`)}`} text={t(nocDataDetails?.[0]?.applicationNo) || "NA"} />
-              <Row className="border-none" label={`${t("NOC_STATUS_LABEL")}`} text={t(status) || "NA"} textStyle={nocDataDetails?.[0]?.applicationStatus == "APPROVED" || nocDataDetails?.[0]?.applicationStatus == "AUTO_APPROVED" ? {color : "#00703C"} : {color: "#D4351C"}}/>
+              <Row className="border-none" label={`${t("NOC_STATUS_LABEL")}`} text={t(status) || "NA"} textStyle={nocDataDetails?.[0]?.applicationStatus == "APPROVED" || nocDataDetails?.[0]?.applicationStatus == "AUTO_APPROVED" ? {color : "var(--success)"} : {color: "var(--error)"}}/>
               <Row className="border-none" label={`${t("NOC_SUBMITED_ON_LABEL")}`} text={nocDataDetails?.[0]?.additionalDetails?.SubmittedOn ? convertEpochToDate(Number(nocDataDetails?.[0]?.additionalDetails?.SubmittedOn)) : "NA"} />
               <Row className="border-none" label={`${t("NOC_APPROVAL_NO_LABEL")}`} text={nocDataDetails?.[0]?.nocNo || "NA"} />
               <Row className="border-none" label={`${t("NOC_APPROVED_ON_LABEL")}`} text={(status === "APPROVED" || status === "REJECTED" || status === "AUTO_APPROVED" || status === "AUTO_REJECTED") ? convertEpochToDate(Number(nocDataDetails?.[0]?.auditDetails?.lastModifiedTime)) : "NA"} />
               <Row className="border-none" label={`${t("Documents")}`} text={""} /> 
             </StatusTable>
             {nocDataDetails?.[0]?.documents && nocDataDetails?.[0]?.documents.length>0 ? 
-            <div className="noc-index-flex-row">
+            <div className="flex justify-start" style={{ flexWrap: "wrap" }}>
               {nocDataDetails?.[0]?.documents?.map((value, index) => (
-                <a target="_" href={pdfFiles[value.fileStoreId]?.split(",")[0]} className="noc-index-spacing" key={index}>
-                  <div className="noc-index-flex-row-2">
+                <a target="_" href={pdfFiles[value.fileStoreId]?.split(",")[0]} style={{ minWidth: "80px", marginRight: "10px", maxWidth: "100px", height: "auto" }} key={index}>
+                  <div className="flex justify-center">
                       <PDFSvg />
                     </div>
-                  <p className="noc-index-centered">{t(`NOC_MAIN_${stringReplaceAll(nocDocumentsList?.[0]?.code, ".", "_")}_LABEL`)/* t(value?.title ? value?.title : decodeURIComponent( pdfFiles[value.fileStoreId]?.split(",")?.[0]?.split("?")?.[0]?.split("/")?.pop()?.slice(13))) */}</p>
+                  <p className="text-text-secondary mt-sm font-bold text-center" style={{ width: "100px" }}>{t(`NOC_MAIN_${stringReplaceAll(nocDocumentsList?.[0]?.code, ".", "_")}_LABEL`)/* t(value?.title ? value?.title : decodeURIComponent( pdfFiles[value.fileStoreId]?.split(",")?.[0]?.split("?")?.[0]?.split("/")?.pop()?.slice(13))) */}</p>
                 </a>
               ))}
             </div> : <div><p>{t("BPA_NO_DOCUMENTS_UPLOADED_LABEL")}</p></div>}
@@ -188,8 +188,8 @@ const ApplicationOverview = () => {
   }
   const getBuldingComponent = (details = []) => details.map(detail => ({
     title: detail.title, belowComponent: () => <Fragment>
-      <div className="noc-index-wrapper">
-      <StatusTable className="noc-index-table-cell">
+      <div style={{maxWidth: "950px"}}>
+      <StatusTable style={{ position: "relative", marginTop: "19px" }}>
         {detail.values.map(value => <Row className="border-none" label={`${t(value?.title)}`} text={value?.value || "NA"} />
         )}
       </StatusTable>
@@ -297,7 +297,7 @@ function SelectDocument({
   return (
     <div >
       <LabelFieldPair>
-        <CardLabel className="card-label-smaller noc-index-card">{`${t("NOC_UPLOAD_FILE_LABEL")}`}</CardLabel>
+        <CardLabel className="card-label-smaller font-bold" style={{ width: "50%" }}>{`${t("NOC_UPLOAD_FILE_LABEL")}`}</CardLabel>
         <div className="field">
           <MultiUploadWrapper
             module="NOC"

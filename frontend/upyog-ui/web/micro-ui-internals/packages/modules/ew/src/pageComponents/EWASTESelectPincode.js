@@ -109,7 +109,7 @@ const EWASTESelectPincode = ({ t, config, onSelect, formData = {}, userType, reg
             />
           </div>
         </LabelFieldPair>
-        {error ? <CardLabelError className="ew-ewasteselect-pincode-card">{error}</CardLabelError> : null}
+        {error ? <CardLabelError className="text-xs" style={{ width: "70%", marginLeft: "30%", marginTop: "-21px" }}>{error}</CardLabelError> : null}
       </React.Fragment>
     ));
   }

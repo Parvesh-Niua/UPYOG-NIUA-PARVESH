@@ -11,13 +11,13 @@ const ULBHomeCard = (props) => {
 
   return (
     <React.Fragment>
-      <Card className="fsm rc-ulbhome-card-card">
+      <Card className="fsm" style={{ backgroundColor: "transparent", boxShadow: "none", paddingTop: "0" }}>
         <CardHeader> {t(props.title)} </CardHeader>
-        <div className="rc-ulbhome-card-grid-container">
+        <div className="justify-between" style={{ display: "grid", gridTemplateColumns: "30% 30% 30%", textAlign: "-webkit-center" }}>
           {props.module.map((i) => {
             return (
               <Card
-                className="rc-ulbhome-card-clickable"
+                className="cursor-pointer" style={{ minWidth: "100px" }}
                 onClick={() => (i.hyperlink ? location.assign(i.link) : navigate(i.link))}
                 children={
                   <>

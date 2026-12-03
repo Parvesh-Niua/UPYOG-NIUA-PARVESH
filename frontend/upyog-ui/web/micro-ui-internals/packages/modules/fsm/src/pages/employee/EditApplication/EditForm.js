@@ -561,7 +561,7 @@ const EditForm = ({ tenantId, applicationData, channelMenu, vehicleMenu, sanitat
   ]
   return (
     // <>
-    //   <div className="custom-style">
+    //   <div style={{ marginLeft: "15px" }}>
     //     <Header>{t("ES_TITLE_MODIFY_DESULDGING_APPLICATION")}</Header>
     //   </div>
       <FormComposer

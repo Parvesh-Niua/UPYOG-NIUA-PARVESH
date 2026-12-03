@@ -47,8 +47,8 @@ return [
     id: "help-line",
     text: (
       <React.Fragment>
-        <span className="sidebar-helpline-title">{t("CS_COMMON_HELPLINE")}</span>
-        <div className="telephone sidebar-helpline-telephone">
+        {t("CS_COMMON_HELPLINE")}
+        <div className="telephone" style={{ marginTop: "-10%" }}>
           <div className="link">
             <a href={`tel:${filteredTenantData}`}>{filteredTenantData}</a>
           </div>

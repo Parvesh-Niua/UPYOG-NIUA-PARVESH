@@ -164,7 +164,14 @@ const ChbApplication = ({ application, tenantId, buttonLabel }) => {
         <KeyNote
           keyValue={t("CHB_REFUND_STATUS") || "Refund Status"}
           note={
-            <span className={`chb-refund-status-text ${(refundStatus?.toUpperCase() === "SUCCESS" || refundStatus?.toUpperCase() === "SUCCESSFUL" || refundStatus?.toUpperCase() === "COMPLETED" || refundStatus?.toUpperCase() === "REFUNDED") ? "status-success" : (refundStatus?.toUpperCase() === "INITIATED" || refundStatus?.toUpperCase() === "IN_PROGRESS" || refundStatus?.toUpperCase() === "INPROGRESS") ? "status-pending" : refundStatus ? "status-default" : "status-failed"}`}>
+            <span className="font-medium" style={{ color: (refundStatus?.toUpperCase() === "SUCCESS" || refundStatus?.toUpperCase() === "SUCCESSFUL" || refundStatus?.toUpperCase() === "COMPLETED" || refundStatus?.toUpperCase() === "REFUNDED")
+                  ? "#155724"
+                  : (refundStatus?.toUpperCase() === "INITIATED" || refundStatus?.toUpperCase() === "IN_PROGRESS" || refundStatus?.toUpperCase() === "INPROGRESS")
+                  ? "#856404"
+                  : refundStatus
+                  ? "#383D41"
+                  : "#6C757D" }}
+            >
               {refundStatus
                 ? refundStatus
                 : isOnlinePayment
@@ -179,7 +186,7 @@ const ChbApplication = ({ application, tenantId, buttonLabel }) => {
           <SubmitBar label={buttonLabel} />
         </Link> 
         {(application.bookingStatus === "BOOKING_CREATED" || application.bookingStatus === "PAYMENT_FAILED" || application.bookingStatus === "PENDING_FOR_PAYMENT") && (
-        <SubmitBar label={t("CS_APPLICATION_DETAILS_MAKE_PAYMENT")} onSubmit={handleMakePayment}  className="chb-chbsearch-hall-spacing-2"/>
+        <SubmitBar label={t("CS_APPLICATION_DETAILS_MAKE_PAYMENT")} onSubmit={handleMakePayment}  style={{ margin: "20px" }}/>
         )}
       </div>
       {showToast && (

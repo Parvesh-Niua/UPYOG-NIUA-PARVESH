@@ -53,9 +53,9 @@ const SearchComplaint = ({ onSearch, type, onClose, searchParams }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmitInput)} className="pgr-search-spacing">
+    <form onSubmit={handleSubmit(onSubmitInput)} style={{ marginLeft: "24px" }}>
       <React.Fragment>
-        <div className="search-container pgr-search-wrapper">
+        <div className="search-container" style={{ width: "auto" }}>
           <div className="search-complaint-container">
             {type === "mobile" && (
               <div className="complaint-header">
@@ -65,13 +65,13 @@ const SearchComplaint = ({ onSearch, type, onClose, searchParams }) => {
                 </span>
               </div>
             )}
-            <div className="complaint-input-container pgr-search-grid-container">
+            <div className="complaint-input-container" style={{ display: "grid" }}>
               <span className="complaint-input">
                 <Label>{t("CS_COMMON_COMPLAINT_NO")}.</Label>
                 <TextInput
                   inputRef={serviceRequestIdRef}
                   {...serviceRequestIdRegister}
-                  className="pgr-search-bottom-spacing"
+                  className="mb-sm"
                 ></TextInput>
               </span>
               <span className="mobile-input">
@@ -82,17 +82,15 @@ const SearchComplaint = ({ onSearch, type, onClose, searchParams }) => {
                 ></TextInput>
               </span>
               {type === "desktop" && (
-                <div className="search-action-wrapper">
-                  <SubmitBar
-                    className="submit-bar-search pgr-search-top-spacing"
-                    label={t("ES_COMMON_SEARCH")}
-                    submit={true}
-                    disabled={Object.keys(errors).filter((i) => errors[i]).length}
-                  />
-                  <div className="search-clear-all-wrapper">{clearAll()}</div>
-                </div>
+                <SubmitBar
+                  style={{ marginTop: 32, marginLeft: "16px", width: "calc( 100% - 16px )" }}
+                  label={t("ES_COMMON_SEARCH")}
+                  submit={true}
+                  disabled={Object.keys(errors).filter((i) => errors[i]).length}
+                />
               )}
             </div>
+            {type === "desktop" && <span className="clear-search">{clearAll()}</span>}
           </div>
         </div>
         {type === "mobile" && (

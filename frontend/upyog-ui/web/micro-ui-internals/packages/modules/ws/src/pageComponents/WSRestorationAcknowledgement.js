@@ -10,7 +10,7 @@ const BannerPicker = props => {
     fontSize: "32px"
   }} infoOneStyles={{
     paddingTop: "20px"
-  }} className="ws-restoration-acknowledgement-item" />;
+  }} className="ws-auto-141" />;
 };
 const WSDisconnectAcknowledgement = () => {
   const {
@@ -23,7 +23,7 @@ const WSDisconnectAcknowledgement = () => {
     const PDFdata = getWSRestorationAcknowledgementData(disconnectionRes, disconnectionData?.property, disconnectionRes?.tenantId, t);
     PDFdata.then(res => Digit.Utils.pdf.generatev1(res));
   };
-  return <Card className="ws-restoration-acknowledgement-item">
+  return <Card className="ws-auto-142">
       <CardSectionHeader>
         <BannerPicker isSuccess={true} message={t("WS_APPLICATION_COMPLETED_SUCCESSFULLY_LABEL")} applicationNumber={disconnectionData?.DisconnectionResponse?.applicationNo}/> <SuccessSvg />
       </CardSectionHeader>

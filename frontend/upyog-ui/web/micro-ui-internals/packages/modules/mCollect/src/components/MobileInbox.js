@@ -103,7 +103,7 @@ const MobileInbox = ({
                 <Link>
                   <a
                     href="javascript:void(0)"
-                    className="mc-mobile-inbox-clickable"
+                    className="text-primary-light cursor-pointer"
                     onClick={(value) => {
                       printReciept(original?.["businessService"], original?.["challanNo"]);
                     }}
@@ -136,7 +136,7 @@ const MobileInbox = ({
   };
 
   return (
-    <div className="mc-mobile-inbox-container-padding">
+    <div style={{ padding: 0 }}>
       <div className="inbox-container">
         <div className="filters-container">
           {!isSearch && <ApplicationLinks linkPrefix={parentRoute} allLinks = {[

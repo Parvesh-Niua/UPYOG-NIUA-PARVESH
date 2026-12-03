@@ -2,18 +2,18 @@ import React, { useState, useEffect } from "react";
 import { Loader, Modal } from "..";
 
 const Heading = (props) => {
-    return <h1 className="heading-m BPAheading-m rc-citizen-consent-form-header">{props.label}</h1>;
+    return <h1 style={{ marginLeft: "22px" }} className="heading-m BPAheading-m">{props.label}</h1>;
 };
 
 const Close = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
-        <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="#0B0C0C" />
+        <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="var(--text-primary)" />
     </svg>
 );
 
 const CloseBtn = (props) => {
     return (
-        <div className="icon-bg-secondary rc-citizen-consent-form-wrapper" onClick={props.onClick}>
+        <div className="icon-bg-secondary bg-white" onClick={props.onClick}>
             <Close />
         </div>
     );
@@ -42,13 +42,13 @@ const CitizenConsentForm = ({ t, styles, mdmsConfig = "", setMdmsConfig, labels 
                 actionCancelOnSubmit={closeModal}
                 formId="modal-action"
                 popupStyles={{ width: "750px", overflow: "auto" }}
-                className="rc-citizen-consent-form-wrapper-2"
+                style={{ minHeight: "45px", height: "auto", width: "160px" }}
                 hideSubmit={true}
                 headerBarMainStyle={{ margin: "0px", height: "35px" }}
 
             >
                 {url ?
-                    <div className="rc-citizen-consent-form-wrapper-3">
+                    <div style={{ width: "auto", height: "91vh", overflow: "hidden" }}>
                         <iframe
                             // allowfullscreen="true"
                             scrollbar={"none"}
@@ -59,7 +59,7 @@ const CitizenConsentForm = ({ t, styles, mdmsConfig = "", setMdmsConfig, labels 
                             src={`${url}`}
                         ></iframe>
                     </div> : 
-                    <div className="rc-citizen-consent-form-fullwidth">
+                    <div className="flex justify-center items-center" style={{ width: "100%", height: "100px" }}>
                         {t("COMMON_URL_NOT_FOUND")}
                     </div>}
 

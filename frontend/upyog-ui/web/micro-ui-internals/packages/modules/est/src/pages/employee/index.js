@@ -55,9 +55,11 @@ const EmployeeApp = ({ path }) => {
     <AppContainer>
       <div className={layoutStyles.estEmployeeLayout}>
         {!hideNav ? (
-          <div className={`est-employee-nav ${isMobile ? "margin-0" : "margin-minus-4"}`}>
+          <div
+            className="flex items-center" style={{ marginLeft: isMobile ? "0" : "-4px" }}
+          >
             <BackButton location={location} />
-            <span className="est-index-spacing">|</span>
+            <span className="inline-block" style={{ margin: "0 5px 16px" }}>|</span>
             <BreadCrumb
               style={
                 isMobile

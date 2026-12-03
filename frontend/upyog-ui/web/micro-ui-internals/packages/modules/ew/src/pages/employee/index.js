@@ -75,7 +75,7 @@ const EmployeeApp = ({ path }) => {
   return (
     <React.Fragment>
       <div className="ground-container">
-        <div className="ew-index-spacing">
+        <div style={{ marginLeft: "12px" }}>
           <EWBreadCrumbs location={location} />
         </div>
         <Routes>

@@ -93,14 +93,14 @@ const OBPSResponse = (props) => {
             applicationNumber={applicationData?.applicationNo}
             info={getApplicationNoLabel()}
             successful={applicationData?.status == "PERMIT REVOCATION" || applicationData?.status == "REJECTED" ? false : true}
-            className="obps-acknowledgement-container-padding"
+            style={{ padding: "10px" }}
             headerStyles={{ fontSize: "32px", wordBreak: "break-word" }}
           />
-          <CardText className="obps-obpsresponse-card">{getSubHeaderMessage()}</CardText>
+          <CardText style={{ paddingBottom: "10px", marginBottom: "10px" }}>{getSubHeaderMessage()}</CardText>
           {applicationData?.status == "PERMIT REVOCATION" ?
-            <div className="primary-label-btn d-grid obps-edcracknowledgement-bottom-spacing" onClick={printReciept}>
+            <div className="primary-label-btn d-grid" style={{ marginLeft: "unset", marginBottom: "10px", padding: "0px 8px" }} onClick={printReciept}>
               <svg width="20" height="23" viewBox="0 0 20 23" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M19.3334 8H14V0H6.00002V8H0.666687L10 17.3333L19.3334 8ZM0.666687 20V22.6667H19.3334V20H0.666687Z" fill="#a82227" />
+                <path d="M19.3334 8H14V0H6.00002V8H0.666687L10 17.3333L19.3334 8ZM0.666687 20V22.6667H19.3334V20H0.666687Z" fill="var(--primary-main)" />
               </svg>
               {t("BPA_REVOCATION_PDF_LABEL")}
             </div> : null
@@ -111,34 +111,34 @@ const OBPSResponse = (props) => {
                 {(applicationData?.status == "PENDING_APPL_FEE" || applicationData?.status == "PENDING_FEE" || applicationData?.status == "PENDING_SANC_FEE_PAYMENT") && billData?.length > 0 && isPayButtonEnable ?
                   <div>
                     <Link to={getPaymentURL(true)}>
-                      <SubmitBar label={t("WF_BPA_PAY")} className="obps-obpsresponse-spacing" />
+                      <SubmitBar label={t("WF_BPA_PAY")} style={{ margin: "10px 0px 0px 0px" }} />
                     </Link>
                     <Link to={`/upyog-ui/citizen`} >
                       <LinkButton label={t("CORE_COMMON_GO_TO_HOME")} />
                     </Link>
                   </div> :
                   <Link to={{ pathname: `/upyog-ui/citizen` }}>
-                    <SubmitBar label={t("CORE_COMMON_GO_TO_HOME")} className="obps-obpsresponse-spacing-2" />
+                    <SubmitBar label={t("CORE_COMMON_GO_TO_HOME")} style={{ margin: "10px 10px 0px 0px" }} />
                   </Link>}
               </div>
               :
-              <ActionBar className="obps-obpsresponse-flex-row">
+              <ActionBar className="flex justify-end" style={{ alignItems: "baseline" }}>
                 <div>
                   {(applicationData?.status == "PENDING_APPL_FEE" || applicationData?.status == "PENDING_FEE" || applicationData?.status == "PENDING_SANC_FEE_PAYMENT") && billData?.length > 0 && isPayButtonEnable ?
                     <div>
                       <SubmitBar
                         label={t("WF_BPA_PAY")}
                         onSubmit={getPaymentURLEmployee}
-                        className="obps-obpsresponse-spacing"
+                        style={{ margin: "10px 0px 0px 0px" }}
                       />
                       <Link to={`/upyog-ui/employee`} >
                         {/* <LinkButton label={t("CORE_COMMON_GO_TO_HOME")} /> */}
-                        <span className="obps-obpsresponse-spacing-3">{t("CORE_COMMON_GO_TO_HOME")}</span>
+                        <span className="text-primary-main" style={{ margin: "0px 10px" }}>{t("CORE_COMMON_GO_TO_HOME")}</span>
                       </Link>
                     </div> : <SubmitBar
                       label={t("CORE_COMMON_GO_TO_HOME")}
                       onSubmit={onSubmit}
-                      className="obps-obpsresponse-spacing-2"
+                      style={{ margin: "10px 10px 0px 0px" }}
                     />}
                 </div>
               </ActionBar>

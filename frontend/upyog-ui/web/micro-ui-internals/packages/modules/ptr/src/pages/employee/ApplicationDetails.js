@@ -174,10 +174,10 @@ const ApplicationDetails = () => {
 
     return (
     <div>
-      <div className={`${"employee-application-details"} ptr-application-details-bottom-spacing`}>
+      <div className={"employee-application-details"} style={{ marginBottom: "15px" }}>
         <Header styles={{ marginLeft: "0px", paddingTop: "10px", fontSize: "32px" }}>{t("PTR_PET_APPLICATION_DETAILS")}</Header>
-        <div className="ptr-application-details-flex-row"> 
-        <div className="ptr-application-details-wrapper">
+        <div className="flex items-center" style={{ zIndex: "10", flexDirection:"row-reverse", marginTop:"-25px" }}> 
+        <div style={{zIndex: "10",  position: "relative"}}>
         {dowloadOptions && dowloadOptions.length > 0 && (
           <MultiLink
             className="multilinkWrapper"
@@ -214,7 +214,7 @@ const ApplicationDetails = () => {
 
       {/* link added for the renewal application */}
       {(appDetailsToShow?.applicationData?.applicationData?.status == "Expired") && <Link to={`/upyog-ui/employee/ptr/petservice/revised-application`}  >
-        <SubmitBar className="ptr-pet-application-bottom-spacing" label={"Renewal"} />
+        <SubmitBar style={{ marginBottom: "5px" }} label={"Renewal"} />
       </Link>}
 
     </div>

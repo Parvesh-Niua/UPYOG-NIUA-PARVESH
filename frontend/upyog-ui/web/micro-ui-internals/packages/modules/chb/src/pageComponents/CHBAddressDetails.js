@@ -169,7 +169,7 @@ const CHBAddressDetails = ({ t, config, onSelect, userType, formData, value = fo
       {window.location.href.includes("/citizen") ? <Timeline currentStep={3} /> : <Timeline currentStep={3} />}
       <Card>
         <CardSubHeader>
-        <div className="chb-chbaddress-details-fullwidth">
+        <div className="flex justify-between" style={{ width: "100%" }}>
           {value?.bookingSlotDetails && value.bookingSlotDetails.length > 0
             ? formatSlotDetails(value.bookingSlotDetails)
             : null}
@@ -196,7 +196,7 @@ const CHBAddressDetails = ({ t, config, onSelect, userType, formData, value = fo
             value={pincode}
             onChange={setAddressPincode}
             placeholder="Enter Pincode"
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{width:user.type==="EMPLOYEE"?"50%":"86%" }}
             ValidationRequired={true}
             validation={{
               pattern: "[0-9]{6}",
@@ -215,7 +215,7 @@ const CHBAddressDetails = ({ t, config, onSelect, userType, formData, value = fo
             name="city"
             value={city?.name || ""}
             placeholder={"City Auto Select"}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{width:user.type==="EMPLOYEE"?"50%":"86%" }}
             onChange={setCity}
             disabled={true}
           />
@@ -228,7 +228,7 @@ const CHBAddressDetails = ({ t, config, onSelect, userType, formData, value = fo
             name="locality"
             value={locality?.name || ""}
             placeholder={"Locality Auto Select"}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{width:user.type==="EMPLOYEE"?"50%":"86%" }}
             onChange={selectLocality}
             disabled={true}
           />
@@ -242,7 +242,7 @@ const CHBAddressDetails = ({ t, config, onSelect, userType, formData, value = fo
             value={streetName}
             placeholder={"Enter Street Name"}
             onChange={setApplicantStreetName}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{width:user.type==="EMPLOYEE"?"50%":"86%" }}
             ValidationRequired={true}
             {...(validation = {
               pattern: "^[a-zA-Z0-9 ,\\-]+$",
@@ -260,7 +260,7 @@ const CHBAddressDetails = ({ t, config, onSelect, userType, formData, value = fo
             value={houseNo}
             placeholder={"Enter House No"}
             onChange={setApplicantHouseNo}
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : "form-field-width--citizen-86"}
+            style={{width:user.type==="EMPLOYEE"?"50%":"86%" }}
             ValidationRequired={true}
             {...(validation = {
               isRequired: true,
@@ -279,7 +279,7 @@ const CHBAddressDetails = ({ t, config, onSelect, userType, formData, value = fo
             value={landmark}
             placeholder={"Enter Landmark"}
             onChange={setApplicantLandmark}
-            className="chb-chbaddress-details-wrapper"
+            style={{ width: "50%" }}
             ValidationRequired={true}
             {...(validation = {
               isRequired: true,

@@ -54,6 +54,7 @@ const Profile = ({ info, stateName, t }) => {
         <img
           className="img-responsive img-circle img-Profile"
           src={profilePic ? profilePic : defaultImage}
+          style={{ objectFit: "cover", objectPosition: "center" }}
         />
       </div>
       <div id="profile-name" className="label-container name-Profile">
@@ -75,7 +76,7 @@ const Profile = ({ info, stateName, t }) => {
   );
 };
 const PoweredBy = () => (
-  <div className="digit-footer">
+  <div className="digit-footer" style={{ marginBottom: 0 }}>
   </div>
 );
 
@@ -114,14 +115,6 @@ export const CitizenSideBar = ({ isOpen, isMobile = false, toggleSidebar, onLogo
     // sessionStorage.clear();
     navigate(`${APPLICATION_PATH}/citizen/core/edcr/scrutiny`);
 };
-  /**
-   * If the mobile/citizen drawer is closed, do not mount or render anything to the DOM.
-   * This prevents the <Loader /> from rendering in the background behind the fixed TopBar on page reload.
-   */
-  if (!isOpen && isMobile) {
-    return null;
-  }
-
   if (islinkDataLoading || isLoading || !isFetched) {
     return <Loader />;
   }
@@ -153,8 +146,8 @@ export const CitizenSideBar = ({ isOpen, isMobile = false, toggleSidebar, onLogo
       {
         text: (
           <React.Fragment>
-            <span className="sidebar-helpline-title">{t("CS_COMMON_HELPLINE")}</span>
-            <div className="telephone sidebar-helpline-telephone">
+            {t("CS_COMMON_HELPLINE")}
+            <div className="telephone" style={{ marginTop: "-10%" }}>
               <div className="link">
                 <a href={`tel:${filteredTenantContact}`}>{filteredTenantContact}</a>
               </div>
@@ -177,25 +170,18 @@ export const CitizenSideBar = ({ isOpen, isMobile = false, toggleSidebar, onLogo
       })
       linkData.FSM = FSM;
     }
-    const dynamicModuleItems = [];
-    Object.keys(linkData || {}).forEach((key) => {
-      if (linkData[key]?.[0]?.sidebar === "digit-ui-links" || linkData[key]?.[0]?.sidebar === "upyog-ui-links") {
-        dynamicModuleItems.push({
-          type: linkData[key][0]?.sidebarURL?.includes("upyog-ui") || linkData[key][0]?.sidebarURL?.includes("digit-ui") ? "link" : "external-link",
-          text: t(`ACTION_TEST_${Digit.Utils.locale.getTransformedLocale(key)}`),
-          links: linkData[key],
-          icon: linkData[key][0]?.leftIcon,
-          link: linkData[key][0]?.sidebarURL,
-          moduleKey: key,
-        });
-      }
-    });
-    dynamicModuleItems.sort((a, b) =>
-      String(a?.text || "").localeCompare(String(b?.text || ""), undefined, { sensitivity: "base" })
-    );
-    if (dynamicModuleItems.length > 0) {
-      menuItems.splice(1, 0, ...dynamicModuleItems);
-    }
+    Object.keys(linkData || {})
+      ?.sort((x, y) => y.localeCompare(x))
+      ?.map((key) => {
+        if (linkData[key][0]?.sidebar === "digit-ui-links")
+          menuItems.splice(1, 0, {
+            type: linkData[key][0]?.sidebarURL?.includes("upyog-ui") ? "link" : "external-link",
+            text: t(`ACTION_TEST_${Digit.Utils.locale.getTransformedLocale(key)}`),
+            links: linkData[key],
+            icon: linkData[key][0]?.leftIcon,
+            link: linkData[key][0]?.sidebarURL,
+          });
+      });
   } else {
     data?.actions
       .filter((e) => e.url === "url" && e.displayName !== "Home")
@@ -277,6 +263,6 @@ export const CitizenSideBar = ({ isOpen, isMobile = false, toggleSidebar, onLogo
       setSearch={setSearch}
     />
   ) : (
-    <StaticCitizenSideBar logout={onLogout} linkData={linkData} islinkDataLoading={islinkDataLoading} />
+    <StaticCitizenSideBar logout={onLogout} />
   );
 };

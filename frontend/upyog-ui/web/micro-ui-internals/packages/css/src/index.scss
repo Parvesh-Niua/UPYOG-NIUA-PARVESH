@@ -57,9 +57,9 @@
 @import "./components/citizenInfoLabel.scss";
 @import "./components/roundedLabel.scss";
 @import "./components/changeLanguage.scss";
-@import "./components/metricsTable.scss";
+@import "./components//metricsTable.scss";
 @import "./components/filters.scss";
-@import "./components/charts.scss";
+@import "./components//charts.scss";
 @import "./components/summary.scss";
 @import "./components/multiLink.scss";
 @import "./components/info-banner.scss";
@@ -79,10 +79,9 @@
 @import "./components/OnGroundEventCard.scss";
 @import "./components/PopupHeadingLabel.scss";
 @import "./components/staticSideBar.scss";
-@import "./components/footer.scss";
 @import "./components/hoc/index.scss";
 @import "./components/FAQ.scss";
-@import "./components/howItWorks.scss";
+@import "./components//howItWorks.scss";
 @import "./components/staticDynamicMessages.scss";
 @import "./components/toggleSwitch.scss";
 @import "./components/plusMinus.scss";
@@ -90,8 +89,6 @@
 @import "./components/dynamicFormField.scss";
 @import "./components/dynamicCheckPage.scss";
 @import "./components/dynamicObjectRenderer.scss";
-@import "./components/chatbot.scss";
-@import "./components/UpyogBot.scss";
 
 @import "./pages/employee/index.scss";
 @import "./pages/employee/cardfix.scss";
@@ -106,7 +103,6 @@
 @import "./pages/employee/oldMobileInbox.scss";
 @import "./pages/employee/dss.scss";
 @import "./pages/employee/iframe.scss";
-@import "./pages/employee/application-details-modern.scss";
 
 @import "./pages/citizen/payment/payment-type.scss";
 @import "./pages/citizen/container.scss";
@@ -123,34 +119,14 @@
 @import "./components/ndc.scss";
 @import "./components/geoLocationWithDigipin.scss";
 @import "./components/applicationDetailsContent.scss";
-@import "./components/LoginLayout.scss";
-@import "./pages/citizen/AllServices.scss";
-@import "./pages/citizen/module.scss";
-@import "./pages/citizen/pt-home.scss";
-@import "./pages/citizen/property-information-modern.scss";
-@import "./pages/citizen/my-properties-modern.scss";
-@import "./pages/citizen/my-applications-modern.scss";
-@import "./pages/citizen/citizen-application-details-modern.scss";
-@import "./pages/citizen/my-payments-modern.scss";
-@import "./pages/citizen/citizen-search-modern.scss";
-@import "./pages/citizen/citizen-bill-details-modern.scss";
-@import "./pages/citizen/citizen-ws-modern.scss";
-@import "./pages/citizen/obps-my-applications-modern.scss";
-@import "./pages/citizen/citizen-audit-modern.scss";
-@import "./pages/citizen/citizen-ndc-modern.scss";
+
 
 .display-none {
   display: none;
 }
-
-.primary-label-btn {
+.primary-label-btn{
   margin: 10px auto 0px !important;
 }
-
-.primary-label-btn--form {
-  margin: 20px auto 0 auto !important;
-}
-
 .p-unset {
   padding: unset !important;
 }
@@ -163,7 +139,6 @@
   @apply flex;
   gap: 12px;
 }
-
 .rm-mb {
   margin-bottom: unset !important;
 }
@@ -217,21 +192,21 @@
 }
 
 .home-link {
-  margin-left: 16px;
-  margin-bottom: 16px;
+  margin-left: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
 
   a {
-    color: #1d70b8;
+    color: var(--link-normal);
   }
 }
 
 .clear-search-label {
-  color: #a82227;
+  color: var(--focus);
   cursor: pointer;
 }
 
 .search-submit-bar {
-  margin-top: 32;
+  margin-top: var(--spacing-xl);
   margin-left: auto;
 }
 
@@ -239,8 +214,8 @@
   @apply flex justify-between items-center;
 
   .download-button {
-    color: a82227;
-    margin-left: 8px;
+    color: var(--primary-main);
+    margin-left: var(--spacing-sm);
   }
 }
 
@@ -248,21 +223,21 @@
   @apply flex mb-sm;
 
   .download-button {
-    color: #a82227;
-    margin-left: 8px;
+    color: var(--focus);
+    margin-left: var(--spacing-sm);
     white-space: nowrap;
 
   }
 }
 
 .check-page-link-button {
-  color: #a82227 !important;
+  color: var(--focus) !important;
 }
 
 .pt-application-download-btn {
   display: flex;
   justify-content: flex-end;
-  margin: 0px 8px;
+  margin: 0px var(--spacing-sm);
 }
 
 .form-pt-dropdown-only {
@@ -270,7 +245,6 @@
     position: unset;
   }
 }
-
 .application-table-container {
   @apply mt-lg ml-lg flex-1;
 }
@@ -280,18 +254,18 @@
   gap: 10px;
 
   svg {
-    fill: #a82227;
+    fill: var(--focus);
   }
 
-  color: #5a1166;
+  color: var(--disabled);
 
   cursor: pointer;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   width: fit-content;
 }
 
 .primaryColor {
-  color: #0b0c0c !important;
+  color: var(--text-primary) !important;
 }
 
 @media (hover: hover) {
@@ -324,17 +298,14 @@
 .react-time-picker {
   width: 194px;
   height: 2.5rem;
-
   &__wrapper {
-    border: 2px solid #0b0c0c;
-    padding-left: 16px;
+    border: var(--border-width-md) solid var(--text-primary);
+    padding-left: var(--spacing-md);
   }
-
   &__inputGroup__input {
     @apply px-sm;
     line-height: 2.5rem;
-    min-width: 16px;
-
+    min-width: var(--spacing-md);
     &:focus {
       outline: 2px solid black;
     }
@@ -351,7 +322,6 @@ input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-
 input[type="number"] {
   -moz-appearance: textfield;
 }
@@ -364,10 +334,8 @@ input[type="number"] {
     flex: 1;
     max-height: 75vh;
     overflow: scroll;
-    -ms-overflow-style: none;
-    /* IE and Edge */
-    scrollbar-width: none;
-    /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
 
     &::-webkit-scrollbar {
       display: none;
@@ -376,7 +344,7 @@ input[type="number"] {
 }
 
 .bill-summary {
-  border: #e8e7e6 solid 1px;
+  border: var(--border) solid var(--border-width-sm);
   @apply bg-grey-light w-full;
 
   .bill-account-details {
@@ -402,25 +370,25 @@ input[type="number"] {
 
     .value {
       @apply w-1/2 font-bold text-right;
-      font-size: 18px;
+      font-size: var(--font-size-lg);
     }
   }
 }
 
 .bill-payment-amount {
   @apply sticky bottom-0 bg-white;
-  padding-bottom: 32px;
+  padding-bottom: var(--spacing-xl);
 
   .payment-amount-front {
     @apply absolute z-10 w-10 flex justify-center items-center;
-    background-color: #efefef;
+    background-color: var(--grey-bg);
     padding: 7px 12px;
-    color: #9a9a9a;
+    color: var(--grey-dark);
   }
 }
 
 .text-indent-xl input {
-  text-indent: 40px;
+  text-indent: var(--spacing-2xl);
 }
 
 .select-payment-type {
@@ -429,14 +397,14 @@ input[type="number"] {
   padding-bottom: 25px;
 
   .value {
-    font-size: 20px;
+    font-size: var(--font-size-xl);
   }
 }
 
 .cheque-date {
   @apply flex items-center mb-lg;
-  border: 2px solid #0b0c0c;
-  border-radius: 2px;
+  border: var(--border-width-md) solid var(--text-primary);
+  border-radius: var(--border-width-md);
 
   input {
     @apply outline-none w-full;
@@ -460,8 +428,8 @@ input[type="number"] {
 
 .ifsc-field {
   @apply flex items-center mb-lg;
-  border: 2px solid #0b0c0c;
-  border-radius: 2px;
+  border: var(--border-width-md) solid var(--text-primary);
+  border-radius: var(--border-width-md);
 
   input {
     @apply outline-none w-full;
@@ -470,7 +438,6 @@ input[type="number"] {
     text-indent: 5px;
     padding: 6px 0px;
   }
-
   button {
     @apply outline-none;
     border: 0px;
@@ -481,7 +448,6 @@ input[type="number"] {
 
 .text-input {
   @apply relative w-full;
-
   input {
     &:hover {
       @apply border-2 border-solid border-primary-main;
@@ -507,8 +473,8 @@ input[type="number"] {
 }
 
 .submit-bar-search {
-  margin-top: 32px;
-  margin-left: 16px;
+  margin-top: var(--spacing-xl);
+  margin-left: var(--spacing-md);
   max-width: 256px;
 }
 
@@ -528,7 +494,7 @@ input[type="number"] {
 }
 
 .underline {
-  border-color: #e7e6e6;
+  border-color: var(--border);
   @apply mb-sm;
 }
 
@@ -555,44 +521,41 @@ input[type="number"] {
 }
 
 
-.edcr-citizen-inbox {
-  thead th:first-child {
-    min-width: 100px;
-  }
+.edcr-citizen-inbox{ 
+   thead th:first-child{
+  min-width:100px; 
+}
 
 }
 
 .error-boundary {
   width: 100vw;
   height: 100vh;
-  font-size: 16px;
+  font-size: var(--font-size-md);
   font-family: sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
   position: absolute !important;
-
   .error-container {
     display: flex;
     width: 400px;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-
     h1 {
-      font-size: 32px;
-      font-weight: bold;
+      font-size: var(--spacing-xl);
+      font-weight: var(--weight-bold);
     }
-
     button {
-      height: 40px;
+      height: var(--spacing-2xl);
       width: 153px;
       border-radius: 0px;
-      padding: 8px 24px;
+      padding: var(--spacing-sm) var(--spacing-lg);
       color: white;
       cursor: pointer;
-      background-color: #a82227;
+      background-color: var(--focus);
     }
   }
 }
@@ -602,7 +565,7 @@ input[type="number"] {
   width: 300px;
   background-color: rgb(218, 100, 100);
   margin: 5px;
-  border: 2px solid #222;
+  border: var(--border-width-md) solid #222;
   border-radius: 3px;
   padding: 3px;
 }
@@ -610,12 +573,10 @@ input[type="number"] {
 .full-width-card {
   width: 92vw !important;
 }
-
 .full-employee-card-link {
   width: 100% !important;
   margin: 7px 0px;
 }
-
 .full-employee-card-height {
   height: unset !important;
 }
@@ -624,18 +585,15 @@ input[type="number"] {
   .full-employee-card-height {
     height: 196px !important;
   }
-
   .full-employee-card-link {
     width: 30% !important;
   }
-
   .full-width-card {
     @apply w-full !important;
   }
 }
-
-.applications-list-container {}
-
+.applications-list-container {
+}
 .complaint-summary {
   @media (min-width: 780px) {
     flex: 1 0 auto;
@@ -650,11 +608,10 @@ input[type="number"] {
     display: flex;
     justify-content: center;
     margin-top: 1rem;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
   }
 }
-
 @media (min-width: 780px) {
   .citizen-card-container {
     padding-left: 15px;
@@ -664,7 +621,6 @@ input[type="number"] {
 }
 
 @media (min-width: 780px) {
-
   .citizen-obps-wrapper,
   .selection-card-wrapper,
   .fsm-citizen-wrapper,
@@ -678,146 +634,21 @@ input[type="number"] {
   .mcollect-citizen,
   .ws-citizen-wrapper,
   .noc-citizen,
-  .tl-citizen,
-  .chb-citizen,
-  .pet-citizen,
-  .gis-citizen {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 16px 28px 40px !important;
-    margin-top: 0 !important;
-    box-sizing: border-box !important;
-    display: block !important;
+  .tl-citizen {
+    width: calc(100% - 219px);
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+    margin-top: 1rem;
   }
 }
-
-/* Citizen full-width layout and card enhancements */
-.citizen .main-body,
-.citizen-home-container,
-.pt-citizen,
-.ws-citizen-wrapper,
-.citizen-obps-wrapper,
-.fsm-citizen-wrapper,
-.pgr-citizen-wrapper,
-.bill-citizen,
-.bills-citizen-wrapper,
-.payer-bills-citizen-wrapper,
-.engagement-citizen-wrapper,
-.citizen-all-services-wrapper,
-.mcollect-citizen,
-.noc-citizen,
-.tl-citizen,
-.chb-citizen,
-.pet-citizen,
-.gis-citizen {
-
-  .pt-index-full-width,
-  .chb-index-fullwidth,
-  .ptr-ptracknowledgement-fullwidth {
-    width: 100% !important;
-    max-width: 100% !important;
-    display: block !important;
-  }
-
-  .app-container {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 0 16px !important;
-    box-sizing: border-box !important;
-
-    form {
-      width: 100% !important;
-      max-width: 100% !important;
-
-      .card,
-      .employeeCard {
-        max-width: 100% !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-      }
-    }
-  }
-
-  form {
-    width: 100% !important;
-    max-width: 100% !important;
-
-    .card,
-    .employeeCard {
-      max-width: 100% !important;
-      width: 100% !important;
-      box-sizing: border-box !important;
-    }
-  }
-
-  .card,
-  .employeeCard {
-    max-width: 100% !important;
-    width: 100% !important;
-    margin: 10px 0 20px 0 !important;
-    box-sizing: border-box !important;
-    border-radius: 8px !important;
-  }
-}
-
-.citizen .main-body {
-  .back-btn2 {
-    display: inline-flex !important;
-    align-items: center !important;
-    margin-top: 8px !important;
-    margin-bottom: 16px !important;
-    margin-left: 0 !important;
-    cursor: pointer !important;
-    font-size: 15px !important;
-    font-weight: 600 !important;
-    color: #ffffff;
-    border-bottom: none !important;
-    gap: 6px !important;
-
-    svg,
-    img {
-      width: 18px !important;
-      height: 18px !important;
-    }
-
-    p {
-      margin: 0 !important;
-      color: #000000 !important;
-    }
-
-    &.moduleLinkHomePageBackButton {
-      color: #ffffff !important;
-
-      p {
-        color: #ffffff !important;
-      }
-    }
-  }
-
-
-}
-
-.back-btn2.moduleLinkHomePageBackButton,
-.back-btn2 .moduleLinkHomePageBackButton {
-  color: #ffffff !important;
-
-  p {
-    color: #ffffff !important;
-  }
-}
-
 @media only screen and (max-width: 768px) {
-
   /* For mobile phones: */
   .error-boundary {
     height: 75vh;
   }
 }
-
 .employee-app-wrapper {
-  height: calc(100vh - 96px);
-  overflow-y: auto;
-  overflow-x: hidden;
+  min-height: calc(100vh - 8em);
 }
 
 .ws-custom-wrapper {
@@ -826,11 +657,9 @@ input[type="number"] {
     flex-direction: row-reverse !important;
     width: 100% !important;
     align-items: center;
-
     button {
       width: 240px !important;
     }
-
     p {
       width: unset;
       margin-right: 1rem;
@@ -852,14 +681,13 @@ input[type="number"] {
 
   .old-value-null-wrapper {
     visibility: hidden;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
+    padding-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
   }
-
   .row {
     color: #b1b4b6;
-    font-weight: 700;
-    font-size: 16px;
+    font-weight: var(--weight-bold);
+    font-size: var(--font-size-md);
   }
 }
 
@@ -874,93 +702,83 @@ input[type="number"] {
 .connection-details-old-value-wrapper,
 .plumber-details-old-value-wrapper {
   flex: 1 1 auto;
-
   .old-value-null-wrapper {
     visibility: hidden;
-    padding-bottom: 8px;
-    margin-bottom: 8px;
+    padding-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
   }
-
   .row {
     color: #b1b4b6;
-    font-weight: 700;
-    font-size: 16px;
+    font-weight: var(--weight-bold);
+    font-size: var(--font-size-md);
   }
 }
 
 .modal-header-ws {
   padding: 1rem;
-  font-weight: 400;
+  font-weight: var(--weight-regular);
 }
-
 .modal-body-ws {
   padding: 1rem;
-  font-weight: 700;
-  color: #0b0c0c;
-  font-size: 24px;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  font-size: var(--font-size-2xl);
   margin-bottom: 1rem;
 }
-
 .privacy-icon {
   cursor: pointer;
 }
-
 .privacy-icon:hover {
   path {
     fill: rgba(244, 119, 56, 1);
   }
 }
 
-.employee-app-wrapper {
-  margin-top: 95px;
+.employee-app-wrapper{
+min-height: calc(100vh - 8em);
 }
-
-.submit-bar header {
+.submit-bar header{
   line-height: 2.0rem !important;
 }
-
-.logo-removeBorderRadiusLogo svg {
+.logo-removeBorderRadiusLogo svg{
   width: 50px;
   height: 60px;
 }
 
 .icon-banner-employee {
-  background-color: #d7aefc !important;
+    background-color:#d7aefc !important;
 }
-
-.icon-banner-employee svg {
-  background-color: #bf2f3b !important;
-  width: 40px;
-  height: 40px;
+.icon-banner-employee svg{
+  background-color: var(--primary-main) !important;
+  width: var(--spacing-2xl);
+  height: var(--spacing-2xl);
 }
-
-.inboxButton {
-  border: none;
-  color: white;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 14px;
-  margin: 4px 2px;
-  cursor: pointer;
-  height: fit-content;
-  border-radius: 5px;
-  font-family: sans-serif;
-  font-weight: 700;
+.inboxButton{
+    border: none;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: var(--font-size-sm);
+    margin: var(--spacing-xs) 2px;
+    cursor: pointer;
+    height: fit-content;
+    border-radius: 5px;
+    font-family: sans-serif;
+    font-weight: var(--weight-bold);
 }
-
-.employee .inboxButton {
+.employee .inboxButton{
   padding: 5px 15px;
-  background: #ba2b36
+  background: var(--primary-main);
 }
-
-.citizen .inboxButton {
+.citizen .inboxButton{
   padding: 15px;
   font-size: 1.2rem
 }
 
 @media screen and (max-width: 768px) {
-  .citizen .inboxButton {
+  .citizen .inboxButton{
     font-size: 1rem;
   }
 }
+

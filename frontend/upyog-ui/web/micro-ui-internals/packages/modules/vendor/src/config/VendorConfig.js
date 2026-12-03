@@ -207,7 +207,7 @@ const VendorConfig = (t, disabled = false) => {
           hideInEmployee: false,
           key: "serviceType",
           component: "SelectServiceType",
-          disable: false,
+          disable: disabled,
           texts: {
             headerCaption: "",
             header: "CS_COMMON_CHOOSE_GENDER",

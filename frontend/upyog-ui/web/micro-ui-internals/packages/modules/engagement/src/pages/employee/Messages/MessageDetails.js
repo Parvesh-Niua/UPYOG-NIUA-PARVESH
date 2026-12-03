@@ -41,8 +41,8 @@ const DocumentDetails = ({ t, data, documents, paymentDetails }) => {
         const docName = docUrl ? decodeURIComponent(docUrl.split("?")?.[0]?.split("/")?.pop()?.slice(13)) : "";
         return (
           <Fragment key={index}>
-            <div className="eng-message-details-bottom-spacing">
-              <div className="eng-message-details-text-style">{t(`BPA_${document?.documentType}`)}</div>
+            <div className="p-sm rounded-sm border border-solid border-border bg-grey-light mb-xl" style={{ maxWidth: "940px" }}>
+              <div className="text-md font-bold">{t(`BPA_${document?.documentType}`)}</div>
               {docUrl && (
                 <a target="_" href={docUrl}>
                   <PDFSvg />
@@ -166,7 +166,7 @@ const MessageDetails = () => {
         actionSaveLabel={t('PUBLIC_BRDCST_DELETE')}
         actionSaveOnSubmit={handleDelete}
         >
-          <Card className="eng-mark-active-card">
+          <Card style={{ boxShadow: "none" }}>
             <CardText>{t(`PUBLIC_BRDCST_DELETE_TEXT`)}</CardText>
           </Card>
         </Modal>

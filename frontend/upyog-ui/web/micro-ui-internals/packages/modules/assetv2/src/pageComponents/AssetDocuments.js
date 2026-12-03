@@ -203,7 +203,7 @@ function AssetSelectDocument({
 
 
   return (
-    <div className="assetv2-asset-documents-bottom-spacing">
+    <div className="mb-lg">
       {doc?.hasDropdown ? (
         <LabelFieldPair>
           <CardLabel className="card-label-smaller">{t(doc?.code.replaceAll(".", "_")) + "  *"}</CardLabel>

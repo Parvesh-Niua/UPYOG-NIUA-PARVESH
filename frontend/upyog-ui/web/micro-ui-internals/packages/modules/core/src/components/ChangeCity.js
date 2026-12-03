@@ -21,21 +21,13 @@ const ChangeCity = (prop) => {
 
   const handleChangeCity = (city) => {
     const loggedInData = Digit.SessionStorage.get("citizen.userRequestObject");
-    const filteredRoles = Digit.SessionStorage.get("citizen.userRequestObject")?.info?.roles?.filter((role) => role.tenantId === city.value);
+    const filteredRoles = Digit.SessionStorage.get("citizen.userRequestObject")?.info?.roles?.filter(role => role.tenantId === city.value);
     if (filteredRoles?.length > 0) {
       loggedInData.info.roles = filteredRoles;
       loggedInData.info.tenantId = city?.value;
     }
     Digit.SessionStorage.set("Employee.tenantId", city?.value);
     Digit.UserService.setUser(loggedInData);
-    if (city?.value) {
-      localStorage.setItem("Employee.tenant-id", city.value);
-      localStorage.setItem("tenant-id", city.value);
-    }
-    if (loggedInData?.info) {
-      localStorage.setItem("user-info", JSON.stringify(loggedInData.info));
-      localStorage.setItem("Employee.user-info", JSON.stringify(loggedInData.info));
-    }
     setDropDownData(city);
     if (window.location.href.includes("/upyog-ui/employee/")) {
       const redirectPath = location.state?.from || "/upyog-ui/employee";
@@ -60,37 +52,23 @@ const ChangeCity = (prop) => {
   }, [dropDownData]);
 
   // if (isDropdown) {
-  const currentTenant = Digit.SessionStorage.get("Employee.tenantId");
-  const currentCityLabel =
-    selectCityData?.find((cityValue) => cityValue.value === (dropDownData?.value || currentTenant))?.label ||
-    prop?.t(`TENANT_TENANTS_${stringReplaceAll(currentTenant, ".", "_")?.toUpperCase()}`) ||
-    "Select City";
-
   return (
-    <div style={prop?.mobileView ? { color: "#767676" } : {}} className={prop.classes || "nav-city-change"}>
+    <div style={prop?.mobileView ? {color: "var(--text-secondary)"} : {}}>
       <Dropdown
         option={selectCityData}
-        selected={selectCityData.find((cityValue) => cityValue.value === (dropDownData?.value || currentTenant))}
+        selected={selectCityData.find((cityValue) => cityValue.value === dropDownData?.value)}
         optionKey={"label"}
         select={handleChangeCity}
-        showArrow={false}
         freeze={true}
-        customSelector={
-          <div className="nav-city-selector">
-            <span className="nav-city-text">{currentCityLabel}</span>
-            <svg className="nav-dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M7 10l5 5 5-5z" />
-            </svg>
-          </div>
-        }
+        customSelector={<label className="cp">{prop?.t(`TENANT_TENANTS_${stringReplaceAll(Digit.SessionStorage.get("Employee.tenantId"), ".", "_")?.toUpperCase()}`)}</label>}
       />
     </div>
   );
   // } else {
   //   return (
   //     <React.Fragment>
-  //       <div className="custom-style">City</div>
-  //       <div className="language-selector" className="custom-style">
+  //       <div style={{ marginBottom: "5px" }}>City</div>
+  //       <div className="language-selector flex" style={{ flexWrap: "wrap" }}>
   //         {selectCityData?.map((city, index) => (
   //           <div className="language-button-container" key={index}>
   //             <CustomButton

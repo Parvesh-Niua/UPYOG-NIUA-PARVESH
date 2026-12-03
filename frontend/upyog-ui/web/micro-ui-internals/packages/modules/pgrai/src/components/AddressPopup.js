@@ -70,7 +70,7 @@ const AddressPopup = ({ t, isOpen, onClose, onSubmit }) => {
         overflowY: "hidden",
       }}
     >
-      <div className="pgrai-address-popup-wrapper">
+      <div style={{ boxShadow: "none" }}>
         <AddressDetails t={t} formData={formData} onSelect={setFormData} />
       </div>
     </Modal>

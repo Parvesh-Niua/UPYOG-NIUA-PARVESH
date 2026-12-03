@@ -127,10 +127,10 @@ const ApplicationDetails = () => {
   return (
     <React.Fragment>
       <div className="cardHeaderWithOptions" style={isMobile ? {} : {maxWidth:"960px", display:"flex", alignItems:"center"}}>
-        <div  className="fsm-application-details-wrapper">
+        <div  className="text-left" style={{ flexGrow:1 }}>
         <Header>{t("CS_FSM_APPLICATION_DETAIL_TITLE_APPLICATION_DETAILS")}</Header>
         </div>
-        <div className="fsm-application-details-flex-row">
+        <div className="flex items-center justify-end" style={{ flexDirection:"row-reverse", marginTop:"-25px", gap:"10px" }}>
         {dowloadOptions && dowloadOptions.length > 0 && !showReceiptOptions && (
           <MultiLink
             className="multilinkWrapper"
@@ -139,9 +139,9 @@ const ApplicationDetails = () => {
             options={dowloadOptions}
           />
         )}   
-        <LinkButton label={t("VIEW_TIMELINE")} className="fsm-application-details-action-btn" onClick={handleViewTimeline}></LinkButton>
+        <LinkButton label={t("VIEW_TIMELINE")} className="text-primary-main" onClick={handleViewTimeline}></LinkButton>
         </div> 
-        <div className="fsm-application-details-flex-row-2">
+        <div className="flex items-center" style={{ flexDirection:"row-reverse", gap:"10px", marginTop:"-25px", zIndex:"10" }}>
         {receiptOptions && receiptOptions.length > 0 && showReceiptOptions && (
           <MultiLink
             className="multilinkWrapper"
@@ -152,7 +152,7 @@ const ApplicationDetails = () => {
         )}   
         </div>    
       </div>
-      <Card className="fsm fsm-registry-inbox-wrapper">
+      <Card className="fsm" style={{ position: "relative" }}>
         {application?.applicationDetails?.map(({ title, value, child, caption, map }, index) => {
           return (
             <KeyNote key={index} keyValue={t(title)} note={t(value) || ((!map || !child) && "N/A")} caption={t(caption)}>

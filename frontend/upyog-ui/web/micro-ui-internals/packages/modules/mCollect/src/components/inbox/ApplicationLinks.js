@@ -16,7 +16,7 @@ const InboxLinks = ({ parentRoute, businessService, allLinks, headerText }) => {
   }, []);
 
   const GetLogo = () => (
-    <div className="header mc-application-links-wrapper">
+    <div className="header justify-start">
       <span className="logo">
         <ShippingTruck />
       </span>{" "}
@@ -25,7 +25,7 @@ const InboxLinks = ({ parentRoute, businessService, allLinks, headerText }) => {
   );
 
   return (
-    <Card className="employeeCard filter mc-application-links-card">
+    <Card style={{ paddingRight: 0, marginTop: 0 }} className="employeeCard filter">
       <div className="complaint-links-container">
         {GetLogo()}
         <div className="body">

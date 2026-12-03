@@ -52,12 +52,12 @@ const DesktopInbox = (props) => {
     result = <Loader />;
   } else if (props?.data?.table?.length === 0) {
     result = (
-      <Card className="obps-index-card">
+      <Card style={{ marginTop: 20 }}>
         {
           t("CS_MYAPPLICATIONS_NO_APPLICATION")
             .split("\\n")
             .map((text, index) => (
-              <p key={index} className="obps-index-centered">
+              <p key={index} className="text-center">
                 {text}
               </p>
             ))
@@ -120,7 +120,7 @@ const DesktopInbox = (props) => {
           </div>
         </div>
       )}
-      <div className="obps-building-plan-scrutiny-wrapper">
+      <div style={{ flex: 1 }}>
         <SearchApplication
           t={t}
           onSearch={props.onSearch}
@@ -129,7 +129,7 @@ const DesktopInbox = (props) => {
           isInboxPage={!props?.isSearch}
           searchParams={props.searchParams}
         />
-        <div className="result obps-desktop-inbox-spacing">
+        <div className="result" style={{ marginLeft: "24px", flex: 1 }}>
           {result}
         </div>
       </div>

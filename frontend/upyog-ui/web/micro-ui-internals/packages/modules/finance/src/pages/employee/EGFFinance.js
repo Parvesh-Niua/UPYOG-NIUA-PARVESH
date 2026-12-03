@@ -37,9 +37,6 @@ const EGFFinance = () => {
   if (menuUrl.startsWith("/finance")) {
     menuUrl = menuUrl.substring("/finance".length);
   }
-  if (menuUrl.startsWith("/egf")) {
-    menuUrl = menuUrl.substring("/egf".length);
-  }
   if (location.search) {
     menuUrl += location.search;
   }
@@ -144,8 +141,7 @@ const EGFFinance = () => {
         name="erp_iframe"
         id="erp_iframe"
         height={winheight}
-        width="100%"
-        className="fin-egffinance-hidden"
+        width="100%" className="hidden" style={{ border: "none" }}
         title="EGF Finance"
       />
 

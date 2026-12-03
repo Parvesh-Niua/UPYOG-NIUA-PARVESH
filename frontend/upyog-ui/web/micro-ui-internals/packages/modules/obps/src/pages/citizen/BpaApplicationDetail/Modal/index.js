@@ -4,18 +4,18 @@ import { configAcceptApplication } from "../config/Approve";
 import { configTermsAndConditions } from "../config/TermsAndConditions";
 
 const Heading = (props) => {
-  return <h1 className="heading-m BPAheading-m obps-index-header">{props.label}</h1>;
+  return <h1 style={{marginLeft:"22px"}} className="heading-m BPAheading-m">{props.label}</h1>;
 };
 
 const Close = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg">
-    <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="#0B0C0C" />
+    <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="var(--text-primary)" />
   </svg>
 );
 
 const CloseBtn = (props) => {
   return (
-    <div className="icon-bg-secondary obps-index-wrapper-2" onClick={props.onClick}>
+    <div className="icon-bg-secondary bg-white" onClick={props.onClick}>
       <Close />
     </div>
   );
@@ -109,7 +109,7 @@ const ActionModal = ({ t, closeModal, submitAction, actionData, action, applicat
       actionSaveOnSubmit={() => {}}
       formId="modal-action"
       isDisabled={false}
-      //className="custom-style"
+      //style={{height: "auto", padding: "10px"}}
       isOBPSFlow={true}
       popupStyles={mobileView?{width:"720px"}:{}}
       style={!mobileView?{minHeight: "45px", height: "auto", width:"107px",paddingLeft:"0px",paddingRight:"0px"}:{minHeight: "45px", height: "auto",width:"160px"}}
@@ -130,13 +130,13 @@ const ActionModal = ({ t, closeModal, submitAction, actionData, action, applicat
         /> : null
       }
       {termsData ?
-        <div className="obps-index-wrapper-3">
-          <div className="obps-index-wrapper-4">
-            <div className="obps-index-spacing-3">{t("TERMS_AND_CONDITIONS")}</div>
-            {config?.data && config?.data?.map((value, index) => <div className="obps-index-wrapper-5">{`${value}`}</div>)}
+        <div style={{height: "100%"}}>
+          <div style={{ height: "95%" }}>
+            <div className="text-lg font-bold" style={{ paddingBottom: "16px", color :"#000000" }}>{t("TERMS_AND_CONDITIONS")}</div>
+            {config?.data && config?.data?.map((value, index) => <div style={{ height: "90%", overflow: "auto"}}>{`${value}`}</div>)}
           </div>
-          <div className="obps-index-flex-row-2">
-            <ButtonSelector label={t("BPA_GO_BACK_LABEL")} onSubmit={closeModal} className="obps-index-action-btn-2"/>
+          <div className="flex justify-center" style={{ minHeight: "5%" }}>
+            <ButtonSelector label={t("BPA_GO_BACK_LABEL")} onSubmit={closeModal} style={{minWidth: "240px"}}/>
           </div>
         </div> : null
       }

@@ -39,7 +39,7 @@ function ApplicationDetailsActionBar({ workflowDetails, displayMenu, onActionSel
   return (
     <React.Fragment>
       {!workflowDetails?.isLoading && isMenuBotton && !isSingleButton && !isAction && (
-        <ActionBar style={ActionBarStyle} className="app-details-action-bar-override">
+        <ActionBar style={{...ActionBarStyle}}>
           {displayMenu && (workflowDetails?.data?.actionState?.nextActions || workflowDetails?.data?.nextActions) ? (
             <Menu
               localeKeyPrefix={forcedActionPrefix || `WF_EMPLOYEE_${businessService?.toUpperCase()}`}
@@ -54,7 +54,7 @@ function ApplicationDetailsActionBar({ workflowDetails, displayMenu, onActionSel
             modified === uuid || modified == null ? (
               <SubmitBar ref={menuRef} label={t("WF_TAKE_ACTION")} onSubmit={() => setDisplayMenu(!displayMenu)} />
             ) : (
-              <CardLabel className="tmpl-application-details-action-bar-required-asterisk">{`${t("EW_ALERT_ANOTHER_VENDOR")}`}</CardLabel>
+              <CardLabel className="font-bold" style={{ color: "red", font: "30px" }}>{`${t("EW_ALERT_ANOTHER_VENDOR")}`}</CardLabel>
             )
           ) : (
             <SubmitBar ref={menuRef} label={t("WF_TAKE_ACTION")} onSubmit={() => setDisplayMenu(!displayMenu)} />
@@ -63,9 +63,9 @@ function ApplicationDetailsActionBar({ workflowDetails, displayMenu, onActionSel
         </ActionBar>
       )}
       {!workflowDetails?.isLoading && !isMenuBotton && isSingleButton && !isAction && (
-        <ActionBar style={ActionBarStyle} className="app-details-action-bar-override">
+        <ActionBar style={{...ActionBarStyle}}>
           <button
-              className={`${"submit-bar"} tmpl-application-details-action-bar-action-btn`}
+              className="submit-bar text-lg text-white"
               name={actions?.[0]?.action}
               value={actions?.[0]?.action}
               onClick={(e) => { onActionSelect(actions?.[0] || {})}}>

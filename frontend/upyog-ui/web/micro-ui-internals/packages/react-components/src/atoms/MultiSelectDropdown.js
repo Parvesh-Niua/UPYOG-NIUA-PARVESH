@@ -80,16 +80,16 @@ const MultiSelectDropdown = ({ options, optionsKey, selected = [], onSelect, def
   }
 
   const MenuItem = ({ option, index }) => (
-    <div key={index} style={isOBPSMultiple ? (index%2 !== 0 ?{background : "#EEEEEE"}:{}):{}}>
+    <div key={index} style={isOBPSMultiple ? (index%2 !== 0 ?{background : "var(--grey-mid)"}:{}):{}}>
       <input
         type="checkbox"
         value={option[optionsKey]}
         checked={alreadyQueuedSelectedState.find((selectedOption) => selectedOption[optionsKey] === option[optionsKey]) ? true : false}
         onChange={(e) => isPropsNeeded?onSelectToAddToQueue(e, option,props):isOBPSMultiple?onSelectToAddToQueue(e, option,BlockNumber):onSelectToAddToQueue(e, option)}
-        className="rc-multi-select-dropdown-fullwidth"
+        style={{minWidth: "24px", width: "100%"}}
       />
       <div className="custom-checkbox">
-        <CheckSvg className="rc-multi-select-dropdown-icon"/>
+        <CheckSvg style={{innerWidth: "24px", width: "24px"}}/>
       </div>
       <p className="label" style={index === optionIndex ? {
                     opacity: 1,

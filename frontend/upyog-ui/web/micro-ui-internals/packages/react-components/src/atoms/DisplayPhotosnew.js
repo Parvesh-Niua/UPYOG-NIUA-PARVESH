@@ -5,17 +5,17 @@ import {PDFSvg} from "./svgindex"
 const ImageOrPDFIcon = ({source, index, last=false, onClick, selectedIndex, drawingNo }) => {
   const isSelected = selectedIndex === index;
   return Digit.Utils.getFileTypeFromFileStoreURL(source) === "pdf" ?
-  <div className="rc-display-photos-flex-row">
-    <a target="_blank" href={source} className="rc-display-photos-spacing" key={index}>
-      <div className="rc-display-photos-flex-row-2">
-        <PDFSvg className="rc-display-photos-icon" width="100px" height="100px" minWidth="100px" />
+  <div className="flex justify-start" style={{ flexWrap: "wrap", alignContent: "center" }}>
+    <a target="_blank" href={source} style={{ minWidth: "100px", marginRight: "10px", maxWidth: "100px", height: "auto" }} key={index}>
+      <div className="flex justify-center">
+        <PDFSvg className="p-sm" style={{ background: "#f6f6f6", width:"100px" }} width="100px" height="100px" minWidth="100px" />
       </div>
     </a>
   </div>
   :
   <div>
-  <img className={`photo-thumb-200 ${isSelected ? "photo-selected-border" : ""}`} key={index} src={source}{...(last ? {className:"last" } : {})}alt="issue thumbnail" onClick={() => onClick(source, index)}/>
-  <div className="rc-display-photos-top-spacing">
+  <img style={{width:"200px", padding:"3px",height:"200px", margin:"8px",border: isSelected ? "4px solid black" : "none"}} key={index} src={source}{...(last ? {className:"last" } : {})}alt="issue thumbnail" onClick={() => onClick(source, index)}/>
+  <div className="text-sm" style={{ marginTop: "12px", marginLeft:"12px", marginBottom:"5px" }}>
         {drawingNo}
   </div>
   </div>
@@ -30,7 +30,7 @@ const DisplayPhotosnew = (props) => {
     }
   };
   return (
-    <div className="photos-wrap rc-display-photos-grid-container">
+    <div className="photos-wrap" style={{display:"grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))" }}>
       {props.srcs.thumbs.map((source, index) => {
         return <ImageOrPDFIcon {...{source, index, ...props}} last={index === props.srcs.length - 1} selectedIndex={selectedIndex} onClick={handleImageClick} drawingNo={props.srcs.drawingNo[index]}/>   
       })}

@@ -206,7 +206,7 @@ const VendorSearchApplication = ({ tenantId, isLoading, t, onSubmit, data, count
           <SearchField className="submit">
             <SubmitBar label={t("ES_COMMON_SEARCH")} submit />
             <p
-              className="vnd-search-application-top-spacing"
+              style={{ marginTop: "10px" }}
               onClick={() => {
                 reset({
                   fromDate: fromDateFormatted,
@@ -227,11 +227,11 @@ const VendorSearchApplication = ({ tenantId, isLoading, t, onSubmit, data, count
           </SearchField>
         </SearchForm>
         {!isLoading && data?.display ? (
-          <Card className="vnd-search-application-card">
+          <Card style={{ marginTop: 20 }}>
             {t(data.display)
               .split("\\n")
               .map((text, index) => (
-                <p key={index} className="vnd-search-application-centered">
+                <p key={index} className="text-center">
                   {text}
                 </p>
               ))}

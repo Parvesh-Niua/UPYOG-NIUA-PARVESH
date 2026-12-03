@@ -188,14 +188,14 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
         
       <React.Fragment>
             {/* Group 1: Basic Purchase Information */}
-      <div className="assetv2-new-asset-grid-container">
+      <div className="rounded-md p-md" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '30px', border: "1px solid rgb(101 43 43)" }}>
       {assetDetails?.assetParentCategory === "LAND" && (
         <div>
           <div>
             {`${t("AST_SURVEY_NUMBER")}`}
-            <div className="tooltip assetv2-new-asset-spacing">
+            <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
               <InfoBannerIcon />
-              <span className="tooltiptext assetv2-asset-all-details-bottom-spacing">
+              <span className="tooltiptext" style={{ whiteSpace: "pre-wrap", fontSize: "small", wordWrap: "break-word", width: "300px", marginLeft: "15px", marginBottom: "-10px" }}>
                 {`${t("ASSET_SURVEY_NUMBER")}`}
               </span>
             </div>
@@ -214,17 +214,17 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
               type: "text",
               title: t("PT_NAME_ERROR_MESSAGE"),
             })}
-            className="assetv2-new-asset-fullwidth"
+            style={{ width: "100%" }}
           />
         </div>
       )}
 
       <div>
         <div>
-          {`${t("AST_PURCHASE_DATE")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-          <div className="tooltip assetv2-new-asset-spacing">
+          {`${t("AST_PURCHASE_DATE")}`} <span style={{ color: "red" }}>*</span>
+          <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
             <InfoBannerIcon />
-            <span className="tooltiptext assetv2-asset-all-details-bottom-spacing">
+            <span className="tooltiptext" style={{ whiteSpace: "pre-wrap", fontSize: "small", wordWrap: "break-word", width: "300px", marginLeft: "15px", marginBottom: "-10px" }}>
               {`${t("ASSET_PURCHASE_DATE")}`}
             </span>
           </div>
@@ -237,7 +237,7 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
           name={"purchaseDate"}
           value={assetDetails["purchaseDate"]}
           onChange={handleInputChange}
-          className="assetv2-new-asset-fullwidth"
+          style={{ width: "100%" }}
           max={new Date().toISOString().split("T")[0]}
           rules={{
             required: t("CORE_COMMON_REQUIRED_ERRMSG"),
@@ -248,7 +248,7 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
 
       <div>
         <div>
-          {`${t("AST_PURCHASE_ORDER")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+          {`${t("AST_PURCHASE_ORDER")}`} <span style={{ color: "red" }}>*</span>
         </div>
         <TextInput
           t={t}
@@ -264,16 +264,16 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
             type: "text",
             title: t("PT_NAME_ERROR_MESSAGE"),
           })}
-          className="assetv2-new-asset-fullwidth"
+          style={{ width: "100%" }}
         />
       </div>
 
       <div>
         <div>
-          {`${t("AST_LIFE")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-          <div className="tooltip assetv2-new-asset-spacing">
+          {`${t("AST_LIFE")}`} <span style={{ color: "red" }}>*</span>
+          <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
             <InfoBannerIcon />
-            <span className="tooltiptext assetv2-asset-all-details-bottom-spacing">
+            <span className="tooltiptext" style={{ whiteSpace: "pre-wrap", fontSize: "small", wordWrap: "break-word", width: "300px", marginLeft: "15px", marginBottom: "-10px" }}>
               {`${t("ASSET_USEFUL_LIFECYCLE")} `}
             </span>
           </div>
@@ -292,20 +292,20 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
             type: "number",
             title: t("PT_NAME_ERROR_MESSAGE"),
           })}
-          className="assetv2-new-asset-fullwidth"
+          style={{ width: "100%" }}
         />
       </div>
-       <div className="assetv2-new-asset-bottom-spacing">
+       <div style={{ marginBottom: '30px' }}>
       <div>
-        {`${t("AST_LOCATION_DETAILS")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-        <div className="tooltip assetv2-new-asset-spacing">
+        {`${t("AST_LOCATION_DETAILS")}`} <span style={{ color: "red" }}>*</span>
+        <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
           <InfoBannerIcon />
-          <span className="tooltiptext assetv2-asset-all-details-bottom-spacing">
+          <span className="tooltiptext" style={{ whiteSpace: "pre-wrap", fontSize: "small", wordWrap: "break-word", width: "300px", marginLeft: "15px", marginBottom: "-10px" }}>
             {`${t("ASSET_LOCATION_DETAILS")} `}
           </span>
         </div>
       </div>
-      <div className="assetv2-asset-all-details-wrapper-2">
+      <div style={{ position: "relative" }}>
         <TextInput
           t={t}
           type={"text"}
@@ -314,7 +314,7 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
           name={"location"}
           value={assetDetails["location"] || ""}
           onChange={handleInputChange}
-          className="assetv2-astdesktop-inbox-wrapper"
+          style={{ flex: 1 }}
           ValidationRequired={false}
           {...(validation = {
             isRequired: true,
@@ -324,8 +324,18 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
           })}
         />
         <div
-          className="butt-icon assetv2-asset-all-details-clickable-2"
+          className="butt-icon"
           onClick={() => fetchCurrentLocation("location")}
+          style={{
+            position: "absolute",
+            right: "0",
+            top: "50%",
+            transform: "translateY(-50%)",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            padding: "2px 5px",
+          }}
         >
           <LocationIcon styles={{ width: "16px", border: "none" }} className="fill-path-primary-main" />
         </div>
@@ -333,7 +343,7 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
 
       {/* {assetDetails?.location && (
         <div>
-          <button className="custom-style" onClick={() => setShowMap(true)}>
+          <button className="text-primary-main" onClick={() => setShowMap(true)}>
             Mark Asset on Map
           </button>
         </div>
@@ -363,13 +373,13 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
     </div>
 
       {assetDetails?.assetParentCategory !== "LAND" && (
-      <div className="assetv2-new-asset-grid-container">
+      <div className="rounded-md p-md" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '30px', border: "1px solid rgb(101 43 43)" }}>
         <div>
           <div>
-            {`${t("AST_INVOICE_DATE")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-            <div className="tooltip assetv2-new-asset-spacing">
+            {`${t("AST_INVOICE_DATE")}`} <span style={{ color: "red" }}>*</span>
+            <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
               <InfoBannerIcon />
-              <span className="tooltiptext assetv2-asset-all-details-bottom-spacing">
+              <span className="tooltiptext" style={{ whiteSpace: "pre-wrap", fontSize: "small", wordWrap: "break-word", width: "300px", marginLeft: "15px", marginBottom: "-10px" }}>
                 {`${t("ASSET_INVOICE_ISSUE_DATE")} `}
               </span>
             </div>
@@ -383,7 +393,7 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
             name={"invoiceDate"}
             value={assetDetails["invoiceDate"]}
             onChange={handleInputChange}
-            className="assetv2-new-asset-fullwidth"
+            style={{ width: "100%" }}
             min={assetDetails["purchaseDate"] || ""}
             disabled={!assetDetails["purchaseDate"]}
             rules={{
@@ -399,10 +409,10 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
 
         <div>
           <div>
-            {`${t("AST_INVOICE_NUMBER")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-            <div className="tooltip assetv2-new-asset-spacing">
+            {`${t("AST_INVOICE_NUMBER")}`} <span style={{ color: "red" }}>*</span>
+            <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
               <InfoBannerIcon />
-              <span className="tooltiptext assetv2-asset-all-details-bottom-spacing">
+              <span className="tooltiptext" style={{ whiteSpace: "pre-wrap", fontSize: "small", wordWrap: "break-word", width: "300px", marginLeft: "15px", marginBottom: "-10px" }}>
                 {`${t("ASSET_INVOICE_ISSUE_DATE")} `}
               </span>
             </div>
@@ -421,7 +431,7 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
               type: "text",
               title: t("PT_NAME_ERROR_MESSAGE"),
             })}
-            className="assetv2-new-asset-fullwidth"
+            style={{ width: "100%" }}
           />
         </div>
       </div>
@@ -430,13 +440,13 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
 
 
 
-    <div className="assetv2-new-asset-grid-container">
+    <div className="rounded-md p-md" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '30px', border: "1px solid rgb(101 43 43)" }}>
       <div>
         <div>
           {`${t("AST_MARKET_RATE")}`}
-          <div className="tooltip assetv2-new-asset-spacing">
+          <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
             <InfoBannerIcon />
-            <span className="tooltiptext assetv2-asset-all-details-bottom-spacing">
+            <span className="tooltiptext" style={{ whiteSpace: "pre-wrap", fontSize: "small", wordWrap: "break-word", width: "300px", marginLeft: "15px", marginBottom: "-10px" }}>
               {`${t("ASSET_MARKET_VALUE")} `}
             </span>
           </div>
@@ -456,16 +466,16 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
             type: "number",
             title: t("PT_NAME_ERROR_MESSAGE"),
           })}
-          className="assetv2-new-asset-fullwidth"
+          style={{ width: "100%" }}
         />
       </div>
 
       <div>
         <div>
-          {`${t("AST_PURCHASE_COST")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-          <div className="tooltip assetv2-new-asset-spacing">
+          {`${t("AST_PURCHASE_COST")}`} <span style={{ color: "red" }}>*</span>
+          <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
             <InfoBannerIcon />
-            <span className="tooltiptext assetv2-asset-all-details-bottom-spacing">
+            <span className="tooltiptext" style={{ whiteSpace: "pre-wrap", fontSize: "small", wordWrap: "break-word", width: "300px", marginLeft: "15px", marginBottom: "-10px" }}>
               {`${t("ASSET_PURCHASE_COST")} `}
             </span>
           </div>
@@ -485,16 +495,16 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
             type: "number",
             title: t("PT_NAME_ERROR_MESSAGE"),
           })}
-          className="assetv2-new-asset-fullwidth"
+          style={{ width: "100%" }}
         />
       </div>
 
       <div>
         <div>
-          {`${t("AST_ACQUISITION_COST")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-          <div className="tooltip assetv2-new-asset-spacing">
+          {`${t("AST_ACQUISITION_COST")}`} <span style={{ color: "red" }}>*</span>
+          <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
             <InfoBannerIcon />
-            <span className="tooltiptext assetv2-asset-all-details-bottom-spacing">
+            <span className="tooltiptext" style={{ whiteSpace: "pre-wrap", fontSize: "small", wordWrap: "break-word", width: "300px", marginLeft: "15px", marginBottom: "-10px" }}>
               {`${t("ASSET_ACQUISITION_COST")} `}
             </span>
           </div>
@@ -514,16 +524,16 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
             type: "number",
             title: t("PT_NAME_ERROR_MESSAGE"),
           })}
-          className="assetv2-new-asset-fullwidth"
+          style={{ width: "100%" }}
         />
       </div>
 
       <div>
         <div>
-          {`${t("AST_BOOK_VALUE")}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
-          <div className="tooltip assetv2-new-asset-spacing">
+          {`${t("AST_BOOK_VALUE")}`} <span style={{ color: "red" }}>*</span>
+          <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
             <InfoBannerIcon />
-            <span className="tooltiptext assetv2-asset-all-details-bottom-spacing">
+            <span className="tooltiptext" style={{ whiteSpace: "pre-wrap", fontSize: "small", wordWrap: "break-word", width: "300px", marginLeft: "15px", marginBottom: "-10px" }}>
               {`${t("ASSET_BOOK_VALUE")} `}
             </span>
           </div>
@@ -542,7 +552,7 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
             type: "text",
             title: t("PT_NAME_ERROR_MESSAGE"),
           })}
-          className="assetv2-new-asset-fullwidth"
+          style={{ width: "100%" }}
         />
       </div>
     </div>
@@ -550,7 +560,7 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
 
         
           {/* Dynamic Fields - 2 column grid */}
-    {/* <div className="custom-style">
+    {/* <div className="rounded-md p-md" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', border: '1px solid #ccc', boxShadow: 'rgb(0 0 0 / 26%) 0px 4px 24px' }}>
       {formJson.map((row, index) => {
         if (row.conditionalField) {
           const { dependsOn, showWhen } = row.conditionalField;
@@ -565,7 +575,7 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
       return (
         <div
           key={gIndex}
-          className="assetv2-new-asset-grid-container-2"
+          className="rounded-md p-md" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", border: "1px solid rgb(101 43 43)", marginBottom: "20px" }}
         >
           {group.map((row, index) => {
             console.log("roewowow",row);
@@ -579,10 +589,10 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
         return (
           <div key={index}>
             <div>
-              {`${t(row.code)}`} {row.isMandatory ? <span className="assetv2-asset-all-details-required-asterisk">*</span> : null}
-              <div className="tooltip assetv2-new-asset-spacing">
+              {`${t(row.code)}`} {row.isMandatory ? <span style={{ color: "red" }}>*</span> : null}
+              <div className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}>
                 <InfoBannerIcon />
-                <span className="tooltiptext assetv2-asset-all-details-bottom-spacing">
+                <span className="tooltiptext" style={{ whiteSpace: "pre-wrap", fontSize: "small", wordWrap: "break-word", width: "300px", marginLeft: "15px", marginBottom: "-10px" }}>
                   {`${t(row.code + "_INFO")} `}
                 </span>
               </div>
@@ -597,7 +607,7 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
                 name={row.name}
                 value={assetDetails[row.name]}
                 onChange={handleInputChange}
-                className="assetv2-new-asset-fullwidth"
+                style={{ width: "100%" }}
                 // max={new Date().toISOString().split("T")[0]}
                 rules={{
                   required: t("CORE_COMMON_REQUIRED_ERRMSG"),
@@ -639,11 +649,11 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
                   type: row.columnType,
                   title: t("PT_NAME_ERROR_MESSAGE"),
                 })}
-                className="assetv2-new-asset-fullwidth"
+                style={{ width: "100%" }}
                 readOnly={row.isReadOnly}
               />
             ) : row.addCurrentLocationButton === true ? (
-              <div className="assetv2-asset-all-details-wrapper-2">
+              <div style={{ position: "relative" }}>
                 <TextInput
                   t={t}
                   type={row.type}
@@ -652,7 +662,7 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
                   name={row.name}
                   value={assetDetails[row.name] || ""}
                   onChange={handleInputChange}
-                  className="assetv2-astdesktop-inbox-wrapper"
+                  style={{ flex: 1 }}
                   ValidationRequired={false}
                   {...(validation = {
                     isRequired: true,
@@ -662,8 +672,18 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
                   })}
                 />
                 <div
-                  className="butt-icon assetv2-asset-all-details-clickable-2"
+                  className="butt-icon"
                   onClick={() => fetchCurrentLocation(row.name)}
+                  style={{
+                    position: "absolute",
+                    right: "0",
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    padding: "2px 5px",
+                  }}
                 >
                   <LocationIcon styles={{ width: "16px", border: "none" }} className="fill-path-primary-main" />
                 </div>
@@ -683,7 +703,7 @@ const NewAsset = ({ t, config, onSelect, formData }) => {
                   type: row.columnType,
                   title: t("PT_NAME_ERROR_MESSAGE"),
                 })}
-                className="assetv2-new-asset-fullwidth"
+                style={{ width: "100%" }}
                 readOnly={row.isReadOnly}
               />
             )}

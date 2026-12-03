@@ -22,50 +22,18 @@
   background-color: white;
 }
 .employee-select-wrap {
-  position: relative;
-  width: 100%;
-  margin-bottom: 16px !important;
-  box-sizing: border-box;
+  @apply mb-lg relative;
 
   .select {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    height: 40px !important;
-    min-height: 40px !important;
-    max-height: 40px !important;
-    line-height: 40px !important;
-    background-color: #ffffff;
-    border: 1px solid #464646;
-    box-sizing: border-box;
-    cursor: pointer;
-
+    @apply relative block w-full h-10 border border-solid border-input-border;
     &:hover {
-      border: 2px solid #a82227;
+      @apply border-2 border-solid border-primary-main;
     }
+    input[type="text"] {
+      width: calc(100% - var(--spacing-xl));
+      background-color: transparent;
 
-    input[type="text"],
-    input {
-      background-color: transparent !important;
-      box-sizing: border-box !important;
-      cursor: pointer;
-      width: 100% !important;
-      height: 100% !important;
-      min-height: 100% !important;
-      max-height: 100% !important;
-      line-height: 38px !important;
-      padding: 0 32px 0 8px !important;
-      margin: 0 !important;
-      border: none !important;
-      outline: none !important;
-      box-shadow: none !important;
-      font-size: 16px !important;
-      color: #0b0c0c !important;
-      position: absolute;
-      z-index: 10;
-      top: 0;
-      left: 0;
+      @apply absolute z-10 w-full h-full outline-none text-text-primary text-form-field pl-sm;
     }
 
     p {
@@ -74,100 +42,47 @@
     }
 
     img {
-      position: absolute !important;
-      right: 8px !important;
-      top: 50% !important;
-      transform: translateY(-50%) !important;
-      margin: 0 !important;
-      pointer-events: none !important;
-      z-index: 20 !important;
-      width: 18px !important;
-      height: 18px !important;
+      @apply float-right h-6 w-6 mt-sm mr-sm;
     }
 
     svg {
-      position: absolute !important;
-      right: 8px !important;
-      top: 50% !important;
-      transform: translateY(-50%) !important;
-      margin: 0 !important;
-      pointer-events: none !important;
-      z-index: 20 !important;
-      width: 18px !important;
-      height: 18px !important;
+      @apply absolute right-0 float-right h-6 w-6 mt-sm mr-sm;
     }
   }
 
   .select-active {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    height: 40px !important;
-    min-height: 40px !important;
-    max-height: 40px !important;
-    line-height: 40px !important;
-    border: 2px solid #a82227 !important;
-    background-color: #ffffff !important;
-    box-sizing: border-box !important;
-    cursor: pointer;
+    @apply relative block w-full h-10 border-2 border-solid border-primary-main;
+    height: 2 rem !important;
+    border: var(--border-width-sm) solid black;
+    background-color: white;
 
-    input[type="text"],
-    input {
-      background-color: transparent !important;
-      box-sizing: border-box !important;
-      cursor: pointer;
-      width: 100% !important;
-      height: 100% !important;
-      min-height: 100% !important;
-      max-height: 100% !important;
-      line-height: 38px !important;
-      padding: 0 32px 0 8px !important;
-      margin: 0 !important;
-      border: none !important;
-      outline: none !important;
-      box-shadow: none !important;
-      font-size: 16px !important;
-      color: #0b0c0c !important;
-      position: absolute;
-      z-index: 10;
-      top: 0;
-      left: 0;
+    input[type="text"] {
+      width: calc(100% - var(--spacing-xl));
+      background-color: transparent;
+
+      @apply absolute z-10 w-full h-full outline-none text-text-primary text-form-field pl-sm;
     }
 
     p {
       @apply text-form-field text-text-primary float-left ml-sm;
+    }
+
+    p {
       padding-top: 9px;
     }
 
     img {
-      position: absolute !important;
-      right: 8px !important;
-      top: 50% !important;
-      transform: translateY(-50%) !important;
-      margin: 0 !important;
-      pointer-events: none !important;
-      z-index: 20 !important;
-      width: 18px !important;
-      height: 18px !important;
+      @apply float-right h-6 w-6 mt-sm mr-sm;
     }
 
     svg {
-      position: absolute !important;
-      right: 8px !important;
-      top: 50% !important;
-      transform: translateY(-50%) !important;
-      margin: 0 !important;
-      pointer-events: none !important;
-      z-index: 20 !important;
-      width: 18px !important;
-      height: 18px !important;
+      @apply absolute right-0 float-right h-6 w-6 mt-sm mr-sm;
     }
   }
 
   .options-card {
     width: 100% !important;
-    box-shadow: 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12), 0 5px 5px -3px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 var(--spacing-sm) 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12), 0 5px 5px -3px rgba(0, 0, 0, 0.2);
     max-height: 250px !important;
     overflow: auto;
     z-index: 1000 !important;
@@ -206,6 +121,7 @@
 }
 
 .employee-select-wrap--elipses {
+  width: 85% !important;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -219,7 +135,7 @@
     @apply relative block w-full h-10 border border-solid border-input-border;
 
     input[type="text"] {
-      width: calc(100% - 32px);
+      width: calc(100% - var(--spacing-xl));
       background-color: transparent;
 
       @apply absolute z-10 w-full h-full outline-none text-text-primary text-form-field pl-sm;
@@ -243,7 +159,7 @@
     @apply relative block w-full h-10 border-2 border-solid border-primary-main;
 
     input[type="text"] {
-      width: calc(100% - 32px);
+      width: calc(100% - var(--spacing-xl));
       background-color: transparent;
 
       @apply absolute z-10 w-full h-full outline-none text-text-primary text-form-field pl-sm;
@@ -270,7 +186,7 @@
 
   .options-card {
     width: 100% !important;
-    box-shadow: 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12), 0 5px 5px -3px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 var(--spacing-sm) 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12), 0 5px 5px -3px rgba(0, 0, 0, 0.2);
     @apply absolute z-20 mt-xs bg-white;
 
     p {
@@ -290,11 +206,11 @@
     width: 100%;
     height: 2.5rem;
     background-color: #fff;
-    font-size: 16px;
+    font-size: var(--font-size-md);
     line-height: 20px;
-    margin-bottom: 16px;
+    margin-bottom: var(--spacing-md);
     border-radius: 6px;
-    border: 1px solid #cccccc87;
+    border: var(--border-width-sm) solid #cccccc87;
     &.select-active {
       border-radius: 6px;
     }
@@ -302,4 +218,8 @@
   .options-card {
     border-radius: 6px;
   }
+}
+.employee-select-wrap .select img,
+.employee-select-wrap .select svg {
+  margin-top: 2px;
 }

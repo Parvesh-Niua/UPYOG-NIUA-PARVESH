@@ -162,7 +162,7 @@
                   <div>
                   <Header>{t("PTR_SEARCH_PET_APPLICATIONS")}</Header>
                   < Card className={"card-search-heading"}>
-                      <span className="ptr-search-application-wrapper">{t("Provide at least one parameter to search for an application")}</span>
+                      <span className="text-text-secondary">{t("Provide at least one parameter to search for an application")}</span>
                   </Card>
                   <SearchForm onSubmit={onSubmit} handleSubmit={handleSubmit}>
                   <SearchField>
@@ -268,7 +268,7 @@
                   </SearchField>
                   <SearchField className="submit">
                       <SubmitBar label={t("ES_COMMON_SEARCH")} submit />
-                      <p className="ptr-search-application-top-spacing"
+                      <p style={{marginTop:"10px"}}
                       onClick={() => {
                           reset({ 
                               applicationNumber: "", 
@@ -288,12 +288,12 @@
                       }}>{t(`ES_COMMON_CLEAR_ALL`)}</p>
                   </SearchField>
               </SearchForm>
-              {!isLoading && data?.display ? <Card className="ptr-ptrdesktop-inbox-card">
+              {!isLoading && data?.display ? <Card style={{ marginTop: 20 }}>
                   {
                   t(data.display)
                       .split("\\n")
                       .map((text, index) => (
-                      <p key={index} className="ptr-ptrdesktop-inbox-centered">
+                      <p key={index} className="text-center">
                           {text}
                       </p>
                       ))

@@ -46,7 +46,7 @@ const MobileInbox = ({ data, onFilterChange, onSearch, isLoading, searchParams }
   }
 
   return (
-    <div className="pgrai-mobile-inbox-container-padding">
+    <div style={{ padding: 0 }}>
       <div className="inbox-container">
         <div className="filters-container">
           <ApplicationLinks isMobile={true} />

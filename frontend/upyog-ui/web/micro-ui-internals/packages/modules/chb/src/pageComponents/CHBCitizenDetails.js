@@ -118,7 +118,7 @@ const CHBCitizenDetails
     }
     <Card>
         <CardSubHeader>
-          <div className="chb-chbaddress-details-fullwidth">
+          <div className="flex justify-between" style={{ width: "100%" }}>
           {value?.bookingSlotDetails && value.bookingSlotDetails.length > 0
             ? formatSlotDetails(value.bookingSlotDetails)
             : null}
@@ -146,7 +146,7 @@ const CHBCitizenDetails
           placeholder={"Enter Applicant Name"}
           value={applicantName}
           onChange={setOwnerName}
-          className={user.type === "EMPLOYEE" ? "form-field-width--employee-51-6" : ""}
+          style={{width:user.type==="EMPLOYEE"?"51.6%":null}}
           ValidationRequired = {true}
           {...(validation = {
             // isRequired: true,
@@ -162,7 +162,7 @@ const CHBCitizenDetails
         <MobileNumber
           value={mobileNumber}
           name="mobileNumber"
-          className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : ""}
+          style={{width:user.type==="EMPLOYEE"?"50%":null}}
           placeholder={"Enter Applicant Register Mobile Number"}
           onChange={(value) => setMobileNo({ target: { value } })}
           {...{ pattern: "[6-9]{1}[0-9]{9}", type: "tel", title: t("CORE_COMMON_APPLICANT_MOBILE_NUMBER_INVALID") }}
@@ -172,7 +172,7 @@ const CHBCitizenDetails
           <MobileNumber
             value={alternateNumber}
             name="alternateNumber"
-            className={user.type === "EMPLOYEE" ? "form-field-width--employee-50" : ""}
+            style={{width:user.type==="EMPLOYEE"?"50%":null}}
             placeholder={"Enter Alternate Mobile Number"}
             onChange={(value) => setAltMobileNo({ target: { value } })}
             {...{ required: false, pattern: "[6-9]{1}[0-9]{9}", type: "tel", title: t("CORE_COMMON_APPLICANT_MOBILE_NUMBER_INVALID") }}
@@ -187,7 +187,7 @@ const CHBCitizenDetails
           name="emailId"
           value={emailId}
           placeholder={"Enter Applicant Email Id"}
-          className={user.type === "EMPLOYEE" ? "form-field-width--employee-51-6" : ""}
+          style={{width:user.type==="EMPLOYEE"?"51.6%":null}}
           onChange={setOwnerEmail}
           ValidationRequired = {true}
           {...(validation = {

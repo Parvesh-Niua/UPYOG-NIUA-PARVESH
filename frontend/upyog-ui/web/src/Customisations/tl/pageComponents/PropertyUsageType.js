@@ -103,7 +103,7 @@ const TLUsageType = ({ t, config, onSelect, userType, formData, formState, setEr
           />
         </LabelFieldPair>
         {formState.touched[config.key] ? (
-          <CardLabelError className="custom-usage-label-error">
+          <CardLabelError style={{ width: "70%", marginLeft: "30%", fontSize: "12px", marginTop: "-21px" }}>
             {formState.errors?.[config.key]?.message}
           </CardLabelError>
         ) : null}

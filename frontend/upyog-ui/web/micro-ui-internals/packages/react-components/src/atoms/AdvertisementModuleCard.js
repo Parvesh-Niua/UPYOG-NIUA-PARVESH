@@ -36,41 +36,48 @@ const AdvertisementModuleCard = ({ imageSrc, title, location, poleNo, price, pat
   };
   return (
     <div
-      className="rc-advertisement-module-card-spacing"
+      className="bg-white rounded-md" style={{ border: "1px solid #ccc", overflow: "hidden", maxWidth: "30%", margin: "10px auto", minWidth: "24%" }}
     >
-      <div className="rc-advertisement-module-card-fullwidth">
+      <div style={{ width: "100%", height: "200px", position: "relative",padding: "10px"}}>
         <img
           src={imageSrc}
           alt="Advertisement"
-          className="rc-advertisement-module-card-fullwidth-2"
+          style={{
+            width: "100%",
+            height: "100%",
+            backgroundSize: "cover",
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "center",
+            minWidth: "0",
+          }}
         />
       </div>
-      <div className="rc-advertisement-module-card-container-padding">
-        <p className="rc-advertisement-module-card-spacing-2">{light}</p>
-        <h3 className="rc-advertisement-module-card-header">{title}</h3>
+      <div className="p-sm">
+        <p className="text-primary-main m-0">{light}</p>
+        <h3 className="font-bold my-xs">{title}</h3>
         <p>
           {location} (
-          <button type="button" className="rc-advertisement-module-card-action-btn">
+          <button type="button" className="text-primary-main ml-xs">
             View Map
           </button>
           )
         </p>
-        <div className="rc-advertisement-module-card-flex-row">
+        <div className="flex justify-between">
           <p>Pole No: {poleNo}</p>
           <p>₹ {price}</p>
         </div>
-        <div className="rc-advertisement-module-card-flex-row">
+        <div className="flex justify-between">
           <button
             type="button"
             onClick={handleViewAvailability}
-            className="rc-advertisement-module-card-action-btn-2"
+            className="bg-success rounded-sm text-white border-sm border-solid border-border py-xs px-sm"
           >
             View Availability
           </button>
           <button
             type="button"
             onClick={handleBookNow}
-            className="rc-advertisement-module-card-action-btn-3"
+            className="bg-primary-main rounded-sm text-white border-sm border-solid border-border py-xs px-sm"
           >
             Book Now
           </button>

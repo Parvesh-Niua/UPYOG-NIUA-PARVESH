@@ -80,20 +80,21 @@ const ApplicationDetails = () => {
   return (
     <Fragment>
       <div className="cardHeaderWithOptions" style={isMobile ? {} : {maxWidth:"980px"}}>
-        {/* <div className="custom-style"> */}
+        {/* <div className="flex"> */}
         <Header styles={{ fontSize: "32px", marginLeft: isMobile ? "0px" : "10px" }}>{t("BPA_TASK_DETAILS_HEADER")}</Header>
-        <div className="obps-index-flex-row">
+        <div className="flex items-center" style={{ zIndex: "10", flexDirection:"row-reverse", marginTop:"-25px" }}>
          
         {reciept_data?.Payments?.length > 0 && (
-          // <div className="custom-style">
+          // <div style={{right: "3%", top: "20px", position: "absolute"}}>
           <MultiLink
-            className="multilinkWrapper obps-index-wrapper"
+            className="multilinkWrapper"
             onHeadClick={() => setShowOptions(!showOptions)}
             displayOptions={showOptions}
             options={dowloadOptions}
+            style={{ top: "90px" }}
           />
         )}        
-        <LinkButton label={t("VIEW_TIMELINE")} className="obps-index-action-btn" onClick={handleViewTimeline}></LinkButton>
+        <LinkButton label={t("VIEW_TIMELINE")} className="text-primary-main" onClick={handleViewTimeline}></LinkButton>
         {/* </div> */}
         </div>
         
@@ -154,20 +155,20 @@ const ApplicationDetails = () => {
                       {t(`BPAREG_HEADER_${stringReplaceAll(document?.documentType?.toUpperCase(), ".", "_")}`)}
                     </CardSectionHeader>
                     {document?.info ? (
-                      <div className="obps-index-spacing-2">{`${t(
+                      <div className="text-xs text-text-secondary font-regular" style={{ lineHeight: "15px", margin: "10px 0px" }}>{`${t(
                         document?.info
                       )}`}</div>
                     ) : null}
                     <a target="_blank" href={documents[document.fileStoreId]?.split(",")[0]}>
                       <PDFSvg />
                     </a>
-                    <p className="obps-index-top-spacing">
+                    <p className="mt-sm text-md text-text-secondary font-regular" style={{ lineHeight: "19px" }}>
                       {t(`BPAREG_HEADER_${stringReplaceAll(document?.documentType?.toUpperCase(), ".", "_")}`)}
                     </p>
-                    {/* <p className="custom-style">{decodeURIComponent( documents[document.fileStoreId]?.split(",")[0]?.split("?")[0]?.split("/")?.pop()?.slice(13))}</p> */}
+                    {/* <p className="mt-sm font-bold text-md text-text-secondary font-regular" style={{ lineHeight: "19px" }}>{decodeURIComponent( documents[document.fileStoreId]?.split(",")[0]?.split("?")[0]?.split("/")?.pop()?.slice(13))}</p> */}
                   </div>
                   {License?.tradeLicenseDetail?.applicationDocuments?.length != index + 1 ? (
-                    <hr className="obps-obpsdocuments-holder-top-spacing" />
+                    <hr style={{ color: "#cccccc", backgroundColor: "#cccccc", height: "2px", marginTop: "20px", marginBottom: "20px" }} />
                   ) : null}
                 </Fragment>
               );

@@ -1,6 +1,5 @@
 import { CardText, CloseSvg, Modal } from "@nudmcdgnpm/digit-ui-react-components";
 import React from "react";
-import ReactDOM from "react-dom";
 import { useTranslation } from "react-i18next";
 
 const Heading = (props) => {
@@ -14,11 +13,11 @@ const Close = () => (
 );
 const CloseBtn = (props) => {
   return (
-    <div onClick={props?.onClick} style={props?.isMobileView ? { padding: 5 } : null}>
+    <div onClick={props?.onClick} style={ props?.isMobileView ? { padding: 5} : null}>
       {
         props?.isMobileView
           ? (<CloseSvg />)
-          : (<div className={`${"icon-bg-secondary"} core-logout-dialog-wrapper`}> <Close /> </div>)
+          : (<div className={"icon-bg-secondary"} style={{ backgroundColor: 'var(--text-secondary)'}}> <Close /> </div>)
       }
     </div>
   )
@@ -39,20 +38,26 @@ const LogoutDialog = ({ onSelect, onCancel, onDismiss }) => {
     }
   }
   React.useEffect(() => {
-    window.addEventListener("resize", onResize);
+    window.addEventListener("resize", () => {
+      onResize();
+    });
     return () => {
-      window.removeEventListener("resize", onResize);
+      window.addEventListener("resize", () => {
+        onResize();
+      });
     };
-  }, [isMobileView]);
-  const dialogContent = (
-    <div className="core-logout-portal-root">
-      {isMobileView
+  });
+  return (
+    isMobileView
       ? <Modal
         popupStyles={{
-          minHeight: "240px",
-          height: "auto",
-          maxHeight: "90vh",
+          height: "174px",
+          maxHeight: "174px",
           width: "324px",
+          position: "absolute",
+          top: "50%",
+          left: "50%",
+          transform: 'translate(-50%, -50%)',
         }}
         popupModuleActionBarStyles={{
           display: "flex",
@@ -64,7 +69,9 @@ const LogoutDialog = ({ onSelect, onCancel, onDismiss }) => {
           bottom: 0,
           padding: "18px",
         }}
-        className="core-logout-dialog-wrapper-2"
+        style={{
+          flex: 1,
+        }}
         popupModuleMianStyles={{
           padding: "18px",
         }}
@@ -76,7 +83,7 @@ const LogoutDialog = ({ onSelect, onCancel, onDismiss }) => {
         actionSaveOnSubmit={onSelect}
         formId="modal-action">
         <div>
-          <CardText className="core-logout-dialog-card">
+          <CardText style={{ margin: 0 }}>
             {t("CORE_LOGOUT_MOBILE_CONFIRMATION_MESSAGE") + " "}
           </CardText>
         </div>
@@ -93,17 +100,12 @@ const LogoutDialog = ({ onSelect, onCancel, onDismiss }) => {
         actionSaveOnSubmit={onSelect}
         formId="modal-action">
         <div>
-          <CardText className="core-logout-dialog-card-2">
+          <CardText style={{ marginBottom: "54px", marginLeft: "8px", marginRight: "8px" }}>
             {t("CORE_LOGOUT_WEB_CONFIRMATION_MESSAGE") + " "}
             <strong>{t("CORE_LOGOUT_MESSAGE")}?</strong>
           </CardText>
         </div>
-      </Modal>}
-    </div>
-  );
-
-  return typeof document !== "undefined"
-    ? ReactDOM.createPortal(dialogContent, document.body)
-    : dialogContent;
+      </Modal>
+  )
 }
 export default LogoutDialog;

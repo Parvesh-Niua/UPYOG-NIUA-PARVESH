@@ -137,7 +137,7 @@ const CHBSlotDetails
         }
         <Card>
         <CardSubHeader>
-        <div className="chb-chbaddress-details-fullwidth">
+        <div className="flex justify-between" style={{ width: "100%" }}>
           {value?.bookingSlotDetails && value.bookingSlotDetails.length > 0
             ? formatSlotDetails(value.bookingSlotDetails)
             : null}
@@ -204,7 +204,7 @@ const CHBSlotDetails
             placeholder={"Enter Purpose Description"}
             value={purposeDescription}
             onChange={setpurposeDescription}
-            className="chb-chbaddress-details-wrapper"
+            style={{ width: "50%" }}
             ValidationRequired={false}
             {...(validation = {
               isRequired: true,

@@ -12,10 +12,10 @@ const renderMultipleDocuments = (documents) => {
   let isMobile = window.Digit.Utils.browser.isMobile();
   if (!documents && !documents.length) return null;
   return (
-    <div className={`display-flex ${isMobile ? "flex-col-gap-40" : "flex-row-gap-100"}`}>
+    <div className="flex" style={{ flexDirection: isMobile ? 'column':'row', gap: isMobile ? '40px' : '100px' }}>
       {documents.map(({ fileStoreId, fileName }) => (
         <div className="documentDetails_pdf" key={fileStoreId}>
-          <div className="eng-document-details-wrapper" onClick={() => openUploadedDocument(fileStoreId, fileName)}>
+          <div style={{ width: '100px' }} onClick={() => openUploadedDocument(fileStoreId, fileName)}>
             <GenericFileIcon />
             <span className="cell-text">{fileName?.split(10)}</span>
           </div>
@@ -114,7 +114,7 @@ const DocumentDetails = () => {
       <ActionBar>
         {displayMenu ? (
           <Menu
-            className={isMobile ? "width-full" : "width-240"}
+            style={{ width: isMobile ? 'full' : '240px' }}
             localeKeyPrefix={"ES_CE"}
             options={Actions}
             t={t}

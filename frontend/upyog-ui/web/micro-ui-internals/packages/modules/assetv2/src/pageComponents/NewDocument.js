@@ -172,18 +172,26 @@ citizen/select-language
   }, [uploadedFile, selectedDocument, latitude, longitude, setDocuments]);
 
   return (
-    <div className="assetv2-asset-documents-bottom-spacing">
+    <div className="mb-lg">
      {doc?.hasDropdown && (
   <LabelFieldPair>
     {doc?.code === "OWNER.ASSETPHOTO" ? (
       <div>
-        {`${t(doc.code.replaceAll(".", "_"))}`} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+        {`${t(doc.code.replaceAll(".", "_"))}`} <span style={{ color: "red" }}>*</span>
         <div
-          className="tooltip assetv2-new-asset-spacing"
+          className="tooltip items-center" style={{ width: "12px", height: "5px", marginLeft: "10px", display: "inline-flex" }}
         >
           <InfoBannerIcon />
           <span
-            className="tooltiptext assetv2-asset-all-details-bottom-spacing"
+            className="tooltiptext"
+            style={{
+              whiteSpace: "pre-wrap",
+              fontSize: "small",
+              wordWrap: "break-word",
+              width: "300px",
+              marginLeft: "15px",
+              marginBottom: "-10px",
+            }}
           >
             {`${t(doc.code.replaceAll(".", "_") + "_INFO")}`}
           </span>
@@ -191,7 +199,7 @@ citizen/select-language
       </div>
     ) : (
       <CardLabel className="card-label-smaller">
-        {t(doc.code.replaceAll(".", "_"))} <span className="assetv2-asset-all-details-required-asterisk">*</span>
+        {t(doc.code.replaceAll(".", "_"))} <span style={{ color: "red" }}>*</span>
       </CardLabel>
     )}
   </LabelFieldPair>
@@ -207,7 +215,7 @@ citizen/select-language
             }}
             id={id}
             message={isUploading ? (
-              <div className="assetv2-asset-all-details-flex-row">
+              <div className="flex items-center" style={{ gap: '8px' }}>
                 <LoadingSpinner />
                 <span>Uploading...</span>
               </div>
@@ -221,7 +229,7 @@ citizen/select-language
         </div>
       </LabelFieldPair>
       {doc?.code === "OWNER.ASSETPHOTO" && latitude && longitude && (
-        <div className="assetv2-asset-all-details-centered">
+        <div className="text-center" style={{ marginTop: '10px' }}>
           <p><strong>{t("Location Details")}:</strong></p>
           <p>{t("Latitude")}: {latitude}</p>
           <p>{t("Longitude")}: {longitude}</p>

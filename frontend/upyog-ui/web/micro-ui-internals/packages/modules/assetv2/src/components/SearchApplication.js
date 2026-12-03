@@ -84,7 +84,6 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
 
     actionDetail &&
       actionDetail.map((opt) => {
-        const normalizedUrl = (opt.url || "").replace("/employee/asset/", "/employee/assetv2/");
 
         // this condition use for if asset asign then show return asset if asset not assign then show asset Assign
         if (
@@ -93,14 +92,14 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
         ) {
           actionMdms.push({
             label: t(opt.code),
-            link: `${normalizedUrl}${row?.original?.["applicationNo"]}`,
+            link: `${opt.url}${row?.original?.["applicationNo"]}`,
             code: opt.code
           });
         } else if ( opt.code !== "AST_RETURN" && opt.code !== "AST_ASSIGN") {
           // Push other options unconditionally
           actionMdms.push({
             label: t(opt.code),
-            link: `${normalizedUrl}${row?.original?.["applicationNo"]}`,
+            link: `${opt.url}${row?.original?.["applicationNo"]}`,
             code: opt.code
           });
         }
@@ -119,7 +118,7 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
         }
       });
       if(applicationDetails)
-      navigate("/upyog-ui/employee/assetv2/assetservice/asset-process-depreciation-response", { replace: true, state: { ProcessDepreciation: applicationDetails,  applicationNo} });
+      navigate("/upyog-ui/employee/asset/assetservice/asset-process-depreciation-response", { replace: true, state: { ProcessDepreciation: applicationDetails,  applicationNo} });
     } catch (error) {
       setShowToast({ error: true, label: t("CS_SOMETHING_WENT_WRONG") });
     }
@@ -136,7 +135,7 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
         return (
           <div>
             <span className="link">
-              <Link to={`/upyog-ui/employee/assetv2/assetservice/applicationsearch/application-details/${row.original?.["applicationNo"]}`}>
+              <Link to={`/upyog-ui/employee/asset/assetservice/applicationsearch/application-details/${row.original?.["applicationNo"]}`}>
                 {row.original?.["applicationNo"]}
               </Link>
             </span>
@@ -191,7 +190,7 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
         const menuRef = useRef();
 
         const toggleMenu = () => {
-          setIsMenuOpen((prev) => !prev);
+          setIsMenuOpen(!isMenuOpen);
         };
 
         const closeMenu = (e) => {
@@ -231,7 +230,7 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
               <React.Fragment>
                 <SubmitBar label={t("WF_TAKE_ACTION")} onSubmit={toggleMenu} />
                 {isMenuOpen && (
-                  <div className="assetv2-search-application-container-padding">
+                  <div className="bg-white rounded-sm p-sm absolute border border-solid border-border z-50">
                     {actionOptions
                   .filter(option => {
                     // Only show AST_CERTIFICATE if assetStatus is "0"
@@ -244,7 +243,7 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
                         <div
                           key={index}  // Ensure each element has a unique key
                           onClick={() => printReport(row.original?.["applicationNo"])}  // Wrap printReport in an arrow function
-                          className="assetv2-search-application-clickable"
+                          className="p-sm block text-black cursor-pointer"
                         >
                           {option.label}
                         </div>
@@ -252,7 +251,7 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
                         (<div
                           key={index}  // Ensure each element has a unique key
                           onClick={() => processDepreciation(row.original?.["applicationNo"], row.original?.["id"])}  // Wrap printReport in an arrow function
-                          className="assetv2-search-application-clickable"
+                          className="p-sm block text-black cursor-pointer"
                         >
                           {option.label}
                         </div>)
@@ -260,7 +259,7 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
                           <Link
                             key={index}  // Add key for the Link element as well
                             to={option.link}
-                            className="assetv2-search-application-container-padding-2"
+                            className="p-sm block text-black"
                           >
                             {option.label}
                           </Link>
@@ -277,7 +276,7 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
       },
       mobileCell: (original) => GetMobCell(original?.searchData?.["applicationNo"]),
     },
-  ]), [actionDetail, t])
+  ]), [])
 
   const onSort = useCallback((args) => {
     if (args.length === 0) return
@@ -372,7 +371,7 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
     <div>
       <Header>{t("ASSET_APPLICATIONS")}</Header>
       < Card className={"card-search-heading"}>
-        <span className="assetv2-search-application-wrapper">{t("Provide at least one parameter to search for an application")}</span>
+        <span className="text-text-secondary">{t("Provide at least one parameter to search for an application")}</span>
       </Card>
       <SearchForm onSubmit={onSubmit} handleSubmit={handleSubmit}>
         <SearchField>
@@ -428,7 +427,7 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
         </SearchField>
         <SearchField className="submit">
           <SubmitBar label={t("ES_COMMON_SEARCH")} submit />
-          <p className="assetv2-search-application-top-spacing"
+          <p className="mt-sm cursor-pointer"
             onClick={() => {
               reset({
                 applicationNo: "",
@@ -448,26 +447,27 @@ const ASSETSearchApplication = ({ isLoading, t, onSubmit, onClear, data, count, 
 
       <br></br>
       {data !== "" ?
-        <div className="assetv2-search-application-flex-row">
-          {/* <button onClick={downloadXLS} style = {{ color: "maroon", border: "2px solid #333", padding: "10px 20px",cursor: "pointer"}}>Download XLS</button>  */}
-          <button onClick={downloadQRReport} className="assetv2-search-application-clickable-2">Download QR Report</button>
+        <div className="flex justify-end mt-sm">
+          {/* <button onClick={downloadXLS} className="text-primary-main border-2 border-solid border-text-primary px-lg py-sm cursor-pointer">Download XLS</button>  */}
+          <button onClick={downloadQRReport} className="cursor-pointer text-primary-main border-2 border-solid border-text-primary px-lg py-sm ml-md">Download QR Report</button>
 
         </div>
         : ""}
 
       <br></br>
       {!isLoading && data?.display ?
-        <Card className="assetv2-astdesktop-inbox-card">
+        <Card className="mt-md">
           {
             t(data.display)
               .split("\\n")
               .map((text, index) => (
-                <p key={index} className="assetv2-astdesktop-inbox-centered">
+                <p key={index} className="text-center">
                   {text}
                 </p>
               ))
           }
         </Card>
+
         :
         (!isLoading && data !== "" ?
           <Table

@@ -56,10 +56,10 @@ const ChallanSearchResults = ({ template, header, actionButtonLabel }) => {
   });
 
   return (
-    <div className="mc-my-challan-top-spacing">
+    <div className="mt-md">
       <div >
         {header && (
-          <Header className="mc-my-challan-header">
+          <Header style={{ marginLeft: "8px" }}>
             {t(header)} ({searchResults?.length})
           </Header>
         )}

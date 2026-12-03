@@ -52,43 +52,20 @@ const getNodeByPath = (obj, pathString) => {
   return current;
 };
 
-const FINANCE_META_KEYS = [
-  "id",
-  "name",
-  "url",
-  "displayName",
-  "orderNumber",
-  "parentModule",
-  "serviceCode",
-  "code",
-  "leftIcon",
-  "path",
-  "navigationURL",
-  "enabled",
-];
-
 const getMinOrderNumber = (node) => {
-  if (!node || typeof node !== "object") return 9999;
-  if (typeof node.orderNumber === "number") return node.orderNumber;
-  if (node.orderNumber !== undefined && !isNaN(Number(node.orderNumber))) return Number(node.orderNumber);
-
+  if (!node) return 9999;
+  if (typeof node === "object" && node.id !== undefined) {
+    return node.orderNumber || 0;
+  }
   let min = 9999;
-  for (const key of Object.keys(node)) {
-    if (FINANCE_META_KEYS.includes(key)) continue;
-    const child = node[key];
-    if (child && typeof child === "object") {
-      const order = getMinOrderNumber(child);
-      if (order < min) min = order;
+  for (const key in node) {
+    const val = node[key];
+    const order = getMinOrderNumber(val);
+    if (order < min) {
+      min = order;
     }
   }
   return min;
-};
-
-const hasSubMenuChildren = (node) => {
-  if (!node || typeof node !== "object") return false;
-  return Object.keys(node).some(
-    (k) => !FINANCE_META_KEYS.includes(k) && node[k] && typeof node[k] === "object" && !Array.isArray(node[k])
-  );
 };
 
 /**
@@ -107,14 +84,14 @@ const hasSubMenuChildren = (node) => {
 const hasMatchingDescendant = (node, key, search, t, i18n) => {
   if (!search) return true;
 
-  const hasChildren = hasSubMenuChildren(node);
-  const translationKey = hasChildren
+  const hasChildren = typeof node === "object" && !node.id;
+  const translationKey = hasChildren 
     ? `ACTION_TEST_${key.toUpperCase().replace(/[ -]/g, "_")}`
-    : `ACTION_TEST_${node?.displayName ? node.displayName.toUpperCase().replace(/[.:-\s\/]/g, "_") : key.toUpperCase().replace(/[ -]/g, "_")}`;
-
+    : `ACTION_TEST_${node.displayName ? node.displayName.toUpperCase().replace(/[.:-\s\/]/g, "_") : key.toUpperCase().replace(/[ -]/g, "_")}`;
+  
   const displayLabel = i18n.exists(translationKey)
     ? t(translationKey)
-    : (hasChildren ? key : (node?.displayName || key));
+    : (hasChildren ? key : (node.displayName || key));
 
   // If the current node's label matches the search, return true
   if (displayLabel.toLowerCase().includes(search.toLowerCase())) {
@@ -124,7 +101,7 @@ const hasMatchingDescendant = (node, key, search, t, i18n) => {
   // If it's a folder, search its child nodes recursively
   if (hasChildren) {
     for (const childKey in node) {
-      if (FINANCE_META_KEYS.includes(childKey)) {
+      if (["id", "name", "url", "displayName", "orderNumber", "parentModule", "serviceCode", "code", "leftIcon", "path", "navigationURL", "enabled"].includes(childKey)) {
         continue;
       }
       if (hasMatchingDescendant(node[childKey], childKey, search, t, i18n)) {
@@ -156,8 +133,8 @@ const FinanceSideBar = ({ activePath, setActivePath, configEmployeeSideBar1, sea
 
   return (
     <React.Fragment>
-      <div className="submenu-container" style={{ display: "flex", alignItems: "center", padding: "20px", color: "white", borderBottom: "1px solid rgba(255,255,255,0.1)", marginBottom: "10px" }}>
-        <div onClick={handleBack} style={{ cursor: "pointer", marginRight: "20px", display: "flex", alignItems: "center" }}>
+      <div className="submenu-container flex items-center" style={{ padding: "20px", color: "white", borderBottom: "1px solid rgba(255, 255, 255, 0.1)", marginBottom: "10px" }}>
+        <div onClick={handleBack} className="cursor-pointer flex items-center" style={{ marginRight: "20px" }}>
           <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24" width="24" fill="white">
             <path d="M0 0h24v24H0z" fill="none" />
             <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
@@ -165,76 +142,73 @@ const FinanceSideBar = ({ activePath, setActivePath, configEmployeeSideBar1, sea
         </div>
         <div className="actions">
           <FinanceChartIcon />
-          <span style={{ fontSize: "16px", fontWeight: "bold" }}>
+          <span className="text-md font-bold">
             {t(`ACTION_TEST_${menuTitle.toUpperCase().replace(/[ -]/g, "_")}`) || menuTitle}
           </span>
         </div>
       </div>
 
-      <div className="submenu-links" style={{ overflowX: "auto", display: "flex", flexDirection: "column" }}>
+      <div className="submenu-links flex" style={{ overflowX: "auto", flexDirection: "column" }}>
         {Object.keys(currentNode)
-          .filter((key) => !FINANCE_META_KEYS.includes(key))
+          .filter((key) => !["id", "name", "url", "displayName", "orderNumber", "parentModule", "serviceCode", "code", "leftIcon", "path", "navigationURL", "enabled"].includes(key))
           .filter((key) => hasMatchingDescendant(currentNode[key], key, search, t, i18n))
           .sort((a, b) => {
             const valA = currentNode[a];
             const valB = currentNode[b];
             return getMinOrderNumber(valA) - getMinOrderNumber(valB);
           }).map((key) => {
-            const nodeValue = currentNode[key];
-            if (!nodeValue || typeof nodeValue !== "object") return null;
-            const hasChildren = hasSubMenuChildren(nodeValue);
+          const nodeValue = currentNode[key];
+          const hasChildren = typeof nodeValue === "object" && !nodeValue.id;
+          
+          const translationKey = hasChildren 
+            ? `ACTION_TEST_${key.toUpperCase().replace(/[ -]/g, "_")}`
+            : `ACTION_TEST_${nodeValue.displayName ? nodeValue.displayName.toUpperCase().replace(/[.:-\s\/]/g, "_") : key.toUpperCase().replace(/[ -]/g, "_")}`;
+          
+          const displayLabel = i18n.exists(translationKey)
+            ? t(translationKey)
+            : (hasChildren ? key : (nodeValue.displayName || key));
 
-            const translationKey = hasChildren
-              ? `ACTION_TEST_${key.toUpperCase().replace(/[ -]/g, "_")}`
-              : `ACTION_TEST_${nodeValue?.displayName ? nodeValue.displayName.toUpperCase().replace(/[.:-\s\/]/g, "_") : key.toUpperCase().replace(/[ -]/g, "_")}`;
+          const iconStr = nodeValue?.leftIcon || getIcon(nodeValue);
+          const iconKey = iconStr?.split?.(":")?.[1];
+          const leftIcon = IconsObject[iconKey] || IconsObject.collections;
 
-            const displayLabel = i18n.exists(translationKey)
-              ? t(translationKey)
-              : (hasChildren ? key : (nodeValue?.displayName || key));
-
-            const iconStr = nodeValue?.leftIcon || getIcon(nodeValue);
-            const iconKey = iconStr?.split?.(":")?.[1];
-            const leftIcon = IconsObject[iconKey] || IconsObject.collections;
-
-            if (hasChildren) {
-              return (
-                <div
-                  key={key}
-                  onClick={() => setActivePath(`${activePath}.${key}`)}
-                  className="sidebar-link"
-                  title={displayLabel}
-                  style={{ cursor: "pointer", padding: "20px", color: "white", display: "flex", justifyContent: "space-between", alignItems: "center", width: "max-content", minWidth: "100%" }}
-                >
-                  <div className="actions">
-                    {leftIcon}
-                    <span title={displayLabel} style={{ fontSize: "14px", whiteSpace: "nowrap", paddingRight: "10px" }}>{displayLabel}</span>
-                  </div>
-                  <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="20" fill="white" style={{ flexShrink: 0 }}>
-                    <path d="M0 0h24v24H0z" fill="none" />
-                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
-                  </svg>
+          if (hasChildren) {
+            return (
+              <div
+                key={key}
+                onClick={() => setActivePath(`${activePath}.${key}`)}
+                className="sidebar-link"
+                title={displayLabel}
+                style={{ cursor: "pointer", padding: "20px", color: "white", display: "flex", justifyContent: "space-between", alignItems: "center", width: "max-content", minWidth: "100%" }}
+              >
+                <div className="actions">
+                  {leftIcon}
+                  <span title={displayLabel} className="text-sm" style={{ whiteSpace: "nowrap", paddingRight: "10px" }}>{displayLabel}</span>
                 </div>
-              );
-            } else {
-              const targetPath = getRoutePath(nodeValue?.navigationURL);
-              const cleanTarget = targetPath.split("?")[0].replace(/\/+$/, "");
-              const cleanCurrent = pathname.split("?")[0].replace(/\/+$/, "");
-              const isActive = cleanCurrent && cleanTarget && (cleanCurrent === cleanTarget || cleanCurrent.startsWith(cleanTarget + "/"));
-              return (
-                <Link
-                  key={key}
-                  to={targetPath}
-                  className={`sidebar-link ${isActive ? "active" : ""}`}
-                  title={displayLabel}
-                >
-                  <div className="actions">
-                    {leftIcon}
-                    <span title={displayLabel} style={{ fontSize: "14px", whiteSpace: "nowrap" }}>{displayLabel}</span>
-                  </div>
-                </Link>
-              );
-            }
-          })}
+                <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="20" fill="white" style={{ flexShrink: 0 }}>
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+              </div>
+            );
+          } else {
+            const targetPath = getRoutePath(nodeValue.navigationURL);
+            const isActive = pathname === targetPath;
+            return (
+              <Link
+                key={key}
+                to={targetPath}
+                className={`sidebar-link ${isActive ? "active" : ""}`}
+                title={displayLabel}
+              >
+                <div className="actions">
+                  {leftIcon}
+                  <span title={displayLabel} className="text-sm" style={{ whiteSpace: "nowrap" }}>{displayLabel}</span>
+                </div>
+              </Link>
+            );
+          }
+        })}
       </div>
     </React.Fragment>
   );

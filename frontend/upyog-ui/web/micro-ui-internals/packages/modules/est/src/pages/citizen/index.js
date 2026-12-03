@@ -7,7 +7,7 @@ import ESTMyApplications from "./MyApplications";
 
 const CitizenApp = () => {
   return (
-    <span className="citizen est-estcard-fullwidth">
+    <span className="citizen" style={{ width: "100%" }}>
       <AppContainer>
         <BackButton>Back</BackButton>
         <Routes>

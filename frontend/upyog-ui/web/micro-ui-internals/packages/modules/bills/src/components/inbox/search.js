@@ -95,7 +95,7 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
   const clearAll = (mobileView) => {
     const mobileViewStyles = mobileView ? { margin: 0 } : {};
     return (
-      <LinkLabel className="search-clear-link" style={mobileViewStyles} onClick={clearSearch}>
+      <LinkLabel style={{ display: "inline", ...mobileViewStyles }} onClick={clearSearch}>
         {t("ABG_RESET_BUTTON")}
       </LinkLabel>
     );
@@ -114,17 +114,17 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
   return (
     <React.Fragment>
       <form onSubmit={handleSubmit(onSubmitInput)}>
-        <div className={`search-container ${isInboxPage ? "search-container-auto-margin" : "search-container-auto"}`}>
+        <div className="search-container" style={{ width: "auto", marginLeft: isInboxPage ? "24px" : "revert" }}>
           <div className="search-complaint-container">
             {(type === "mobile" || mobileView) && (
-              <div className="complaint-header bills-search-citizen-flex-row">
+              <div className="complaint-header flex justify-between">
                 <h2>{t("ES_COMMON_SEARCH_BY")}</h2>
                 <span onClick={onClose}>
                   <CloseSvg />
                 </span>
               </div>
             )}
-            <div className="complaint-input-container group-complaint-input-container bills-search-citizen-fullwidth">
+            <div className="complaint-input-container group-complaint-input-container " style={{ width: "100%" }}>
               {searchFields
                 ?.filter((e) => true)
                 ?.map((input, index) => (
@@ -137,7 +137,7 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
                             return (
                               <div className="field-container">
                                 {input?.componentInFront ? (
-                                  <span className="employee-card-input employee-card-input--front bills-search-citizen-wrapper">
+                                  <span className="employee-card-input employee-card-input--front" style={{ flex: "none" }}>
                                     {input?.componentInFront}
                                   </span>
                                 ) : null}
@@ -163,7 +163,8 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
                     </span>
                     {formState?.dirtyFields?.[input.name] ? (
                       <span
-                        className="inbox-search-form-error bills-search-citizen-top-spacing"
+                        className="font-bold text-xs inbox-search-form-error"
+                        style={{ color: "rgba(212, 53, 28)", paddingLeft: "8px", marginTop: "-20px" }}
                       >
                         {formState?.errors?.[input.name]?.message}
                       </span>
@@ -178,7 +179,7 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
                     // disabled={!!Object.keys(formState.errors).length || Object.keys(form).every((key) => !form?.[key])}
                     submit
                   />
-                  <div className="bills-search-citizen-top-spacing-2">
+                  <div className="mt-sm text-right" style={{ width: "240px", marginLeft: "96px" }}>
                     {clearAll()}
                   </div>
                 </div>
@@ -187,14 +188,15 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
             {isInboxPage && (
               <div className="inbox-action-container">
                 {type === "desktop" && !mobileView && (
-                  <span className="clear-search bills-search-citizen-spacing">
+                  <span style={{ paddingTop: "9px" }} className="clear-search">
                     {clearAll()}
                   </span>
                 )}
                 {type === "desktop" && !mobileView && (
                   <SubmitBar
+                    style={{ marginTop: "unset" }}
                     // disabled={!!Object.keys(formState.errors).length || Object.keys(form).every((key) => !form?.[key])}
-                    className="submit-bar-search bills-search-citizen-top-spacing-3"
+                    className="submit-bar-search"
                     label={t("ABG_SEARCH_BUTTON")}
                     submit
                   />
@@ -205,10 +207,10 @@ const SearchApplication = ({ onSearch, type, onClose, searchFields, searchParams
         </div>
         {(type === "mobile" || mobileView) && (
           <ActionBar className="clear-search-container">
-            <button className="clear-search bills-search-citizen-action-btn">
+            <button className="clear-search" style={{ flex: 1 }}>
               {clearAll(mobileView)}
             </button>
-            <SubmitBar label={t("ABG_SEARCH_BUTTON")} className="bills-search-citizen-action-btn" submit={true} />
+            <SubmitBar label={t("ABG_SEARCH_BUTTON")} style={{ flex: 1 }} submit={true} />
           </ActionBar>
         )}
       </form>

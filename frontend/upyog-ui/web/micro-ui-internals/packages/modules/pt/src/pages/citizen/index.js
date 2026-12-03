@@ -32,22 +32,18 @@ const App = () => {
   const PropertyInformation = Digit?.ComponentRegistryService?.getComponent("PropertyInformation");
   const PropertyOwnerHistory = Digit?.ComponentRegistryService?.getComponent("PropertyOwnerHistory");
   const AssessmentDetails = Digit?.ComponentRegistryService?.getComponent("PTAssessmentDetails");
-  const PTCitizenHomeScreen = Digit?.ComponentRegistryService?.getComponent("PTCitizenHomeScreen");
 
   return (
-    <span className={"pt-citizen pt-index-full-width"}>
+    <span className={"pt-citizen pt-auto-149"}>
       <AppContainer>
         {!shouldHideBackButton(hideBackButtonConfig) ? <BackButton>Back</BackButton> : ""}
         <Routes>
-          <Route path={`home`} element={<PTCitizenHomeScreen />} />
-          <Route path={`property/home`} element={<PTCitizenHomeScreen />} />
           <Route path={`property/new-application/*`} element={<PrivateRoute><CreateProperty /></PrivateRoute>} />
           <Route path={`property/edit-application/*`} element={<PrivateRoute><EditProperty /></PrivateRoute>} />
           <Route path={`property/citizen-search`} element={<SearchPropertyComponent />} />
           <Route path={`property/search-results`} element={<SearchResultsComponent />} />
           <Route path={`property/application/:acknowledgementIds/:tenantId`} element={<PrivateRoute><PTApplicationDetails /></PrivateRoute>} />
           <Route path={`property/my-applications`} element={<PrivateRoute><PTMyApplications /></PrivateRoute>} />
-          <Route path={`property/my-applications/:offset`} element={<PrivateRoute><PTMyApplications /></PrivateRoute>} />
           <Route path={`property/my-properties`} element={<PrivateRoute><MyProperties /></PrivateRoute>} />
           <Route path={`property/my-properties/:offset`} element={<PrivateRoute><MyProperties /></PrivateRoute>} />
           <Route path={`property/my-payments`} element={<PrivateRoute><PTMyPayments /></PrivateRoute>} />

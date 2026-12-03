@@ -136,13 +136,11 @@ const OwnerForm = (_props) => {
         }
     }, [formValue]);
 
-    const errorKeys = Object.keys(errors || {}).join(",");
-
     useEffect(() => {
         if (Object.keys(errors).length && !_.isEqual(formState.errors[config.key]?.type || {}, errors))
             setError(config.key, { type: errors });
         else if (!Object.keys(errors).length && formState.errors[config.key]) clearErrors(config.key);
-    }, [errors, errorKeys, formState.errors[config.key]]);
+    }, [errors]);
 
     const errorStyle = { width: "70%", marginLeft: "30%", fontSize: "12px", marginTop: "-21px" };
 
@@ -276,7 +274,7 @@ const OwnerForm = (_props) => {
     const Tooltip = ({ message, children }) => {
         return (
             <div
-                className="assetv2-asset-dispose-wrapper"
+                className="inline-block" style={{ position: "relative" }}
                 onMouseEnter={(e) => {
                     const tooltip = e.currentTarget.querySelector(".tooltiptext");
                     tooltip.style.visibility = "visible";
@@ -289,9 +287,7 @@ const OwnerForm = (_props) => {
                 }}
             >
                 {children}
-                <span
-                    className="tooltiptext assetv2-asset-dispose-centered"
-                >
+                <span className="tooltiptext">
                     {message}
                 </span>
             </div>
@@ -299,10 +295,10 @@ const OwnerForm = (_props) => {
     };
     return (
         <React.Fragment>
-            <div className="assetv2-asset-assign-bottom-spacing">
-                <div className="assetv2-asset-assign-top-spacing">
+            <div className="mb-md">
+                <div className="p-md mt-sm border border-solid border-grey-bg">
                     {allAssets?.length > 2 ? (
-                        <div className="assetv2-asset-assign-clickable">
+                        <div className="mb-md cursor-pointer text-right" style={{ padding: "5px" }}>
                             X
                         </div>
                     ) : null}
@@ -342,7 +338,7 @@ const OwnerForm = (_props) => {
                                     required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                                     validDate: (val) => (/^\d{4}-\d{2}-\d{2}$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG")),
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         type="date"
                                         value={props.value}
@@ -357,15 +353,15 @@ const OwnerForm = (_props) => {
                     </LabelFieldPair>
 
 
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
 
 
 
                     <LabelFieldPair>
                         <CardLabel className="card-label-smaller">{t("AST_REASON_DISPOSAL")}
                         <Tooltip message={t("TOOLTIP_AST_REASON_DISPOSAL")}>
-                            <div className="assetv2-asset-dispose-spacing">
-                                <InfoBannerIcon className="assetv2-asset-dispose-clickable" />
+                            <div style={{ marginLeft: "8px"}}>
+                                <InfoBannerIcon className="cursor-pointer" style={{ verticalAlign: "middle" }} />
                             </div>
                             </Tooltip>
                             </CardLabel>
@@ -373,7 +369,7 @@ const OwnerForm = (_props) => {
                             control={control}
                             name={"reasonForDisposal"}
                             defaultValue={disposeDetails?.reasonForDisposal}
-                            render={({ field: props }) => (
+                            render={(props) => (
                                 <Dropdown
                                     className="form-field"
                                     selected={props.value}
@@ -386,7 +382,7 @@ const OwnerForm = (_props) => {
                             )}
                         />
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.designation ? errors?.designation?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.designation ? errors?.designation?.message : ""}</CardLabelError>
                     <LabelFieldPair>
                         <CardLabel className="card-label-smaller">{t("AST_ADD_COMMENTS")}</CardLabel>
                         <div className="field">
@@ -398,7 +394,7 @@ const OwnerForm = (_props) => {
                                     required: t("CORE_COMMON_REQUIRED_ERRMSG"),
                                     validate: { pattern: (val) => (/^[a-zA-Z\s]*$/.test(val) ? true : t("ERR_DEFAULT_INPUT_FIELD_MSG")) },
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextArea
                                         type={"textarea"}
                                         value={props.value}
@@ -416,7 +412,7 @@ const OwnerForm = (_props) => {
                             />
                         </div>
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.assignedUser ? errors?.assignedUser?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.assignedUser ? errors?.assignedUser?.message : ""}</CardLabelError>
                     <LabelFieldPair>
                         <CardLabel className="card-label-smaller">{t("AST_AMOUNT_RECEIVED_DISPOSAL")}</CardLabel>
                         <div className="field">
@@ -431,7 +427,7 @@ const OwnerForm = (_props) => {
                                             /^[a-zA-Z0-9\s\-/]+$/.test(val) || t("ERR_DEFAULT_INPUT_FIELD_MSG")
                                     },
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <TextInput
                                         value={props.value}
                                         // disable={isEditScreen}
@@ -449,13 +445,13 @@ const OwnerForm = (_props) => {
                             />
                         </div>
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
 
                     <LabelFieldPair>
                         <CardLabel className="card-label-smaller">{t("AST_DISPOSAL_CODE")}
                       
                         </CardLabel>
-                        <div className="field assetv2-asset-dispose-top-spacing">
+                        <div className="field" style={{ marginTop: "20px", marginBottom: "20px" }}>
                             <Controller
                                 control={control}
                                 name={"isAssetDisposedInFacility"}
@@ -467,7 +463,7 @@ const OwnerForm = (_props) => {
                                             /^[a-zA-Z0-9\s\-/]+$/.test(val) || t("ERR_DEFAULT_INPUT_FIELD_MSG")
                                     },
                                 }}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <CheckBox
                                         label={t(" If disposed in facility, amount received will become zero")}
                                         onChange={toggleDisposed}
@@ -479,7 +475,7 @@ const OwnerForm = (_props) => {
                             />
                         </div>
                     </LabelFieldPair>
-                    <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
+                    <CardLabelError style={errorStyle}>{localFormState.touched.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
 
                     <LabelFieldPair>
                         <CardLabel className="card-label-smaller">{t("AST_DISPOSE_RECIPT")}
@@ -489,7 +485,7 @@ const OwnerForm = (_props) => {
                             <Controller
                                 control={control}
                                 name={"disposalFile"}
-                                render={({ field: props }) => (
+                                render={(props) => (
                                     <UploadFile
                                         id={"disposalFile"}
                                         onUpload={selectFile}
@@ -508,7 +504,7 @@ const OwnerForm = (_props) => {
                     </LabelFieldPair>
 
                     {isDisposed &&
-                        <div className="assetv2-asset-dispose-top-spacing-2">
+                        <div style={{ marginTop: '15px' }}>
                             <LabelFieldPair>
                                 <CardLabel className="card-label-smaller">{t("AST_PURCHASER_NAME")}</CardLabel>
                                 <div className="field">
@@ -523,7 +519,7 @@ const OwnerForm = (_props) => {
                                                     /^[a-zA-Z0-9\s\-/]+$/.test(val) || t("ERR_DEFAULT_INPUT_FIELD_MSG")
                                             },
                                         }}
-                                        render={({ field: props }) => (
+                                        render={(props) => (
                                             <TextInput
                                                 value={props.value}
                                                 // disable={isEditScreen}
@@ -541,7 +537,7 @@ const OwnerForm = (_props) => {
                                     />
                                 </div>
                             </LabelFieldPair>
-                            <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
+                            <CardLabelError style={errorStyle}>{localFormState.touched.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
                             <LabelFieldPair>
                                 <CardLabel className="card-label-smaller">{t("AST_PAYMENT_MODE")}</CardLabel>
                                 <div className="field">
@@ -556,7 +552,7 @@ const OwnerForm = (_props) => {
                                                     /^[a-zA-Z0-9\s\-/]+$/.test(val) || t("ERR_DEFAULT_INPUT_FIELD_MSG")
                                             },
                                         }}
-                                        render={({ field: props }) => (
+                                        render={(props) => (
                                             <TextInput
                                                 value={props.value}
                                                 // disable={isEditScreen}
@@ -574,7 +570,7 @@ const OwnerForm = (_props) => {
                                     />
                                 </div>
                             </LabelFieldPair>
-                            <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
+                            <CardLabelError style={errorStyle}>{localFormState.touched.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
                             <LabelFieldPair>
                                 <CardLabel className="card-label-smaller">{t("AST_RECEIPT")}</CardLabel>
                                 <div className="field">
@@ -589,7 +585,7 @@ const OwnerForm = (_props) => {
                                                     /^[a-zA-Z0-9\s\-/]+$/.test(val) || t("ERR_DEFAULT_INPUT_FIELD_MSG")
                                             },
                                         }}
-                                        render={({ field: props }) => (
+                                        render={(props) => (
                                             <TextInput
                                                 value={props.value}
                                                 // disable={isEditScreen}
@@ -607,7 +603,7 @@ const OwnerForm = (_props) => {
                                     />
                                 </div>
                             </LabelFieldPair>
-                            <CardLabelError style={errorStyle}>{localFormState?.touchedFields?.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
+                            <CardLabelError style={errorStyle}>{localFormState.touched.employeeCode ? errors?.employeeCode?.message : ""}</CardLabelError>
                         </div>
                     }
                 </div>

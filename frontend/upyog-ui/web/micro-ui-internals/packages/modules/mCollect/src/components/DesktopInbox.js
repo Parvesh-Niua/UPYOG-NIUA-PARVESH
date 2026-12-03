@@ -144,12 +144,12 @@ const DesktopInbox = ({ tableConfig, filterComponent, columns, ...props }) => {
     result = <Loader />;
   } else if (data?.length === 0) {
     result = (
-      <Card className="mc-desktop-inbox-card">
+      <Card style={{ marginTop: 20 }}>
         {/* TODO Change localization key */}
         {t("CS_MYAPPLICATIONS_NO_APPLICATION")
           .split("\\n")
           .map((text, index) => (
-            <p key={index} className="mc-desktop-inbox-centered">
+            <p key={index} className="text-center">
               {text}
             </p>
           ))}
@@ -189,7 +189,7 @@ const DesktopInbox = ({ tableConfig, filterComponent, columns, ...props }) => {
   }
 
   return (
-    <div className="inbox-container mc-desktop-inbox-wrapper">
+    <div className="inbox-container" style={{overflow: "auto"}}>
       {!props.isSearch && (
         <div className="filters-container">
           <InboxLinks parentRoute={props.parentRoute} businessService={props.businessService} />
@@ -213,7 +213,7 @@ const DesktopInbox = ({ tableConfig, filterComponent, columns, ...props }) => {
           </div>
         </div>
       )}
-      <div className="mc-desktop-inbox-wrapper-2">
+      <div style={{ flex: 1 }}>
         <SearchApplication
           defaultSearchParams={props.defaultSearchParams}
           onSearch={props.onSearch}
@@ -222,7 +222,7 @@ const DesktopInbox = ({ tableConfig, filterComponent, columns, ...props }) => {
           isInboxPage={!props?.isSearch}
           searchParams={props.searchParams}
         />
-        <div className={`result ${!props?.isSearch ? "inbox-result--with-margin" : "inbox-result--no-margin"}`}>
+        <div className="result" style={{ marginLeft: !props?.isSearch ? "24px" : "", flex: 1 }}>
           {result}
         </div>
       </div>

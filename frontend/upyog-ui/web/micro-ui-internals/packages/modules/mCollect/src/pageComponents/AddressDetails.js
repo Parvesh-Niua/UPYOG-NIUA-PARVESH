@@ -48,16 +48,13 @@ const AddressDetails = ({ config, onSelect, formData, setError, formState, clear
   const isMobile = window.Digit.Utils.browser.isMobile();
 
   // Push current values up to FormComposer whenever any field changes
-  const formValue = useWatch({ control });
+  const formValue = watch();
   useEffect(() => {
     onSelect(config?.key, [formValue]);
+    console.log("ADDRESS DETAILS", formValue);
     // Also keep sessionStorage in sync for tax-head merging in onSubmit
     const stored = JSON.parse(sessionStorage.getItem("mcollectFormData")) || {};
-    sessionStorage.setItem("mcollectFormData", JSON.stringify({
-      ...stored,
-      ...formValue,
-      mohalla: formValue?.mohalla || stored.mohalla || "",
-    }));
+    sessionStorage.setItem("mcollectFormData", JSON.stringify({ ...stored, ...formValue }));
   }, [JSON.stringify(formValue)]);
 
   // Sync parent error state
@@ -70,22 +67,30 @@ const AddressDetails = ({ config, onSelect, formData, setError, formState, clear
     }
   }, [JSON.stringify(errors)]);
 
-  // Filter localities by pincode
+  // Reset mohalla when pincode changes (skip initial mount)
   const selectedPincode = useWatch({ control, name: "pincode", defaultValue: "" });
+  const isPincodeInitialMount = React.useRef(true);
   useEffect(() => {
+    if (isPincodeInitialMount.current) {
+      isPincodeInitialMount.current = false;
+      return;
+    }
+    if (!isEdit) setValue("mohalla", "");
+
+    // Filter localities by pincode
     if (selectedPincode) {
       const filtered = fetchedLocalities?.filter((loc) => loc.pincode == selectedPincode);
       setLocalities(filtered?.length ? filtered : fetchedLocalities);
     } else {
       setLocalities(fetchedLocalities);
     }
-  }, [selectedPincode, fetchedLocalities]);
+  }, [selectedPincode]);
 
   const errorStyle = { width: "70%", marginLeft: "30%", fontSize: "12px", marginTop: "-21px" };
 
   return (
     <div style={isMobile ? {} : { marginTop: "-50px" }}>
-      <div className="mc-address-details-bottom-spacing">
+      <div className="mb-md">
         <LabelFieldPair>
           <CardLabel className="card-label-smaller">{t("UC_DOOR_NO_LABEL")}</CardLabel>
           <div className="field">
@@ -93,16 +98,7 @@ const AddressDetails = ({ config, onSelect, formData, setError, formState, clear
               control={control}
               name="doorNo"
               render={({ field }) => (
-                <TextInput
-                  value={field.value}
-                  onChange={(e) => {
-                    field.onChange(e.target.value);
-                    const stored = JSON.parse(sessionStorage.getItem("mcollectFormData")) || {};
-                    sessionStorage.setItem("mcollectFormData", JSON.stringify({ ...stored, doorNo: e.target.value }));
-                  }}
-                  onBlur={field.onBlur}
-                  disable={isEdit}
-                />
+                <TextInput value={field.value} onChange={(e) => field.onChange(e.target.value)} onBlur={field.onBlur} disable={isEdit} />
               )}
             />
           </div>
@@ -115,16 +111,7 @@ const AddressDetails = ({ config, onSelect, formData, setError, formState, clear
               control={control}
               name="building"
               render={({ field }) => (
-                <TextInput
-                  value={field.value}
-                  onChange={(e) => {
-                    field.onChange(e.target.value);
-                    const stored = JSON.parse(sessionStorage.getItem("mcollectFormData")) || {};
-                    sessionStorage.setItem("mcollectFormData", JSON.stringify({ ...stored, building: e.target.value }));
-                  }}
-                  onBlur={field.onBlur}
-                  disable={isEdit}
-                />
+                <TextInput value={field.value} onChange={(e) => field.onChange(e.target.value)} onBlur={field.onBlur} disable={isEdit} />
               )}
             />
           </div>
@@ -137,16 +124,7 @@ const AddressDetails = ({ config, onSelect, formData, setError, formState, clear
               control={control}
               name="streetName"
               render={({ field }) => (
-                <TextInput
-                  value={field.value}
-                  onChange={(e) => {
-                    field.onChange(e.target.value);
-                    const stored = JSON.parse(sessionStorage.getItem("mcollectFormData")) || {};
-                    sessionStorage.setItem("mcollectFormData", JSON.stringify({ ...stored, streetName: e.target.value }));
-                  }}
-                  onBlur={field.onBlur}
-                  disable={isEdit}
-                />
+                <TextInput value={field.value} onChange={(e) => field.onChange(e.target.value)} onBlur={field.onBlur} disable={isEdit} />
               )}
             />
           </div>
@@ -163,12 +141,7 @@ const AddressDetails = ({ config, onSelect, formData, setError, formState, clear
                 <TextInput
                   value={field.value}
                   errorStyle={!!(localFormState.touchedFields?.pincode && errors?.pincode?.message)}
-                  onChange={(e) => {
-                    field.onChange(e.target.value);
-                    if (!isEdit) setValue("mohalla", "");
-                    const stored = JSON.parse(sessionStorage.getItem("mcollectFormData")) || {};
-                    sessionStorage.setItem("mcollectFormData", JSON.stringify({ ...stored, pincode: e.target.value, mohalla: isEdit ? stored.mohalla : "" }));
-                  }}
+                  onChange={(e) => field.onChange(e.target.value)}
                   onBlur={field.onBlur}
                   disable={isEdit}
                 />
@@ -179,7 +152,7 @@ const AddressDetails = ({ config, onSelect, formData, setError, formState, clear
         <CardLabelError style={errorStyle}>{localFormState.touchedFields?.pincode ? errors?.pincode?.message : ""}</CardLabelError>
 
         <LabelFieldPair>
-          <CardLabel className="card-label-smaller mc-address-details-card">
+          <CardLabel style={{ paddingTop: "10px" }} className="card-label-smaller">
             {t("UC_MOHALLA_LABEL")} <span className="check-page-link-button"> *</span>
           </CardLabel>
           <Controller
@@ -192,11 +165,7 @@ const AddressDetails = ({ config, onSelect, formData, setError, formState, clear
                 selected={field.value}
                 isMandatory={true}
                 option={localities}
-                select={(val) => {
-                  field.onChange(val);
-                  const stored = JSON.parse(sessionStorage.getItem("mcollectFormData")) || {};
-                  sessionStorage.setItem("mcollectFormData", JSON.stringify({ ...stored, mohalla: val }));
-                }}
+                select={field.onChange}
                 optionKey="i18nkey"
                 onBlur={field.onBlur}
                 disable={isEdit}
@@ -206,7 +175,7 @@ const AddressDetails = ({ config, onSelect, formData, setError, formState, clear
           />
         </LabelFieldPair>
       </div>
-      <hr className="mc-address-details-fullwidth" />
+      <hr className="border border-solid border-border" style={{ width: "100%", marginTop: "50px", marginBottom: "40px" }} />
     </div>
   );
 };

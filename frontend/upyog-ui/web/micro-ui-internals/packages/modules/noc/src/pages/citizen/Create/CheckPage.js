@@ -20,6 +20,7 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
+import { convertToFireNOCPayload } from "../../../utils";
 
 const CheckPage = ({ onSubmit, value }) => {
   const { t } = useTranslation();
@@ -30,6 +31,13 @@ const CheckPage = ({ onSubmit, value }) => {
   const navigate = useNavigate();
   const { path: modulePath } = Digit.Hooks.useModuleBasePath();
   const routeLink = `${modulePath}/new-application`;
+
+  useEffect(() => {
+    localStorage.setItem("NocAppSubmitEnabled", "true");
+    return () => {
+      localStorage.setItem("NocAppSubmitEnabled", "false");
+    };
+  }, []);
 
   const routeTo = (jumpTo) => {
     navigate(jumpTo);
@@ -45,6 +53,7 @@ const CheckPage = ({ onSubmit, value }) => {
   const location = property?.location?.property;
   const tenantId = value?.location?.city?.code || Digit.ULBService.getCurrentTenantId();
   const applicationNumber = value?.applicationNumber || value?.existingApplication?.fireNOCDetails?.applicationNumber;
+
   const { data: billData, isLoading: isBillLoading } = Digit.Hooks.useFetchBillsForBuissnessService(
     {
       tenantId,
@@ -55,7 +64,6 @@ const CheckPage = ({ onSubmit, value }) => {
       enabled: !!applicationNumber
     }
   );
-
 
   const bill = billData?.Bill?.[0];
   const taxHeadEstimates = bill?.billDetails?.[0]?.billAccountDetails?.map(acc => ({
@@ -68,28 +76,28 @@ const CheckPage = ({ onSubmit, value }) => {
 
       <Header styles={{ fontSize: "32px" }}>{t("NOC_SUMMARY_HEADER")}</Header>
 
-      <Card className="noc-check-page-card">
+      <Card className="p-lg" style={{ marginBottom: "20px" }}>
         {/* 7. Fee Estimate */}
         {isBillLoading ? (
           <Loader />
         ) : (
           bill && (
-            <div className="noc-check-page-bottom-spacing">
+            <div className="mb-lg">
               <CardHeader styles={{ fontSize: "24px" }}>
                 {t("NOC_FEE_ESTIMATE_HEADER", "Fee Estimate")}
               </CardHeader>
-              <div className="noc-check-page-top-spacing">
-                <div className="noc-check-page-container-padding">
+              <div className="rounded-sm mt-md" style={{ border: "1px solid #EAEAEA", overflow: "hidden" }}>
+                <div className="p-md">
                   {taxHeadEstimates?.map((est, idx) => (
-                    <div key={idx} className="noc-check-page-flex-row">
-                      <div className="noc-check-page-text-style">{t(est.taxHeadCode)}</div>
-                      <div className="noc-check-page-text-style-2">₹ {est.estimateAmount !== undefined ? est.estimateAmount : t("CS_NA")}</div>
+                    <div key={idx} className="flex justify-between" style={{ marginBottom: "12px" }}>
+                      <div className="text-text-primary text-md">{t(est.taxHeadCode)}</div>
+                      <div className="text-text-primary text-md text-right">₹ {est.estimateAmount !== undefined ? est.estimateAmount : t("CS_NA")}</div>
                     </div>
                   ))}
                 </div>
-                <div className="noc-check-page-flex-row-2">
-                  <div className="noc-check-page-text-style-3">{t("NOC_TOTAL_AMOUNT_LABEL", "Total Amount")}</div>
-                  <div className="noc-check-page-text-style-4">₹ {totalAmount !== undefined ? totalAmount : t("CS_NA")}</div>
+                <div className="p-md flex justify-between items-center" style={{ background: "#F4F4F4", borderTop: "1px solid #EAEAEA" }}>
+                  <div className="text-text-primary font-bold text-lg">{t("NOC_TOTAL_AMOUNT_LABEL", "Total Amount")}</div>
+                  <div className="font-bold text-lg text-text-primary text-right">₹ {totalAmount !== undefined ? totalAmount : t("CS_NA")}</div>
                 </div>
               </div>
             </div>
@@ -97,11 +105,11 @@ const CheckPage = ({ onSubmit, value }) => {
         )}
 
         {/* 1. NOC Type Summary */}
-        <div className="noc-check-page-bottom-spacing">
+        <div className="mb-lg">
           <CardHeader styles={{ fontSize: "24px" }}>
             {t("NOC_TYPE_HEADER")}
             <LinkButton
-              label={<EditIcon className="noc-check-page-icon" />}
+              label={<EditIcon style={{ float: "right" }} />}
               onClick={() => routeTo(`${routeLink}/noc-type`)}
             />
           </CardHeader>
@@ -110,7 +118,7 @@ const CheckPage = ({ onSubmit, value }) => {
               label={t("NOC_TYPE_LABEL")}
               text={nocType?.nocType ? t(`NOC_TYPE_${nocType.nocType}`) : t("CS_NA")}
             />
-            {nocType?.nocType === "NEW" && (
+            {nocType?.nocType === "PROVISIONAL" && (
               <Row
                 label={t("NOC_PROVISIONAL_NUMBER_LABEL")}
                 text={nocType?.provisionalNocNumber || t("CS_NA")}
@@ -126,11 +134,11 @@ const CheckPage = ({ onSubmit, value }) => {
         </div>
 
         {/* 2. Ownership details */}
-        <div className="noc-check-page-bottom-spacing">
+        <div className="mb-lg">
           <CardHeader styles={{ fontSize: "24px" }}>
             {t("NOC_OWNERSHIP_HEADER")}
             <LinkButton
-              label={<EditIcon className="noc-check-page-icon" />}
+              label={<EditIcon style={{ float: "right" }} />}
               onClick={() => routeTo(`${routeLink}/owner-details`)}
             />
           </CardHeader>
@@ -149,24 +157,26 @@ const CheckPage = ({ onSubmit, value }) => {
         </div>
 
         {/* 3. Owners Summary */}
-        <div className="noc-check-page-bottom-spacing">
+        <div className="mb-lg">
           <CardHeader styles={{ fontSize: "24px" }}>
             {t("NOC_OWNER_DETAILS_HEADER")}
             <LinkButton
-              label={<EditIcon className="noc-check-page-icon" />}
+              label={<EditIcon style={{ float: "right" }} />}
               onClick={() => routeTo(`${routeLink}/owner-details`)}
             />
           </CardHeader>
           {(owners?.owners || []).map((owner, idx) => (
-            <div key={idx} className={`margin-bottom-15 padding-bottom-10 ${idx < owners.owners.length - 1 ? "border-bottom-gray" : ""}`}>
+            <div key={idx} style={{ marginBottom: "15px", borderBottom: idx < owners.owners.length - 1 ? "1px solid #ccc" : "none", paddingBottom: "10px" }}>
               <CardSubHeader>{`${t("NOC_OWNER_LABEL")} ${idx + 1}`}</CardSubHeader>
               <StatusTable>
                 <Row label={t("NOC_OWNER_NAME_LABEL")} text={owner.name || t("CS_NA")} />
                 <Row label={t("NOC_OWNER_MOBILE_LABEL")} text={owner.mobileNumber || t("CS_NA")} />
                 <Row label={t("NOC_OWNER_FATHER_LABEL")} text={owner.fatherOrHusbandName || t("CS_NA")} />
-                <Row label={t("NOC_OWNER_RELATIONSHIP_LABEL")} text={owner.relationship?.label || t("CS_NA")}
+                <Row
+                  label={t("NOC_OWNER_RELATIONSHIP_LABEL")}
+                  text={owner.relationship?.label || owner.relationship || t("CS_NA")}
                 />
-                <Row label={t("NOC_OWNER_GENDER_LABEL")} text={owner.gender?.label || t("CS_NA")} />
+                <Row label={t("NOC_OWNER_GENDER_LABEL")} text={owner.gender?.label || owner.gender || t("CS_NA")} />
                 <Row label={t("NOC_OWNER_DOB_LABEL")} text={owner.dob || t("CS_NA")} />
                 <Row label={t("NOC_OWNER_CORR_ADDR_LABEL")} text={owner.correspondenceAddress || t("CS_NA")} />
               </StatusTable>
@@ -175,11 +185,11 @@ const CheckPage = ({ onSubmit, value }) => {
         </div>
 
         {/* 4. Property details */}
-        <div className="noc-check-page-bottom-spacing">
+        <div className="mb-lg">
           <CardHeader styles={{ fontSize: "24px" }}>
             {t("NOC_PROPERTY_DETAILS_HEADER")}
             <LinkButton
-              label={<EditIcon className="noc-check-page-icon" />}
+              label={<EditIcon style={{ float: "right" }} />}
               onClick={() => routeTo(`${routeLink}/property-details`)}
             />
           </CardHeader>
@@ -194,7 +204,7 @@ const CheckPage = ({ onSubmit, value }) => {
             />
           </StatusTable>
           {(property?.buildings || []).map((building, idx) => (
-            <div key={idx} className={`margin-top-15 padding-bottom-10 ${idx < property.buildings.length - 1 ? "border-bottom-gray" : ""}`}>
+            <div key={idx} style={{ marginTop: "15px", borderBottom: idx < property.buildings.length - 1 ? "1px solid #ccc" : "none", paddingBottom: "10px" }}>
               <CardSubHeader>{building.name || `${t("NOC_BUILDING_LABEL")} ${idx + 1}`}</CardSubHeader>
               <StatusTable>
                 <Row
@@ -208,7 +218,7 @@ const CheckPage = ({ onSubmit, value }) => {
                 {Object.keys(building?.uomsMap || {}).map((uomKey) => (
                   <Row
                     key={uomKey}
-                    label={t(`${uomKey.toUpperCase()}`)}
+                    label={t(`NOC_UOM_${uomKey.toUpperCase()}`)}
                     text={building.uomsMap[uomKey] || t("CS_NA")}
                   />
                 ))}
@@ -218,22 +228,22 @@ const CheckPage = ({ onSubmit, value }) => {
         </div>
 
         {/* 5. Location Details */}
-        <div className="noc-check-page-bottom-spacing">
+        <div className="mb-lg">
           <CardHeader styles={{ fontSize: "24px" }}>
             {t("NOC_LOCATION_DETAILS_HEADER")}
             <LinkButton
-              label={<EditIcon className="noc-check-page-icon" />}
+              label={<EditIcon style={{ float: "right" }} />}
               onClick={() => routeTo(`${routeLink}/property-details`)}
             />
           </CardHeader>
           <StatusTable>
-            <Row label={t("NOC_LOCATION_CITY_LABEL")} text={location?.city?.name ||location?.city?.code || t("CS_NA")} />
+            <Row label={t("NOC_LOCATION_CITY_LABEL")} text={location?.city?.name || t("CS_NA")} />
             <Row label={t("NOC_LOCATION_MOHALLA_LABEL")} text={location?.locality?.name || t("CS_NA")} />
             <Row label={t("NOC_LOCATION_PLOT_NO_LABEL")} text={location?.plotNo || t("CS_NA")} />
             <Row label={t("NOC_LOCATION_STREET_LABEL")} text={location?.streetName || t("CS_NA")} />
             <Row label={t("NOC_LOCATION_BUILDING_LABEL")} text={location?.buildingName || t("CS_NA")} />
             <Row label={t("NOC_LOCATION_PINCODE_LABEL")} text={location?.pincode || t("CS_NA")} />
-            <Row label={t("NOC_LOCATION_FIRESTATION_LABEL")} text={t(location?.fireStation?.code || location?.fireStation?.name || location?.fireStation) || t("CS_NA")} />
+            <Row label={t("NOC_LOCATION_FIRESTATION_LABEL")} text={location?.fireStation?.name || location?.fireStation || t("CS_NA")} />
             {location?.propertyId && <Row label={t("NOC_LOCATION_PROPERTY_ID_LABEL")} text={location.propertyId} />}
             {location?.latitude && <Row label={t("NOC_LOCATION_LATITUDE_LABEL")} text={`${location.latitude}`} />}
             {location?.longitude && <Row label={t("NOC_LOCATION_LONGITUDE_LABEL")} text={`${location.longitude}`} />}
@@ -241,11 +251,11 @@ const CheckPage = ({ onSubmit, value }) => {
         </div>
 
         {/* 6. Document Details */}
-        <div className="noc-check-page-bottom-spacing">
+        <div className="mb-lg">
           <CardHeader styles={{ fontSize: "24px" }}>
             {t("NOC_DOCUMENT_DETAILS_HEADER")}
             <LinkButton
-              label={<EditIcon className="noc-check-page-icon" />}
+              label={<EditIcon style={{ float: "right" }} />}
               onClick={() => routeTo(`${routeLink}/document-details`)}
             />
           </CardHeader>
@@ -263,7 +273,11 @@ const CheckPage = ({ onSubmit, value }) => {
             ))}
           </StatusTable>
         </div>
-        <div className="noc-check-page-top-spacing-2">
+      </Card>
+
+
+
+      <div className="mt-lg mb-lg">
         <CheckBox
           label={t("NOC_FINAL_DECLARATION_MESSAGE")}
           onChange={setdeclarationhandler}
@@ -271,9 +285,8 @@ const CheckPage = ({ onSubmit, value }) => {
           styles={{ height: "auto" }}
         />
       </div>
-      <SubmitBar label={t("CS_COMMON_SUBMIT")} onSubmit={onSubmit} disabled={!agree} />
-      </Card>
 
+      <SubmitBar label={t("CS_COMMON_SUBMIT")} onSubmit={onSubmit} disabled={!agree} />
     </React.Fragment>
   );
 };
