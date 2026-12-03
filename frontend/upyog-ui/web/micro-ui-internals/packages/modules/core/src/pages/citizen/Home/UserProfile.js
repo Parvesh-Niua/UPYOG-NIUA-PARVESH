@@ -406,90 +406,40 @@ const UserProfile = ({ stateCode, userType, cityDetails }) => {
                 {t("ADDRESS")}
               </button>
             </div>
-          </React.Fragment>
-        ) : (
-          <BreadCrumb
-            crumbs={[
-              {
-                path: "/upyog-ui/employee",
-                content: t("ES_COMMON_HOME"),
-                show: true,
-              },
-              {
-                path: "/upyog-ui/employee/user/profile",
-                content: t("ES_COMMON_PAGE_1"),
-                show: url.includes("/user/profile"),
-              },
-            ]}
-          ></BreadCrumb>
-        )}
-      </section>
-      <div
-        className="flex" style={{ flex: 1, flexDirection: windowWidth < 768 || userType === "citizen" ? "column" : "row", margin: userType === "citizen" ? "8px" : "16px", gap: userType === "citizen" ? "" : "0 24px", boxShadow: userType === "citizen" ? (activeTab === "address" ? "" : "1px 1px 4px 0px rgba(0, 0, 0, 0.2)") : "", background: userType === "citizen" ? (activeTab === "address" ? "" : "white") : "", borderRadius: userType === "citizen" ? (activeTab === "address" ? "" : "4px") : "", minWidth: windowWidth < 768 ? "" : "500px", alignSelf: "center", maxWidth: userType === "citizen" ? "960px" : "" }}
-      >
-        {activeTab !== "address" ? (
-          <section
-            style={{
-              position: "relative",
-              display: "flex",
-              flex: userType === "citizen" ? 1 : 2.5,
-              justifyContent: "center",
-              alignItems: "center",
-              maxWidth: "100%",
-              height: "320px",
-              borderRadius: "4px",
-              boxShadow: userType === "citizen" ? "" : "1px 1px 4px 0px rgba(0,0,0,0.2)",
-              border: `${userType === "citizen" ? "8px" : "24px"} solid #fff`,
-              background: "var(--grey-mid)",
-              padding: userType === "citizen" ? "8px" : "16px",
-            }}
-          >
-            <div
-              style={{
-                position: "relative",
-                height: userType === "citizen" ? "114px" : "150px",
-                width: userType === "citizen" ? "114px" : "150px",
-                margin: "16px",
-              }}
-            >
-              <img
-                className="justify-center" style={{ margin: "auto", borderRadius: "300px", height: "100%", width: "100%" }}
-                src={!profileImg || profileImg === "" ? defaultImage : profileImg}
-              />
-              <button style={{ position: "absolute", left: "50%", bottom: "-24px", transform: "translateX(-50%)" }} onClick={onClickAddPic}>
-                <CameraIcon />
-              </button>
-            </div>
-          </section>
-        ) : null}
-        <section
-          className="flex" style={{ flexDirection: "column", flex: userType === "citizen" ? 1 : 7.5, width: "100%", borderRadius: activeTab === "address" ? "" : "4px", height: "fit-content", boxShadow: userType === "citizen" ? "" : "1px 1px 4px 0px rgba(0, 0, 0, 0.2)", background: activeTab === "address" ? "" : "white", padding: userType === "citizen" ? "8px" : "24px", paddingBottom: "20px" }}
-        >
-          {userType === "citizen" ? (
-            activeTab === "profile" ? (
-              <React.Fragment>
-                <LabelFieldPair>
-                  <CardLabel style={editScreen ? { color: "#B1B4B6" } : {}}>{`${t("CORE_COMMON_PROFILE_NAME")}`}*</CardLabel>
-                  <div style={{ width: "100%", maxWidth: "960px" }}>
-                    <TextInput
-                      t={t}
-                      style={{ width: "100%" }}
-                      type={"text"}
-                      isMandatory={false}
-                      name="name"
-                      value={name}
-                      onChange={(e) => setUserName(e.target.value)}
-                      {...(validation = {
-                        isRequired: true,
-                        pattern: "^[a-zA-Z ]*$",
-                        type: "tel",
-                        title: t("CORE_COMMON_PROFILE_NAME_ERROR_MESSAGE"),
-                      })}
-                      disable={editScreen}
-                    />
-                    {errors?.userName && <CardLabelError> {errors?.userName?.message} </CardLabelError>}
-                  </div>
-                </LabelFieldPair>
+          )}
+
+          {/* Profile Tab Form */}
+          {activeTab === "profile" && (
+            <>
+              <div className="employee-profile-card-header">
+                <div className="header-title-wrap">
+                  <h3 className="card-main-title">{t("CORE_COMMON_PROFILE_DETAILS") || "Personal Information"}</h3>
+                  <p className="card-sub-title">
+                    {t("CORE_COMMON_PROFILE_SUBTITLE") || "Manage and update your personal details and contact information."}
+                  </p>
+                </div>
+              </div>
+
+              <div className="employee-profile-form-grid">
+                {/* Full Name */}
+                <div className="employee-profile-form-item">
+                  <label className="employee-profile-form-label">
+                    {t("CORE_COMMON_PROFILE_NAME") || "Full Name"} <span className="req-star">*</span>
+                  </label>
+                  <TextInput
+                    t={t}
+                    className="w-full"
+                    type={"text"}
+                    name="name"
+                    value={name}
+                    onChange={(e) => setUserName(e.target.value)}
+                    placeholder="Enter full name"
+                    disable={editScreen}
+                  />
+                  {errors?.userName && (
+                    <CardLabelError className="profile-field-error">{errors?.userName?.message}</CardLabelError>
+                  )}
+                </div>
 
                 <LabelFieldPair>
                   <CardLabel style={editScreen ? { color: "#B1B4B6" } : {}}>{`${t("CORE_COMMON_PROFILE_GENDER")}`}</CardLabel>
@@ -692,6 +642,7 @@ const UserProfile = ({ stateCode, userType, cityDetails }) => {
                 <div style={{width: "100%"}}>
                   <TextInput
                     t={t}
+                    className="w-full"
                     type={"email"}
                     isMandatory={false}
                     placeholder="Enter a valid Email"

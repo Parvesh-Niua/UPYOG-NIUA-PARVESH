@@ -24,12 +24,11 @@ load_dotenv()
 logger = logging.getLogger(__name__)
 
 llm = None
-if os.environ.get("GROQ_API_KEY"):
-    try:
-        from langchain_groq import ChatGroq
-        llm = ChatGroq(model=os.environ.get("GROQ_MODEL", "openai/gpt-oss-20b"), temperature=0)
-    except ImportError:
-        pass
+try:
+    from services.llm_client import get_unified_chat_model
+    llm = get_unified_chat_model(temperature=0)
+except Exception as e:
+    logger.warning(f"Could not initialize unified LLM in upyog_client: {e}")
 
 
 SENSITIVE_LOG_KEYS = {
@@ -64,7 +63,7 @@ def _load_config() -> dict:
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     config_path = os.path.join(base_dir, "config.yml")
     try:
-        with open(config_path, "r") as f:
+        with open(config_path, "r", encoding="utf-8") as f:
             cfg = yaml.safe_load(f)
         logger.info(f"Config loaded from {config_path}")
         return cfg.get("upyog", {})
@@ -149,6 +148,9 @@ def resolve_environment(request_obj=None, base_url_or_env: Optional[str] = None)
 
         # 6. If it looks like a valid http/https URL (passed explicitly or via header/payload), use it directly
         if val_clean.startswith("http://") or val_clean.startswith("https://"):
+            # If the URL is the bot's own port/dev server (8090), do not treat it as a UPYOG backend
+            if any(p in val_clean for p in (":8090", "localhost:8090", "127.0.0.1:8090")):
+                return None
             default_tenant = _cfg.get("tenant_id", "pg.citya")
             default_state = _cfg.get("state_tenant", "pg")
             is_loc = any(loc in val_clean for loc in ("localhost", "127.0.0.1"))
@@ -441,7 +443,7 @@ class UpyogAPI:
         # Fallback 2: scan Redis/memory for any authenticated citizen profile
         if not user_info or not auth_token:
             try:
-                from database import r_client
+                from storage.redis_manager import r_client
                 for k in r_client.scan_iter("user_profile_info:*"):
                     raw = r_client.get(k)
                     if raw:
@@ -875,6 +877,11 @@ def mdms_get(module_name: str, master_name: str, base_url: Optional[str] = None)
         logger.error(f"[mdms_get] MDMS error for {module_name}/{master_name}: {e}")
         return []
 
+def _is_night_light_enabled(value: Any) -> bool:
+    """Check whether a night-light value represents an enabled state."""
+    return value is True or str(value).strip().lower() in {
+        "true", "yes", "1"
+    }
 
 def slot_search(addType: str, faceArea: str, location: str,
                 start_date: str, end_date: str, nightLight: bool,
@@ -895,15 +902,18 @@ def slot_search(addType: str, faceArea: str, location: str,
     if not req_info:
         req_info = api_client.get_system_request_info()
 
+    # UPYOG /_slot-search expects nightLight as a string ("true"/"false") and bookingId="" to match the frontend payload
+    is_nl_req=_is_night_light_enabled(nightLight)
     payload = {
         "RequestInfo": req_info,
         "advertisementSlotSearchCriteria": [{
+            "bookingId": "",
             "addType":          addType,
             "faceArea":         faceArea,
             "location":         location,
             "bookingStartDate": start_date,
             "bookingEndDate":   end_date,
-            "nightLight":       str(nightLight).lower() == "true" or nightLight is True or str(nightLight).lower() == "yes",
+            "nightLight":  "true" if is_nl_req else "false",           
             "isTimerRequired":  False,
             "tenantId":         tenant_id
         }]
@@ -926,10 +936,16 @@ def slot_search(addType: str, faceArea: str, location: str,
                 if not d or str(d).strip() <= today_str:
                     continue
 
+                # Parse nightLight explicitly so string "false" isn't treated as truthy in Python
+                raw_nl = s.get("nightLight")
+                if raw_nl is None:
+                    raw_nl=is_nl_req
+                is_nl_slot = _is_night_light_enabled(raw_nl)
+
                 normalized.append({
                     "type":   s.get("addType")       or addType,
                     "area":   s.get("faceArea")       or faceArea,
-                    "light":  "Yes" if s.get("nightLight", nightLight) else "No",
+                    "light":  "Yes" if is_nl_slot else "No",
                     "date":   d,
                     "status": s.get("status") or s.get("bookingStatus") or "AVAILABLE"
                 })
@@ -993,17 +1009,8 @@ def create_booking(booking_details_json: str, base_url: Optional[str] = None) ->
     if address_str and llm:
         try:
             from langchain_core.messages import SystemMessage
-            prompt = f"""You are a strict data parser for UPYOG addresses.
-Given this full address: "{address_str}"
-Extract these fields as a JSON object:
-- "pincode": 6-digit postal code (e.g. "110001", "180091")
-- "city": city name
-- "locality": locality name
-- "streetName": street name
-- "houseNo": house number or building number (e.g. "E-56", "23")
-- "landmark": landmark if present, else null
-
-Reply with ONLY the valid JSON object (no markdown, no other text)."""
+            from prompts.workflow_prompts import build_address_parser_prompt
+            prompt = build_address_parser_prompt(address_str=address_str)
             res = llm.invoke([SystemMessage(content=prompt)])
             import re
             m = re.search(r'\{.*\}', res.content.strip(), re.DOTALL)
